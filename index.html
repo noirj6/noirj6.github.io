@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="NOIR — dein nächstes Anime- und Manhwa-Kapitel beginnt hier.">
+  <title>NOIR — Dein nächstes Kapitel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar glass" aria-label="Hauptnavigation">
+      <a class="brand" href="#top" aria-label="NOIR Startseite">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>NOIR</span>
+        <span class="brand-divider"></span>
+        <span class="brand-caption">STORIES IN MOTION</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Bibliothek">
+        <button class="nav-link is-active" data-view="discover" type="button">Entdecken</button>
+        <button class="nav-link" data-view="anime" type="button">Anime</button>
+        <button class="nav-link" data-view="manhwa" type="button">Manhwa</button>
+        <button class="nav-link" data-view="saved" type="button">Meine Liste</button>
+      </nav>
+
+      <div class="top-actions">
+        <label class="searchbox glass-inset" aria-label="Titel suchen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <input id="searchInput" type="search" placeholder="Titel suchen" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <button class="studio-button" id="openStudio" type="button">
+          <span class="studio-plus" aria-hidden="true">+</span><span>Creator Studio</span>
+        </button>
+        <button class="profile-button" type="button" aria-label="Profil: Demo-Ansicht">N</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="live-dot"></span> NOIR ORIGINAL <span class="eyebrow-separator">/</span> FIKTIVES BEISPIEL</div>
+          <h1 id="heroTitle">Schatten<br><span>aus Kurohana</span></h1>
+          <p class="hero-copy">Ein zerbrochenes Siegel. Eine Welt im roten Mondlicht. Und eine Klinge, die sich an alles erinnert.</p>
+          <div class="hero-meta"><span class="meta-rating">★ <b>9,2</b></span><span>Fantasy</span><i></i><span>Staffel 1</span><i></i><span>24 Min.</span><span class="age-tag">16+</span></div>
+          <div class="hero-actions">
+            <button class="button button--primary" type="button" data-play="kurohana"><span class="play-triangle" aria-hidden="true"></span> Vorschau ansehen</button>
+            <button class="button button--glass" id="heroSave" type="button" aria-pressed="false"><span class="plus-icon" aria-hidden="true">+</span> <span>Meine Liste</span></button>
+          </div>
+          <div class="hero-footnote"><span class="quality-pill">DEMO</span><span>Beispielwelt · Eigene Videos im Creator Studio</span></div>
+        </div>
+        <div class="hero-index glass-inset" aria-hidden="true"><span class="index-line"></span><span>01</span><small>06</small></div>
+        <div class="hero-caption glass"><span class="caption-kicker">DAS KAPITEL BEGINNT</span><span>Folge 01 <b>—</b> Der rote Schwur</span><span class="caption-progress"><i></i></span></div>
+        <div class="hero-bottom-fade" aria-hidden="true"></div>
+      </section>
+
+      <section class="library-section" aria-labelledby="sectionTitle">
+        <div class="section-topline">
+          <div>
+            <div class="section-kicker" id="sectionEyebrow">FIKTIVE BEISPIELGESCHICHTEN</div>
+            <h2 id="sectionTitle">Dein nächstes Kapitel<span class="red-period">.</span></h2>
+          </div>
+          <div class="section-tools">
+            <span class="selection-note"><span class="tiny-red-dot"></span><span id="resultCount">12 Geschichten</span></span>
+            <button class="scroll-control" id="scrollLeft" type="button" aria-label="Nach links scrollen">‹</button>
+            <button class="scroll-control" id="scrollRight" type="button" aria-label="Nach rechts scrollen">›</button>
+          </div>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Genre filtern">
+          <button class="filter-chip is-active" data-genre="Alle" type="button">Alle</button>
+          <button class="filter-chip" data-genre="Action" type="button">Action</button>
+          <button class="filter-chip" data-genre="Fantasy" type="button">Fantasy</button>
+          <button class="filter-chip" data-genre="Abenteuer" type="button">Abenteuer</button>
+          <button class="filter-chip" data-genre="Romantik" type="button">Romantik</button>
+          <span class="filter-divider"></span>
+          <span class="filter-hint">Kleine Welten. Große Gefühle.</span>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+        <div class="empty-state glass" id="emptyState" hidden>
+          <span class="empty-orb" aria-hidden="true">✦</span>
+          <h3>Noch kein Kapitel gefunden</h3>
+          <p>Ändere deinen Suchbegriff oder starte mit einer anderen Kategorie.</p>
+          <button class="button button--glass" id="clearFilters" type="button">Filter zurücksetzen</button>
+        </div>
+      </section>
+
+      <section class="creator-callout glass" aria-label="Creator Studio">
+        <div class="callout-orb" aria-hidden="true"><span>✦</span></div>
+        <div class="callout-copy"><span class="section-kicker">DEIN UNIVERSUM. DEINE REGELN.</span><h2>Die nächste große Story könnte deine sein.</h2><p>Lege eine Episode an und sieh sie direkt in deiner lokalen Vorschau.</p></div>
+        <button class="button button--primary callout-button" type="button" data-open-studio>Creator Studio öffnen <span class="arrow-right" aria-hidden="true">↗</span></button>
+        <div class="callout-shine" aria-hidden="true"></div>
+      </section>
+
+      <footer class="footer">
+        <a class="brand brand--footer" href="#top"><span class="brand-mark" aria-hidden="true"><span></span></span><span>NOIR</span></a>
+        <span>Dein Raum für Anime, Manhwa & Geschichten.</span>
+        <span class="footer-note">Vorschau · Lokale Uploads bleiben auf diesem Gerät</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal" id="studioModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card studio-modal glass" role="dialog" aria-modal="true" aria-labelledby="studioTitle" tabindex="-1">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fenster schließen">×</button>
+      <div class="modal-eyebrow"><span class="studio-orbit">✦</span> CREATOR STUDIO <span class="demo-badge">VORSCHAU</span></div>
+      <h2 id="studioTitle">Deine Story. <span>Dein Stream.</span></h2>
+      <p class="modal-intro">Füge eine eigene Episode hinzu und spiele sie direkt in dieser Vorschau ab.</p>
+      <div class="local-notice"><span class="notice-icon">⌘</span><div><strong>Lokaler Upload</strong><span>Die Videodatei wird nur in diesem Browser gespeichert und ist nicht öffentlich verfügbar.</span></div></div>
+      <form id="uploadForm">
+        <label class="upload-drop" id="dropZone" for="videoFile">
+          <input id="videoFile" name="video" type="file" accept="video/*" required>
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <span class="upload-label" id="uploadLabel">Video hier ablegen oder <b>Datei auswählen</b></span>
+          <small>MP4, WebM, MOV · Speicherplatz abhängig von deinem Gerät</small>
+        </label>
+        <div class="form-grid">
+          <label class="field-label">Titel<input name="title" type="text" maxlength="70" placeholder="z. B. Das erste Kapitel" required></label>
+          <label class="field-label">Format<select name="type"><option value="Anime">Anime</option><option value="Manhwa">Manhwa Motion</option><option value="Film">Film</option></select></label>
+          <label class="field-label">Genre<select name="genre"><option>Action</option><option>Fantasy</option><option>Abenteuer</option><option>Romantik</option><option>Drama</option><option>Science-Fiction</option></select></label>
+          <label class="field-label">Folge / Kapitel<input name="episode" type="text" maxlength="30" placeholder="Folge 01"></label>
+        </div>
+        <label class="field-label description-field">Kurzbeschreibung<textarea name="description" rows="2" maxlength="180" placeholder="Worum geht es in dieser Episode?"></textarea></label>
+        <label class="rights-check"><input type="checkbox" name="rights" required><span>Ich lade Inhalte hoch, an denen ich die nötigen Rechte habe.</span></label>
+        <button class="button button--primary upload-submit" type="submit"><span class="play-triangle" aria-hidden="true"></span> Zur lokalen Bibliothek hinzufügen</button>
+      </form>
+      <p class="production-note"><b>Für den echten Creator-Only-Stream:</b> Diese Vorschau hat noch keine sichere Anmeldung oder öffentliche Videoablage. Dafür werden ein Creator-Konto, geschützter Server-Speicher und ein Hosting-Setup benötigt.</p>
+    </section>
+  </div>
+
+  <div class="modal" id="playerModal" hidden>
+    <div class="modal-backdrop" data-close-player></div>
+    <section class="modal-card player-modal glass" role="dialog" aria-modal="true" aria-labelledby="playerTitle" tabindex="-1">
+      <button class="modal-close" type="button" data-close-player aria-label="Player schließen">×</button>
+      <div class="player-screen" id="playerScreen">
+        <video id="videoPlayer" controls playsinline preload="metadata" hidden></video>
+        <div class="player-placeholder" id="playerPlaceholder"><span class="placeholder-emblem">N</span><span class="placeholder-label">NOIR · DESIGN-VORSCHAU</span><strong>Dein nächstes Kapitel wartet.</strong><p>Das Cover zeigt ein Beispieluniversum. Eigene Episoden kannst du über das Creator Studio hinzufügen.</p><button class="button button--glass" type="button" data-open-studio>Jetzt eigene Episode hochladen</button></div>
+        <div class="player-scanlines" aria-hidden="true"></div>
+      </div>
+      <div class="player-info"><div><div class="modal-eyebrow" id="playerMeta">NOIR ORIGINAL</div><h2 id="playerTitle">Schatten aus Kurohana</h2><p id="playerDescription">Ein zerbrochenes Siegel. Eine Welt im roten Mondlicht.</p></div><button class="delete-upload" id="deleteUpload" type="button" hidden>Upload löschen</button></div>
+    </section>
+  </div>
+
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
