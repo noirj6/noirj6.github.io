@@ -16,6 +16,10 @@ const uploadForm = document.getElementById('uploadForm');
 const videoFileInput = document.getElementById('videoFile');
 const uploadLabel = document.getElementById('uploadLabel');
 const dropZone = document.getElementById('dropZone');
+const heroTrack = document.getElementById('heroTrack');
+const heroDots = document.getElementById('heroDots');
+const heroPrev = document.getElementById('heroPrev');
+const heroNext = document.getElementById('heroNext');
 
 let view = 'discover';
 let activeGenre = 'All';
@@ -23,6 +27,8 @@ let uploads = [];
 let playerObjectUrl = null;
 let toastTimer = null;
 let lastFocusedElement = null;
+let heroIndex = 0;
+let heroSignature = null;
 
 function safeText(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -118,9 +124,10 @@ function makeCard(item) {
   const topLabel = local ? 'LOCAL' : item.type;
   const chapter = item.series ? `${item.series} · ${item.episode || 'Episode'}` : (item.episode || 'Your episode');
   const posStyle = item.backgroundPosition ? ` style="background-position:${safeText(item.backgroundPosition)}"` : '';
+  const posterStyle = item.thumbnail ? ` style="--poster-bg:url('${safeText(item.thumbnail)}');background-position:center"` : posStyle;
   return `<article class="poster-card" data-item-id="${safeText(item.id)}">
     <div class="poster-wrap">
-      <button class="poster-art ${artClass}"${posStyle} type="button" data-play="${safeText(item.id)}" aria-label="${local ? 'Play local upload: ' : 'Open preview: '}${safeText(item.title)}">
+      <button class="poster-art ${artClass}"${posterStyle} type="button" data-play="${safeText(item.id)}" aria-label="${local ? 'Play local upload: ' : 'Open preview: '}${safeText(item.title)}">
         <span class="poster-wash"></span>
         <span class="poster-topline"><span class="poster-type ${local ? 'poster-local' : ''}">${safeText(topLabel)}</span></span>
         <span class="poster-bottom"><span class="poster-chapter">${safeText(chapter || item.episode || '')}</span><span class="poster-title">${safeText(item.title)}</span><span class="poster-subtitle">${safeText(item.genre || 'Story')}</span></span>
@@ -131,8 +138,102 @@ function makeCard(item) {
   </article>`;
 }
 
+function captureVideoThumbnail(file) {
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    let done = false;
+    const finish = value => { if (!done) { done = true; URL.revokeObjectURL(url); resolve(value); } };
+    const timer = setTimeout(() => finish(''), 6000);
+    video.muted = true; video.playsInline = true; video.preload = 'metadata';
+    video.addEventListener('loadedmetadata', () => {
+      const target = Number.isFinite(video.duration) && video.duration > 1 ? Math.min(2, video.duration * 0.15) : 0;
+      video.currentTime = target;
+    });
+    video.addEventListener('seeked', () => {
+      try {
+        const canvas = document.createElement('canvas');
+        const width = 640; const height = Math.max(120, Math.round(640 * (video.videoHeight || 360) / (video.videoWidth || 640)));
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(video, 0, 0, width, height);
+        clearTimeout(timer);
+        finish(canvas.toDataURL('image/jpeg', 0.72));
+      } catch { clearTimeout(timer); finish(''); }
+    });
+    video.addEventListener('error', () => { clearTimeout(timer); finish(''); });
+    video.src = url;
+  });
+}
+
+function heroSlide(item, index) {
+  const isNewest = index === 0;
+  const kicker = isNewest ? 'Latest upload' : 'Latest uploads';
+  const meta = [item.series ? `${item.series} · ${item.episode || 'Episode'}` : (item.episode || ''), item.type, item.genre].filter(Boolean).join(' · ');
+  const desc = String(item.description || '').trim() || 'Your newest story, ready to play.';
+  return `<article class="hero-slide" data-hero-id="${safeText(item.id)}">
+    <img class="hero-slide-media" src="${safeText(item.thumbnail || 'assets/hero-mountains.jpg')}" alt="">
+    <div class="hero-slide-copy">
+      <span class="hero-slide-kicker"><b>●</b> ${safeText(kicker)}</span>
+      <span class="hero-slide-title">${safeText(item.title)}</span>
+      <p class="hero-slide-desc">${safeText(desc)}</p>
+      <span class="hero-slide-meta">${safeText(meta)}</span>
+      <div class="hero-slide-actions"><button class="button button--primary hero-play" type="button" data-play="${safeText(item.id)}">▶ Play</button></div>
+    </div>
+  </article>`;
+}
+
+function renderHero() {
+  if (!heroTrack) return;
+  const latest = uploads;
+  const signature = latest.map(item => item.id).join('|');
+  if (signature === heroSignature) return;
+  heroIndex = 0;
+  heroSignature = signature;
+  if (!latest.length) {
+    heroTrack.innerHTML = `<article class="hero-slide">
+      <img class="hero-slide-media" src="assets/hero-mountains.jpg" alt="">
+      <div class="hero-slide-copy">
+        <span class="hero-slide-kicker"><b>●</b> Latest uploads</span>
+        <span class="hero-slide-title">Your newest video lands here.</span>
+        <p class="hero-slide-desc">Upload your first episode and it appears here automatically — newest first, ready to swipe through.</p>
+        <div class="hero-slide-actions"><button class="button button--primary hero-play" type="button" data-open-studio>Upload your first episode</button></div>
+      </div>
+    </article>`;
+    heroDots.innerHTML = '';
+    if (heroPrev) heroPrev.disabled = true;
+    if (heroNext) heroNext.disabled = true;
+    return;
+  }
+  heroTrack.innerHTML = latest.map(heroSlide).join('');
+  heroDots.innerHTML = latest.map((item, i) => `<button class="hero-dot ${i === heroIndex ? 'is-active' : ''}" type="button" data-hero-dot="${i}" aria-label="Show ${safeText(item.title)}"></button>`).join('');
+  if (heroPrev) heroPrev.disabled = latest.length < 2;
+  if (heroNext) heroNext.disabled = latest.length < 2;
+  requestAnimationFrame(() => heroTrack.scrollTo({ left: heroIndex * heroTrack.clientWidth, behavior: 'auto' }));
+}
+
+function goToHeroSlide(index) {
+  const count = uploads.length;
+  if (!count || !heroTrack) return;
+  heroIndex = Math.max(0, Math.min(index, count - 1));
+  heroTrack.scrollTo({ left: heroIndex * heroTrack.clientWidth, behavior: 'smooth' });
+  heroDots.querySelectorAll('.hero-dot').forEach((dot, i) => dot.classList.toggle('is-active', i === heroIndex));
+}
+
+if (heroTrack) {
+  heroTrack.addEventListener('scroll', () => {
+    const index = Math.round(heroTrack.scrollLeft / Math.max(1, heroTrack.clientWidth));
+    if (index !== heroIndex) {
+      heroIndex = index;
+      heroDots.querySelectorAll('.hero-dot').forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+    }
+  }, { passive: true });
+}
+if (heroPrev) heroPrev.addEventListener('click', () => goToHeroSlide(heroIndex - 1));
+if (heroNext) heroNext.addEventListener('click', () => goToHeroSlide(heroIndex + 1));
+
 function render() {
   refreshSectionHeading();
+  renderHero();
   const list = visibleItems();
   if (view === 'series') {
     const groups = new Map();
@@ -352,12 +453,14 @@ uploadForm.addEventListener('submit', async event => {
     duration: 'Your video',
     createdAt: Date.now(),
     local: true,
+    thumbnail: '',
     file
   };
   const submit = uploadForm.querySelector('[type="submit"]');
   submit.disabled = true;
   submit.innerHTML = 'Saving locally…';
   try {
+    episode.thumbnail = await captureVideoThumbnail(file);
     await saveUpload(episode);
     uploads.unshift(episode);
     uploadForm.reset();
@@ -367,7 +470,8 @@ uploadForm.addEventListener('submit', async event => {
     activeGenre = 'All';
     document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'All'));
     render();
-    showToast('Episode added to your local preview. Tap its card to play it.');
+    showToast('Episode added — it is now your latest upload at the top. Swipe to browse.');
+    document.getElementById('heroCarousel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (error) {
     showToast(error?.name === 'QuotaExceededError' ? 'Local browser storage is full. Remove old files or use a smaller video.' : 'Saving failed: ' + error.message);
   } finally {
@@ -387,6 +491,8 @@ document.addEventListener('click', async event => {
   if (closePlayerButton) return closePlayer();
   const playButton = event.target.closest('[data-play]');
   if (playButton) return openPlayer(playButton.dataset.play);
+  const heroDot = event.target.closest('[data-hero-dot]');
+  if (heroDot) return goToHeroSlide(Number(heroDot.dataset.heroDot));
   const saveButton = event.target.closest('[data-save]');
   if (saveButton) return toggleSave(saveButton.dataset.save);
   const deleteButton = event.target.closest('[data-delete-upload]');

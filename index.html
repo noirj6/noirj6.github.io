@@ -43,14 +43,14 @@
           </div>
           <p class="hero-footnote">Preview · Videos added here stay on this device</p>
         </div>
-        <figure class="hero-figure">
-          <img src="assets/hero-mountains.jpg" alt="Purple mountains under a dusk sky" width="1200" height="800">
-          <figcaption>
-            <span class="fig-kicker">Your world, your story</span>
-            <span class="fig-title">The next chapter starts here.</span>
-            <span class="fig-meta">A space for your original stories</span>
-          </figcaption>
-        </figure>
+        <div class="hero-figure hero-carousel" id="heroCarousel" aria-label="Latest uploads">
+          <div class="hero-track" id="heroTrack"></div>
+          <div class="hero-controls">
+            <button class="scroll-control hero-nav" id="heroPrev" type="button" aria-label="Previous latest upload">‹</button>
+            <div class="hero-dots" id="heroDots" role="group" aria-label="Choose a latest upload"></div>
+            <button class="scroll-control hero-nav" id="heroNext" type="button" aria-label="Next latest upload">›</button>
+          </div>
+        </div>
       </section>
 
       <section class="ai-strip glass" aria-labelledby="aiTitle">
