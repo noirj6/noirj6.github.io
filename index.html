@@ -3,73 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090d">
-  <meta name="description" content="NOIR — your next anime and manhwa chapter starts here.">
-  <title>NOIR — Your Next Chapter</title>
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="NOIR — anime and manhwa stories, told beautifully.">
+  <title>NOIR — Stories in the Dark</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient ambient--one" aria-hidden="true"></div>
-  <div class="ambient ambient--two" aria-hidden="true"></div>
-
   <div class="app-shell">
-    <header class="topbar glass" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="NOIR home">
-        <span class="brand-mark" aria-hidden="true"><span></span></span>
-        <span>NOIR</span>
-        <span class="brand-divider"></span>
-        <span class="brand-caption">STORIES IN MOTION</span>
-      </a>
 
+    <header class="topbar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="NOIR home">
+        <span class="brand-word">NOIR</span><span class="brand-period">.</span>
+      </a>
       <nav class="main-nav" aria-label="Library">
         <button class="nav-link is-active" data-view="discover" type="button">Discover</button>
         <button class="nav-link" data-view="anime" type="button">Anime</button>
         <button class="nav-link" data-view="manhwa" type="button">Manhwa</button>
+        <button class="nav-link" data-view="series" type="button">Series</button>
         <button class="nav-link" data-view="saved" type="button">My List</button>
       </nav>
-
       <div class="top-actions">
-        <label class="searchbox glass-inset" aria-label="Search titles">
+        <label class="searchbox" aria-label="Search titles">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
-          <input id="searchInput" type="search" placeholder="Search titles" autocomplete="off">
-          <kbd>/</kbd>
+          <input id="searchInput" type="search" placeholder="Search" autocomplete="off">
         </label>
-        <button class="studio-button" id="openStudio" type="button">
-          <span class="studio-plus" aria-hidden="true">+</span><span>Creator Studio</span>
-        </button>
-        <button class="profile-button" type="button" aria-label="Profile: demo view">N</button>
+        <button class="studio-button" id="openStudio" type="button">Creator Studio</button>
       </div>
     </header>
 
     <main id="top">
       <section class="hero" aria-labelledby="heroTitle">
-        <div class="hero-image" aria-hidden="true"></div>
-        <div class="hero-vignette" aria-hidden="true"></div>
-        <div class="hero-grain" aria-hidden="true"></div>
-        <div class="hero-content">
-          <div class="eyebrow"><span class="live-dot"></span> NOIR ORIGINAL <span class="eyebrow-separator">/</span> FICTIONAL PREVIEW</div>
-          <h1 id="heroTitle">Shadows<br><span>of Kurohana</span></h1>
-          <p class="hero-copy">A shattered seal. A world beneath a crimson moon. And a blade that remembers everything.</p>
-          <div class="hero-meta"><span class="meta-rating">★ <b>9,2</b></span><span>Fantasy</span><i></i><span>Season 1</span><i></i><span>24 min</span><span class="age-tag">16+</span></div>
+        <div class="hero-text">
+          <p class="eyebrow">Anime &amp; Manhwa · Creator preview</p>
+          <h1 id="heroTitle">Make room<br>for your <em>stories</em>.</h1>
+          <p class="hero-copy">A home for anime, manhwa and original worlds. Build your collection, arrange episodes into series, and bring your stories to life.</p>
           <div class="hero-actions">
-            <button class="button button--primary" type="button" data-play="kurohana"><span class="play-triangle" aria-hidden="true"></span> Watch preview</button>
-            <button class="button button--glass" id="heroSave" type="button" aria-pressed="false"><span class="plus-icon" aria-hidden="true">+</span> <span>My List</span></button>
+            <button class="button button--primary" type="button" data-open-studio>Add your first episode</button>
+            <a class="button button--ghost" href="#library">Explore the library</a>
           </div>
-          <div class="hero-footnote"><span class="quality-pill">DEMO</span><span>Sample world · Your videos in the Creator Studio</span></div>
+          <p class="hero-footnote">Preview · Videos added here stay on this device</p>
         </div>
-        <div class="hero-index glass-inset" aria-hidden="true"><span class="index-line"></span><span>01</span><small>06</small></div>
-        <div class="hero-caption glass"><span class="caption-kicker">THE CHAPTER BEGINS</span><span>Episode 01 <b>—</b> The Crimson Oath</span><span class="caption-progress"><i></i></span></div>
-        <div class="hero-bottom-fade" aria-hidden="true"></div>
+        <figure class="hero-figure">
+          <img src="assets/hero-mountains.jpg" alt="Purple mountains under a dusk sky" width="1200" height="800">
+          <figcaption>
+            <span class="fig-kicker">Your world, your story</span>
+            <span class="fig-title">The next chapter starts here.</span>
+            <span class="fig-meta">A space for your original stories</span>
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="library-section" aria-labelledby="sectionTitle">
+      <section class="ai-strip glass" aria-labelledby="aiTitle">
+        <div class="ai-copy">
+          <p class="section-kicker">NOIR AI · concept preview</p>
+          <h2 id="aiTitle">Not sure what to watch?</h2>
+          <p>Describe a mood and find a story in your library. This demo matches keywords on your device; it is not yet an AI model.</p>
+        </div>
+        <form class="ai-form" id="aiForm">
+          <label class="ai-field">
+            <span class="sr-only">Describe your mood</span>
+            <input id="aiInput" type="text" maxlength="120" placeholder="e.g. a quiet winter night…" autocomplete="off">
+          </label>
+          <button class="button button--primary" type="submit">Find my story</button>
+          <p class="ai-result" id="aiResult" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="library-section" id="library" aria-labelledby="sectionTitle">
         <div class="section-topline">
           <div>
-            <div class="section-kicker" id="sectionEyebrow">FICTIONAL SAMPLE STORIES</div>
+            <p class="section-kicker" id="sectionEyebrow">The shelf</p>
             <h2 id="sectionTitle">Your next chapter<span class="red-period">.</span></h2>
           </div>
           <div class="section-tools">
-            <span class="selection-note"><span class="tiny-red-dot"></span><span id="resultCount">12 Geschichten</span></span>
+            <span class="selection-note" id="resultCount">0 stories</span>
             <button class="scroll-control" id="scrollLeft" type="button" aria-label="Scroll left">‹</button>
             <button class="scroll-control" id="scrollRight" type="button" aria-label="Scroll right">›</button>
           </div>
@@ -81,46 +88,46 @@
           <button class="filter-chip" data-genre="Fantasy" type="button">Fantasy</button>
           <button class="filter-chip" data-genre="Adventure" type="button">Adventure</button>
           <button class="filter-chip" data-genre="Romance" type="button">Romance</button>
-          <span class="filter-divider"></span>
-          <span class="filter-hint">Small worlds. Big feelings.</span>
+          <button class="filter-chip" data-genre="Drama" type="button">Drama</button>
+          <button class="filter-chip" data-genre="Sci-Fi" type="button">Sci-Fi</button>
         </div>
 
         <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
-        <div class="empty-state glass" id="emptyState" hidden>
-          <span class="empty-orb" aria-hidden="true">✦</span>
-          <h3>No chapter found yet</h3>
-          <p>Change your search or start with another category.</p>
-          <button class="button button--glass" id="clearFilters" type="button">Reset filters</button>
+        <div class="empty-state" id="emptyState" hidden>
+          <h3 id="emptyTitle">Your library is waiting</h3>
+          <p id="emptyCopy">Add an episode in Creator Studio to start your collection on this device.</p>
+          <button class="button button--ghost" id="clearFilters" type="button">Reset filters</button>
         </div>
       </section>
 
-      <section class="creator-callout glass" aria-label="Creator Studio">
-        <div class="callout-orb" aria-hidden="true"><span>✦</span></div>
-        <div class="callout-copy"><span class="section-kicker">YOUR UNIVERSE. YOUR RULES.</span><h2>The next great story could be yours.</h2><p>Create an episode and watch it right in your local preview.</p></div>
-        <button class="button button--primary callout-button" type="button" data-open-studio>Open Creator Studio <span class="arrow-right" aria-hidden="true">↗</span></button>
-        <div class="callout-shine" aria-hidden="true"></div>
+      <section class="creator-callout" aria-label="Creator Studio">
+        <div class="callout-copy">
+          <p class="section-kicker">For creators</p>
+          <h2>Add your own chapter.</h2>
+          <p>Upload a video and it appears in your library instantly — in this preview it stays on your device.</p>
+        </div>
+        <button class="button button--primary callout-button" type="button" data-open-studio>Open Creator Studio</button>
       </section>
 
       <footer class="footer">
-        <a class="brand brand--footer" href="#top"><span class="brand-mark" aria-hidden="true"><span></span></span><span>NOIR</span></a>
-        <span>Your space for anime, manhwa & stories.</span>
-        <span class="footer-note">Preview · Local uploads stay on this device</span>
+        <a class="brand brand--footer" href="#top"><span class="brand-word">NOIR</span><span class="brand-period">.</span></a>
+        <span>Anime, manhwa &amp; stories — in the dark.</span>
+        <span class="footer-note">Preview build · Local uploads stay on this device</span>
       </footer>
     </main>
   </div>
 
   <div class="modal" id="studioModal" hidden>
     <div class="modal-backdrop" data-close-modal></div>
-    <section class="modal-card studio-modal glass" role="dialog" aria-modal="true" aria-labelledby="studioTitle" tabindex="-1">
+    <section class="modal-card studio-modal" role="dialog" aria-modal="true" aria-labelledby="studioTitle" tabindex="-1">
       <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">×</button>
-      <div class="modal-eyebrow"><span class="studio-orbit">✦</span> CREATOR STUDIO <span class="demo-badge">PREVIEW</span></div>
+      <p class="modal-eyebrow">Creator Studio <span class="demo-badge">Preview</span></p>
       <h2 id="studioTitle">Your story. <span>Your stream.</span></h2>
       <p class="modal-intro">Add your own episode and play it right here in this preview.</p>
-      <div class="local-notice"><span class="notice-icon">⌘</span><div><strong>Local upload</strong><span>The video file is stored only in this browser and is not public.</span></div></div>
+      <div class="local-notice"><div><strong>Local upload</strong><span>Stored in this browser profile for this site, not public. Clearing site data can remove these videos.</span></div></div>
       <form id="uploadForm">
         <label class="upload-drop" id="dropZone" for="videoFile">
           <input id="videoFile" name="video" type="file" accept="video/*" required>
-          <span class="upload-icon" aria-hidden="true">↑</span>
           <span class="upload-label" id="uploadLabel">Drop a video here or <b>choose a file</b></span>
           <small>MP4, WebM, MOV · Storage depends on your device</small>
         </label>
@@ -130,28 +137,40 @@
           <label class="field-label">Genre<select name="genre"><option>Action</option><option>Fantasy</option><option>Adventure</option><option>Romance</option><option>Drama</option><option>Sci-Fi</option></select></label>
           <label class="field-label">Episode / chapter<input name="episode" type="text" maxlength="30" placeholder="Episode 01"></label>
         </div>
+        <label class="field-label description-field">Series name (optional)<input name="series" type="text" maxlength="70" placeholder="e.g. Midnight Chronicles"></label>
         <label class="field-label description-field">Short description<textarea name="description" rows="2" maxlength="180" placeholder="What is this episode about?"></textarea></label>
         <label class="rights-check"><input type="checkbox" name="rights" required><span>I upload content for which I hold the necessary rights.</span></label>
-        <button class="button button--primary upload-submit" type="submit"><span class="play-triangle" aria-hidden="true"></span> Add to local library</button>
+        <button class="button button--primary upload-submit" type="submit">Add to local library</button>
       </form>
-      <p class="production-note"><b>For the real creator-only stream:</b> This preview has no secure sign-in or public video storage yet. That requires a creator account, protected server storage and a hosting setup.</p>
+      <p class="production-note"><b>For the real creator-only stream:</b> this preview has no secure sign-in or public video storage yet. That needs a verified creator account, protected server storage and hosting.</p>
     </section>
   </div>
 
   <div class="modal" id="playerModal" hidden>
     <div class="modal-backdrop" data-close-player></div>
-    <section class="modal-card player-modal glass" role="dialog" aria-modal="true" aria-labelledby="playerTitle" tabindex="-1">
+    <section class="modal-card player-modal" role="dialog" aria-modal="true" aria-labelledby="playerTitle" tabindex="-1">
       <button class="modal-close" type="button" data-close-player aria-label="Close player">×</button>
       <div class="player-screen" id="playerScreen">
         <video id="videoPlayer" controls playsinline preload="metadata" hidden></video>
-        <div class="player-placeholder" id="playerPlaceholder"><span class="placeholder-emblem">N</span><span class="placeholder-label">NOIR · DESIGN PREVIEW</span><strong>Your next chapter is waiting.</strong><p>This cover shows a sample universe. Add your own episodes in the Creator Studio.</p><button class="button button--glass" type="button" data-open-studio>Upload your own episode now</button></div>
-        <div class="player-scanlines" aria-hidden="true"></div>
+        <div class="player-placeholder" id="playerPlaceholder">
+          <p class="placeholder-label">NOIR · Preview</p>
+          <strong id="placeholderTitle">Your story</strong>
+          <p>This is a design preview. Add your own episode in the Creator Studio to play a real video here.</p>
+          <button class="button button--ghost" type="button" data-open-studio>Upload your own episode</button>
+        </div>
       </div>
-      <div class="player-info"><div><div class="modal-eyebrow" id="playerMeta">NOIR ORIGINAL</div><h2 id="playerTitle">Shadows of Kurohana</h2><p id="playerDescription">A shattered seal. A world beneath a crimson moon.</p></div><button class="delete-upload" id="deleteUpload" type="button" hidden>Delete upload</button></div>
+      <div class="player-info">
+        <div>
+          <p class="modal-eyebrow" id="playerMeta">NOIR · Preview</p>
+          <h2 id="playerTitle">Your story</h2>
+          <p id="playerDescription">Your episode details appear here.</p>
+        </div>
+        <button class="delete-upload" id="deleteUpload" type="button" hidden>Delete upload</button>
+      </div>
     </section>
   </div>
 
-  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>

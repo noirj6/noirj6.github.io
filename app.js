@@ -1,17 +1,5 @@
-const titles = [
-  { id: 'kurohana', title: 'Shadows of Kurohana', subtitle: 'The Crimson Oath', type: 'Anime', genre: 'Fantasy', episode: 'Episode 01', duration: '24 min', rating: '9,2', art: 'art-artifact', glyph: '影', rune: 'KUROHANA', description: 'A shattered seal. A world beneath a crimson moon. And a blade that remembers everything.', progress: 16 },
-  { id: 'mondmeer', title: 'The Moon Sea', subtitle: 'Where the Stars Sleep', type: 'Manhwa', genre: 'Adventure', episode: 'Chapter 08', duration: '18 min', rating: '8,9', art: 'art-river', glyph: '月', rune: 'TSUKI NO UMI', description: 'A cartographer finds a path on an island that appears only at low tide in starlight.' },
-  { id: 'rote-fäden', title: 'Red Threads', subtitle: 'A Meeting in the Snow', type: 'Anime', genre: 'Romance', episode: 'Episode 04', duration: '22 min', rating: '8,7', art: 'art-rose', glyph: '赤', rune: 'NOIR ITO', description: 'Two strangers follow the same red threads through a city that changes every night.' },
-  { id: 'neunte-tor', title: 'The Ninth Gate', subtitle: 'Beneath the Old City', type: 'Anime', genre: 'Action', episode: 'Episode 02', duration: '24 min', rating: '9,0', art: 'art-ember', glyph: '九', rune: 'GATE 09', description: 'Beneath the streets, a labyrinth awakens that only the boldest can leave again.' },
-  { id: 'wolkenlaeufer', title: 'Cloudrunners', subtitle: 'The Floating Map', type: 'Manhwa', genre: 'Fantasy', episode: 'Chapter 12', duration: '16 min', rating: '8,8', art: 'art-violet', glyph: '雲', rune: 'SKYBOUND', description: 'A young courier discovers a map to cities drifting high above the clouds.' },
-  { id: 'winterlicht', title: 'Winterlight', subtitle: 'The House at the Edge', type: 'Anime', genre: 'Drama', episode: 'Episode 06', duration: '23 min', rating: '8,6', art: 'art-frost', glyph: '雪', rune: 'FUYU', description: 'In a house at the edge of the forest, letters keep memories no one knows anymore.' },
-  { id: 'goldene-stadt', title: 'The Golden City', subtitle: 'A Promise of Dust', type: 'Manhwa', genre: 'Adventure', episode: 'Chapter 03', duration: '17 min', rating: '9,1', art: 'art-gold', glyph: '金', rune: 'SUNWARD', description: 'A thief searches the sea of sand for a city that exists only in old stories.' },
-  { id: 'sternenfall', title: 'Stardrop', subtitle: 'Signal from Nowhere', type: 'Anime', genre: 'Sci-Fi', episode: 'Episode 01', duration: '25 min', rating: '8,9', art: 'art-cosmos', glyph: '星', rune: 'ORBIT ZERO', description: 'A forgotten signal reaches the last research station at the edge of the solar system.' },
-  { id: 'gruener-mond', title: 'The Green Moon', subtitle: 'Guardian of the Grove', type: 'Manhwa', genre: 'Fantasy', episode: 'Chapter 06', duration: '19 min', rating: '8,5', art: 'art-green', glyph: '森', rune: 'MIDORI', description: 'A new guardian must save the forest before the next full moon rises.' },
-  { id: 'echo', title: 'Echo of the Deep', subtitle: 'The Voice in the Lake', type: 'Anime', genre: 'Mystery', episode: 'Episode 03', duration: '23 min', rating: '8,8', art: 'art-night', glyph: '深', rune: 'ECHO', description: 'Every night, a lake answers the questions no one dares to ask out loud.' },
-  { id: 'kirschblut', title: 'Cherryblood', subtitle: 'Beyond the Garden Gate', type: 'Anime', genre: 'Action', episode: 'Episode 05', duration: '24 min', rating: '9,0', art: 'art-aura', glyph: '桜', rune: 'BLOOM', description: 'A swordswoman and a wandering healer face the same decision.' },
-  { id: 'aschefalter', title: 'Ashen Wings', subtitle: 'Light in the Ruins', type: 'Manhwa', genre: 'Fantasy', episode: 'Chapter 09', duration: '18 min', rating: '8,7', art: 'art-ember', glyph: '蝶', rune: 'ASHEN WING', description: 'From the ruins of an old world, a butterfly carries a message for the future.' }
-];
+// The library starts empty. Only episodes added on this device are shown.
+const titles = [];
 
 const grid = document.getElementById('catalogGrid');
 const emptyState = document.getElementById('emptyState');
@@ -99,21 +87,23 @@ function visibleItems() {
   let list = allItems();
   if (view === 'anime') list = list.filter(item => item.type === 'Anime' || item.type === 'Film');
   if (view === 'manhwa') list = list.filter(item => item.type === 'Manhwa');
+  if (view === 'series') list = list.filter(item => String(item.series || '').trim());
   if (view === 'saved') {
     const saved = new Set(getSaved());
     list = list.filter(item => saved.has(item.id));
   }
   if (activeGenre !== 'All') list = list.filter(item => item.genre === activeGenre);
   const query = searchInput.value.trim().toLocaleLowerCase('en');
-  if (query) list = list.filter(item => [item.title, item.subtitle, item.genre, item.type, item.description, item.episode].join(' ').toLocaleLowerCase('en').includes(query));
+  if (query) list = list.filter(item => [item.title, item.subtitle, item.genre, item.type, item.description, item.episode, item.series].join(' ').toLocaleLowerCase('en').includes(query));
   return list;
 }
 
 function refreshSectionHeading() {
   const headings = {
-    discover: ['FICTIONAL SAMPLE STORIES', 'Your next chapter'],
+    discover: ['YOUR LIBRARY', 'Your next chapter'],
     anime: ['ANIME FOR YOUR NEXT BINGE', 'Discover anime'],
     manhwa: ['MANHWA IN MOTION', 'Manhwa stories'],
+    series: ['YOUR COLLECTIONS', 'Series'],
     saved: ['YOUR PERSONAL COLLECTION', 'My List']
   };
   const [eyebrow, title] = headings[view] || headings.discover;
@@ -124,39 +114,63 @@ function refreshSectionHeading() {
 function makeCard(item) {
   const isSaved = getSaved().includes(item.id);
   const local = item.local === true;
-  const artClass = local ? 'art-ember' : (item.art || 'art-violet');
+  const artClass = local ? 'art-city' : (item.art || 'art-hero');
   const topLabel = local ? 'LOCAL' : item.type;
-  const chapter = local ? (item.episode || 'Your episode') : item.subtitle;
-  const progress = item.progress ? `<div class="progress-rail" aria-label="${item.progress} % watched"><i style="width:${Number(item.progress)}%"></i></div>` : '';
+  const chapter = item.series ? `${item.series} · ${item.episode || 'Episode'}` : (item.episode || 'Your episode');
+  const posStyle = item.backgroundPosition ? ` style="background-position:${safeText(item.backgroundPosition)}"` : '';
   return `<article class="poster-card" data-item-id="${safeText(item.id)}">
     <div class="poster-wrap">
-      <button class="poster-art ${artClass}" type="button" data-play="${safeText(item.id)}" aria-label="${local ? 'Play local upload: ' : 'Open preview: '}${safeText(item.title)}">
+      <button class="poster-art ${artClass}"${posStyle} type="button" data-play="${safeText(item.id)}" aria-label="${local ? 'Play local upload: ' : 'Open preview: '}${safeText(item.title)}">
         <span class="poster-wash"></span>
-        <span class="poster-topline"><span class="poster-type ${local ? 'poster-local' : ''}">${safeText(topLabel)}</span><span class="poster-rune" aria-hidden="true">${safeText(item.rune || 'NOIR')}</span></span>
-        <span class="poster-ornament" aria-hidden="true"><span class="poster-glyph">${safeText(item.glyph || '映')}</span></span>
+        <span class="poster-topline"><span class="poster-type ${local ? 'poster-local' : ''}">${safeText(topLabel)}</span></span>
         <span class="poster-bottom"><span class="poster-chapter">${safeText(chapter || item.episode || '')}</span><span class="poster-title">${safeText(item.title)}</span><span class="poster-subtitle">${safeText(item.genre || 'Story')}</span></span>
       </button>
       <button class="favorite-button ${isSaved ? 'is-saved' : ''}" type="button" data-save="${safeText(item.id)}" aria-label="${isSaved ? 'Remove from My List' : 'Add to My List'}: ${safeText(item.title)}" aria-pressed="${isSaved}">${isSaved ? '♥' : '♡'}</button>
     </div>
-    <div class="poster-info"><strong>${safeText(item.type || 'Anime')}</strong><span>${safeText(item.duration || item.episode || 'New story')}</span><span class="poster-rating">★ ${safeText(item.rating || '—')}</span></div>
-    ${progress}
+    <div class="poster-info"><strong>${safeText(item.type || 'Anime')}</strong><span>${safeText(item.episode || 'New episode')}</span></div>
   </article>`;
 }
 
 function render() {
   refreshSectionHeading();
   const list = visibleItems();
-  grid.innerHTML = list.map(makeCard).join('');
+  if (view === 'series') {
+    const groups = new Map();
+    for (const item of list) {
+      const name = item.series.trim();
+      const key = name.toLocaleLowerCase('en');
+      if (!groups.has(key)) groups.set(key, { name, items: [] });
+      groups.get(key).items.push(item);
+    }
+    grid.classList.add('catalog-grid--series');
+    const episodeOrder = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+    grid.innerHTML = [...groups.values()].map(group => `<section class="series-group"><h3>${safeText(group.name)}</h3><div class="series-row">${group.items.sort((a, b) => episodeOrder.compare(a.episode || '', b.episode || '')).map(makeCard).join('')}</div></section>`).join('');
+  } else {
+    grid.classList.remove('catalog-grid--series');
+    grid.innerHTML = list.map(makeCard).join('');
+  }
   const count = list.length;
   resultCount.textContent = `${count} ${count === 1 ? 'story' : 'stories'}`;
   emptyState.hidden = count !== 0;
   grid.hidden = count === 0;
   document.querySelectorAll('.nav-link').forEach(button => button.classList.toggle('is-active', button.dataset.view === view));
-  const saved = getSaved();
-  const heroSaved = saved.includes('kurohana');
-  const heroButton = document.getElementById('heroSave');
-  heroButton.setAttribute('aria-pressed', String(heroSaved));
-  heroButton.innerHTML = `<span class="plus-icon" aria-hidden="true">${heroSaved ? '✓' : '+'}</span><span>${heroSaved ? 'On your list' : 'My List'}</span>`;
+  const emptyTitle = document.getElementById('emptyTitle');
+  const emptyCopy = document.getElementById('emptyCopy');
+  if (!uploads.length) {
+    emptyTitle.textContent = 'Your library is waiting';
+    emptyCopy.textContent = 'Add an episode in Creator Studio to start your collection in this browser.';
+  } else if (view === 'series' && !searchInput.value && activeGenre === 'All') {
+    emptyTitle.textContent = 'No series yet';
+    emptyCopy.textContent = 'Add a series name when uploading an episode to group your stories here.';
+  } else if (view === 'saved' && !searchInput.value && activeGenre === 'All') {
+    emptyTitle.textContent = 'Your list is empty';
+    emptyCopy.textContent = 'Save a story from your library to see it here.';
+  } else {
+    emptyTitle.textContent = 'No stories found';
+    emptyCopy.textContent = 'Try another search or category.';
+  }
+  document.getElementById('clearFilters').hidden = !uploads.length;
+
 }
 
 function showToast(message) {
@@ -201,6 +215,7 @@ function openPlayer(id) {
   const item = allItems().find(entry => entry.id === id);
   if (!item) return;
   document.getElementById('playerTitle').textContent = item.title;
+  document.getElementById('placeholderTitle').textContent = item.title;
   document.getElementById('playerDescription').textContent = item.description || `${item.episode || 'Your episode'} · ${item.genre || 'Story'}`;
   document.getElementById('playerMeta').textContent = item.local ? 'YOUR UPLOAD · LOCAL PREVIEW' : 'NOIR ORIGINAL · DESIGN PREVIEW';
   if (item.local && item.file instanceof Blob) {
@@ -236,6 +251,53 @@ function setGenre(genre) {
   activeGenre = genre;
   document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === genre));
   render();
+}
+
+/* NOIR AI mood finder — local, rule-based preview (no server AI yet). */
+const aiForm = document.getElementById('aiForm');
+const aiInput = document.getElementById('aiInput');
+const aiResult = document.getElementById('aiResult');
+
+function moodWords(text) {
+  return String(text || '').toLocaleLowerCase('en').split(/[^a-z0-9]+/).filter(word => word.length > 2);
+}
+
+function recommendForMood(text) {
+  const words = moodWords(text);
+  if (!words.length) return null;
+  let best = null;
+  let bestScore = 0;
+  for (const item of allItems()) {
+    const haystack = [item.title, item.subtitle, item.genre, item.type, item.description, item.series, item.mood || ''].join(' ').toLocaleLowerCase('en');
+    let score = 0;
+    for (const word of words) {
+      if (haystack.includes(word)) score += 2;
+      else if (word.length >= 5 && haystack.includes(word.slice(0, 5))) score += 1;
+    }
+    if (score > bestScore) { bestScore = score; best = item; }
+  }
+  return bestScore > 0 ? best : null;
+}
+
+if (aiForm) {
+  aiForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = aiInput.value.trim();
+    const pick = recommendForMood(text);
+    if (!text) {
+      aiResult.textContent = 'Tell NOIR how you feel — for example “rainy night, lost city” — and it will pick a story for you.';
+      return;
+    }
+    if (!uploads.length) {
+      aiResult.textContent = 'Add an episode in Creator Studio first; the mood finder searches your local library.';
+      return;
+    }
+    if (!pick) {
+      aiResult.innerHTML = `No close match on this shelf yet. Try words like <strong>winter</strong>, <strong>ocean</strong>, <strong>desert</strong> or <strong>dark fantasy</strong>.`;
+      return;
+    }
+    aiResult.innerHTML = `For “${safeText(text)}”, NOIR suggests <strong>${safeText(pick.title)}</strong> — ${safeText(pick.description)} <button class="button button--primary" type="button" data-play="${safeText(pick.id)}">Open preview</button>`;
+  });
 }
 
 async function refreshUploads() {
@@ -285,9 +347,9 @@ uploadForm.addEventListener('submit', async event => {
     type: String(form.get('type') || 'Anime'),
     genre: String(form.get('genre') || 'Fantasy'),
     episode: String(form.get('episode') || 'Your episode').trim(),
+    series: String(form.get('series') || '').trim(),
     description: String(form.get('description') || '').trim() || 'Your own story from your Creator Studio.',
     duration: 'Your video',
-    rating: '—',
     createdAt: Date.now(),
     local: true,
     file
@@ -310,7 +372,7 @@ uploadForm.addEventListener('submit', async event => {
     showToast(error?.name === 'QuotaExceededError' ? 'Local browser storage is full. Remove old files or use a smaller video.' : 'Saving failed: ' + error.message);
   } finally {
     submit.disabled = false;
-    submit.innerHTML = '<span class="play-triangle" aria-hidden="true"></span> Add to local library';
+    submit.textContent = 'Add to local library';
   }
 });
 
@@ -332,9 +394,11 @@ document.addEventListener('click', async event => {
     const id = deleteButton.dataset.deleteUpload;
     const item = uploads.find(entry => entry.id === id);
     if (!item) return;
+    if (!window.confirm(`Delete "${item.title}" from this browser? This cannot be undone.`)) return;
     try {
       await deleteUploadFromDb(id);
       uploads = uploads.filter(entry => entry.id !== id);
+      setSaved(getSaved().filter(savedId => savedId !== id));
       closePlayer();
       render();
       showToast(`"${item.title}" was removed from this browser.`);
@@ -349,9 +413,9 @@ document.addEventListener('click', async event => {
     activeGenre = 'All';
     document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'All'));
     render();
+    document.getElementById('library').scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
-  if (event.target.closest('#heroSave')) return toggleSave('kurohana');
   if (event.target.closest('#clearFilters')) {
     searchInput.value = '';
     activeGenre = 'All';
@@ -362,8 +426,12 @@ document.addEventListener('click', async event => {
 });
 
 searchInput.addEventListener('input', render);
-document.getElementById('scrollLeft').addEventListener('click', () => grid.scrollBy({ left: -640, behavior: 'smooth' }));
-document.getElementById('scrollRight').addEventListener('click', () => grid.scrollBy({ left: 640, behavior: 'smooth' }));
+function scrollShelf(amount) {
+  const shelf = view === 'series' ? grid.querySelector('.series-row') : grid;
+  if (shelf) shelf.scrollBy({ left: amount, behavior: 'smooth' });
+}
+document.getElementById('scrollLeft').addEventListener('click', () => scrollShelf(-640));
+document.getElementById('scrollRight').addEventListener('click', () => scrollShelf(640));
 document.getElementById('openStudio').addEventListener('click', openStudio);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {

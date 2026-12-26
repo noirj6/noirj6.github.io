@@ -1,6 +1,6 @@
-# NOIR — Stories in Motion
+# NOIR — Stories in the Dark
 
-Ein responsiver Streaming-Website-Prototyp mit dunklem Liquid-Glass-Look und Crimson-Red-Akzenten. Die Oberfläche zeigt Anime- und Manhwa-Beispielwelten, Suche, Genre-Filter, „Meine Liste“, einen Player-Dialog und ein Creator Studio.
+Ein responsiver Website-Prototyp mit dunklem Crimson-Liquid-Glass-Look. Die Bibliothek startet ohne Beispielgeschichten. Im Creator Studio lassen sich lokale Episoden hinzufügen und über einen gemeinsamen Seriennamen gruppieren. Suche, Genre-Filter, „My List“ und ein Player sind enthalten. Der Mood Finder ist eine lokale, regelbasierte Keyword-Demo und noch kein KI-Modell.
 
 ## Lokal starten
 
@@ -10,7 +10,7 @@ Im Projektordner einen einfachen Webserver starten:
 python3 -m http.server 8000
 ```
 
-Danach `http://localhost:8000` öffnen. Für die lokale Vorschau lassen sich eigene Videodateien über **Creator Studio** hinzufügen. Die Videos werden im IndexedDB-Speicher dieses Browsers abgelegt und sind nur auf diesem Gerät und unter dieser Website-Adresse wieder auffindbar.
+Danach `http://localhost:8000` öffnen. Für die lokale Vorschau lassen sich eigene Videodateien über **Creator Studio** hinzufügen. Ein optionaler Serienname gruppiert Episoden in der Serienansicht. Die Videos werden im IndexedDB-Speicher des Browserprofils für diese Website-Adresse abgelegt, sind nicht öffentlich und können beim Löschen der Websitedaten verloren gehen.
 
 ## Wichtige Produktionsgrenze
 
@@ -22,4 +22,4 @@ Für einen echten Admin-Zugang per verifizierter E-Mail und öffentliche Uploads
 
 Der Workflow unter `.github/workflows/deploy.yml` ist vorbereitet. Nach dem Push auf den Branch `main` kann GitHub Pages die Website aus diesem Repository veröffentlichen. Bei einem kostenlosen GitHub-Konto ist dafür ein **öffentliches Repository** nötig; der Quellcode ist dann öffentlich einsehbar. Die voraussichtliche Adresse ist `https://<github-benutzername>.github.io/noir-stream/`. Der Workflow wird erst wirksam, wenn das Repository existiert und Pages in den Repository-Einstellungen aktiviert wurde.
 
-Die Bilddateien unter `assets/` sind lokale Hintergrund- und Cover-Assets für die Vorschau. Alle Titel und Storytexte sind fiktionale Platzhalter.
+Die Bilddateien unter `assets/` sind lokale Hintergrund- und Cover-Assets für die Vorschau.
