@@ -45,7 +45,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
-.brand { color: var(--white); text-decoration: none; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: .34em; white-space: nowrap; }
+.brand { color: var(--white); text-decoration: none; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; letter-spacing: .18em; white-space: nowrap; }
 .brand-period { color: var(--crimson); letter-spacing: 0; }
 .main-nav { display: flex; align-items: center; gap: 3px; flex: 1; }
 .nav-link { position: relative; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); padding: 9px 13px; cursor: pointer; font-size: 13px; font-weight: 500; letter-spacing: .01em; transition: color .2s ease, background .2s ease, border-color .2s ease, transform .18s ease; white-space: nowrap; }
