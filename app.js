@@ -1,16 +1,16 @@
 const titles = [
-  { id: 'kurohana', title: 'Schatten aus Kurohana', subtitle: 'Der rote Schwur', type: 'Anime', genre: 'Fantasy', episode: 'Folge 01', duration: '24 Min.', rating: '9,2', art: 'art-artifact', glyph: '影', rune: 'KUROHANA', description: 'Ein zerbrochenes Siegel. Eine Welt im roten Mondlicht. Und eine Klinge, die sich an alles erinnert.', progress: 16 },
-  { id: 'mondmeer', title: 'Das Mondmeer', subtitle: 'Wo die Sterne schlafen', type: 'Manhwa', genre: 'Abenteuer', episode: 'Kapitel 08', duration: '18 Min.', rating: '8,9', art: 'art-river', glyph: '月', rune: 'TSUKI NO UMI', description: 'Eine Kartografin findet auf einer Insel einen Weg, der nur bei Ebbe im Sternenlicht sichtbar wird.' },
-  { id: 'rote-fäden', title: 'Rote Fäden', subtitle: 'Eine Begegnung im Schnee', type: 'Anime', genre: 'Romantik', episode: 'Folge 04', duration: '22 Min.', rating: '8,7', art: 'art-rose', glyph: '赤', rune: 'NOIR ITO', description: 'Zwei Fremde folgen denselben roten Fäden durch eine Stadt, die sich jede Nacht verändert.' },
-  { id: 'neunte-tor', title: 'Das neunte Tor', subtitle: 'Unter der alten Stadt', type: 'Anime', genre: 'Action', episode: 'Folge 02', duration: '24 Min.', rating: '9,0', art: 'art-ember', glyph: '九', rune: 'GATE 09', description: 'Unter den Straßen erwacht ein Labyrinth, das nur die Mutigsten wieder gehen lässt.' },
-  { id: 'wolkenlaeufer', title: 'Wolkenläufer', subtitle: 'Die schwebende Karte', type: 'Manhwa', genre: 'Fantasy', episode: 'Kapitel 12', duration: '16 Min.', rating: '8,8', art: 'art-violet', glyph: '雲', rune: 'SKYBOUND', description: 'Ein junger Bote entdeckt eine Karte zu Städten, die hoch über den Wolken treiben.' },
-  { id: 'winterlicht', title: 'Winterlicht', subtitle: 'Das Haus am Ende', type: 'Anime', genre: 'Drama', episode: 'Folge 06', duration: '23 Min.', rating: '8,6', art: 'art-frost', glyph: '雪', rune: 'FUYU', description: 'In einem Haus am Rand des Waldes bewahren Briefe Erinnerungen, die niemand mehr kennt.' },
-  { id: 'goldene-stadt', title: 'Die goldene Stadt', subtitle: 'Ein Versprechen aus Staub', type: 'Manhwa', genre: 'Abenteuer', episode: 'Kapitel 03', duration: '17 Min.', rating: '9,1', art: 'art-gold', glyph: '金', rune: 'SUNWARD', description: 'Eine Diebin sucht im Sandmeer nach einer Stadt, die nur in alten Geschichten existiert.' },
-  { id: 'sternenfall', title: 'Sternenfall', subtitle: 'Signal aus dem Nichts', type: 'Anime', genre: 'Science-Fiction', episode: 'Folge 01', duration: '25 Min.', rating: '8,9', art: 'art-cosmos', glyph: '星', rune: 'ORBIT ZERO', description: 'Ein vergessenes Signal erreicht die letzte Forschungsstation am Rand des Sonnensystems.' },
-  { id: 'gruener-mond', title: 'Der grüne Mond', subtitle: 'Wächter des Hains', type: 'Manhwa', genre: 'Fantasy', episode: 'Kapitel 06', duration: '19 Min.', rating: '8,5', art: 'art-green', glyph: '森', rune: 'MIDORI', description: 'Ein neuer Hüter muss den Wald retten, bevor der nächste Vollmond aufgeht.' },
-  { id: 'echo', title: 'Echo der Tiefe', subtitle: 'Die Stimme im See', type: 'Anime', genre: 'Mystery', episode: 'Folge 03', duration: '23 Min.', rating: '8,8', art: 'art-night', glyph: '深', rune: 'ECHO', description: 'Jede Nacht antwortet ein See auf die Fragen, die niemand laut stellen möchte.' },
-  { id: 'kirschblut', title: 'Kirschblut', subtitle: 'Jenseits des Gartentors', type: 'Anime', genre: 'Action', episode: 'Folge 05', duration: '24 Min.', rating: '9,0', art: 'art-aura', glyph: '桜', rune: 'BLOOM', description: 'Eine Schwertkämpferin und ein wandernder Heiler stehen vor derselben Entscheidung.' },
-  { id: 'aschefalter', title: 'Aschefalter', subtitle: 'Licht in der Ruine', type: 'Manhwa', genre: 'Fantasy', episode: 'Kapitel 09', duration: '18 Min.', rating: '8,7', art: 'art-ember', glyph: '蝶', rune: 'ASHEN WING', description: 'Aus den Ruinen einer alten Welt fliegt ein Falter mit einer Nachricht für die Zukunft.' }
+  { id: 'kurohana', title: 'Shadows of Kurohana', subtitle: 'The Crimson Oath', type: 'Anime', genre: 'Fantasy', episode: 'Episode 01', duration: '24 min', rating: '9,2', art: 'art-artifact', glyph: '影', rune: 'KUROHANA', description: 'A shattered seal. A world beneath a crimson moon. And a blade that remembers everything.', progress: 16 },
+  { id: 'mondmeer', title: 'The Moon Sea', subtitle: 'Where the Stars Sleep', type: 'Manhwa', genre: 'Adventure', episode: 'Chapter 08', duration: '18 min', rating: '8,9', art: 'art-river', glyph: '月', rune: 'TSUKI NO UMI', description: 'A cartographer finds a path on an island that appears only at low tide in starlight.' },
+  { id: 'rote-fäden', title: 'Red Threads', subtitle: 'A Meeting in the Snow', type: 'Anime', genre: 'Romance', episode: 'Episode 04', duration: '22 min', rating: '8,7', art: 'art-rose', glyph: '赤', rune: 'NOIR ITO', description: 'Two strangers follow the same red threads through a city that changes every night.' },
+  { id: 'neunte-tor', title: 'The Ninth Gate', subtitle: 'Beneath the Old City', type: 'Anime', genre: 'Action', episode: 'Episode 02', duration: '24 min', rating: '9,0', art: 'art-ember', glyph: '九', rune: 'GATE 09', description: 'Beneath the streets, a labyrinth awakens that only the boldest can leave again.' },
+  { id: 'wolkenlaeufer', title: 'Cloudrunners', subtitle: 'The Floating Map', type: 'Manhwa', genre: 'Fantasy', episode: 'Chapter 12', duration: '16 min', rating: '8,8', art: 'art-violet', glyph: '雲', rune: 'SKYBOUND', description: 'A young courier discovers a map to cities drifting high above the clouds.' },
+  { id: 'winterlicht', title: 'Winterlight', subtitle: 'The House at the Edge', type: 'Anime', genre: 'Drama', episode: 'Episode 06', duration: '23 min', rating: '8,6', art: 'art-frost', glyph: '雪', rune: 'FUYU', description: 'In a house at the edge of the forest, letters keep memories no one knows anymore.' },
+  { id: 'goldene-stadt', title: 'The Golden City', subtitle: 'A Promise of Dust', type: 'Manhwa', genre: 'Adventure', episode: 'Chapter 03', duration: '17 min', rating: '9,1', art: 'art-gold', glyph: '金', rune: 'SUNWARD', description: 'A thief searches the sea of sand for a city that exists only in old stories.' },
+  { id: 'sternenfall', title: 'Stardrop', subtitle: 'Signal from Nowhere', type: 'Anime', genre: 'Sci-Fi', episode: 'Episode 01', duration: '25 min', rating: '8,9', art: 'art-cosmos', glyph: '星', rune: 'ORBIT ZERO', description: 'A forgotten signal reaches the last research station at the edge of the solar system.' },
+  { id: 'gruener-mond', title: 'The Green Moon', subtitle: 'Guardian of the Grove', type: 'Manhwa', genre: 'Fantasy', episode: 'Chapter 06', duration: '19 min', rating: '8,5', art: 'art-green', glyph: '森', rune: 'MIDORI', description: 'A new guardian must save the forest before the next full moon rises.' },
+  { id: 'echo', title: 'Echo of the Deep', subtitle: 'The Voice in the Lake', type: 'Anime', genre: 'Mystery', episode: 'Episode 03', duration: '23 min', rating: '8,8', art: 'art-night', glyph: '深', rune: 'ECHO', description: 'Every night, a lake answers the questions no one dares to ask out loud.' },
+  { id: 'kirschblut', title: 'Cherryblood', subtitle: 'Beyond the Garden Gate', type: 'Anime', genre: 'Action', episode: 'Episode 05', duration: '24 min', rating: '9,0', art: 'art-aura', glyph: '桜', rune: 'BLOOM', description: 'A swordswoman and a wandering healer face the same decision.' },
+  { id: 'aschefalter', title: 'Ashen Wings', subtitle: 'Light in the Ruins', type: 'Manhwa', genre: 'Fantasy', episode: 'Chapter 09', duration: '18 min', rating: '8,7', art: 'art-ember', glyph: '蝶', rune: 'ASHEN WING', description: 'From the ruins of an old world, a butterfly carries a message for the future.' }
 ];
 
 const grid = document.getElementById('catalogGrid');
@@ -30,7 +30,7 @@ const uploadLabel = document.getElementById('uploadLabel');
 const dropZone = document.getElementById('dropZone');
 
 let view = 'discover';
-let activeGenre = 'Alle';
+let activeGenre = 'All';
 let uploads = [];
 let playerObjectUrl = null;
 let toastTimer = null;
@@ -41,24 +41,24 @@ function safeText(value) {
 }
 
 function getSaved() {
-  try { return JSON.parse(localStorage.getItem('akai-saved') || '[]'); }
+  try { return JSON.parse(localStorage.getItem('noir-saved') || '[]'); }
   catch { return []; }
 }
 function setSaved(items) {
-  try { localStorage.setItem('akai-saved', JSON.stringify(items)); }
-  catch { showToast('Deine Liste konnte nicht auf diesem Gerät gespeichert werden.'); }
+  try { localStorage.setItem('noir-saved', JSON.stringify(items)); }
+  catch { showToast('Your list could not be saved on this device.'); }
 }
 
 function openDatabase() {
   return new Promise((resolve, reject) => {
-    if (!('indexedDB' in window)) return reject(new Error('Dieser Browser unterstützt keinen lokalen Videospeicher.'));
+    if (!('indexedDB' in window)) return reject(new Error('This browser does not support local video storage.'));
     const request = indexedDB.open('noir-stream-preview', 1);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains('episodes')) db.createObjectStore('episodes', { keyPath: 'id' });
     };
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error('Der lokale Videospeicher konnte nicht geöffnet werden.'));
+    request.onerror = () => reject(request.error || new Error('Local video storage could not be opened.'));
   });
 }
 
@@ -68,7 +68,7 @@ async function getUploads() {
     const tx = db.transaction('episodes', 'readonly');
     const req = tx.objectStore('episodes').getAll();
     req.onsuccess = () => resolve((req.result || []).sort((a, b) => b.createdAt - a.createdAt));
-    req.onerror = () => reject(req.error || new Error('Uploads konnten nicht gelesen werden.'));
+    req.onerror = () => reject(req.error || new Error('Uploads could not be read.'));
     tx.oncomplete = () => db.close();
   });
 }
@@ -79,8 +79,8 @@ async function saveUpload(episode) {
     const tx = db.transaction('episodes', 'readwrite');
     tx.objectStore('episodes').put(episode);
     tx.oncomplete = () => { db.close(); resolve(); };
-    tx.onerror = () => { const error = tx.error; db.close(); reject(error || new Error('Der Browser-Speicher konnte die Datei nicht sichern.')); };
-    tx.onabort = () => { const error = tx.error; db.close(); reject(error || new Error('Speichern abgebrochen.')); };
+    tx.onerror = () => { const error = tx.error; db.close(); reject(error || new Error('Browser storage could not save the file.')); };
+    tx.onabort = () => { const error = tx.error; db.close(); reject(error || new Error('Saving was cancelled.')); };
   });
 }
 
@@ -90,7 +90,7 @@ async function deleteUploadFromDb(id) {
     const tx = db.transaction('episodes', 'readwrite');
     tx.objectStore('episodes').delete(id);
     tx.oncomplete = () => { db.close(); resolve(); };
-    tx.onerror = () => { const error = tx.error; db.close(); reject(error || new Error('Der Upload konnte nicht entfernt werden.')); };
+    tx.onerror = () => { const error = tx.error; db.close(); reject(error || new Error('The upload could not be removed.')); };
   });
 }
 
@@ -103,18 +103,18 @@ function visibleItems() {
     const saved = new Set(getSaved());
     list = list.filter(item => saved.has(item.id));
   }
-  if (activeGenre !== 'Alle') list = list.filter(item => item.genre === activeGenre);
-  const query = searchInput.value.trim().toLocaleLowerCase('de');
-  if (query) list = list.filter(item => [item.title, item.subtitle, item.genre, item.type, item.description, item.episode].join(' ').toLocaleLowerCase('de').includes(query));
+  if (activeGenre !== 'All') list = list.filter(item => item.genre === activeGenre);
+  const query = searchInput.value.trim().toLocaleLowerCase('en');
+  if (query) list = list.filter(item => [item.title, item.subtitle, item.genre, item.type, item.description, item.episode].join(' ').toLocaleLowerCase('en').includes(query));
   return list;
 }
 
 function refreshSectionHeading() {
   const headings = {
-    discover: ['FIKTIVE BEISPIELGESCHICHTEN', 'Dein nächstes Kapitel'],
-    anime: ['ANIME FÜR DEINEN NÄCHSTEN BINGE', 'Anime entdecken'],
-    manhwa: ['MANHWA IN BEWEGUNG', 'Manhwa Stories'],
-    saved: ['DEINE PERSÖNLICHE SAMMLUNG', 'Meine Liste']
+    discover: ['FICTIONAL SAMPLE STORIES', 'Your next chapter'],
+    anime: ['ANIME FOR YOUR NEXT BINGE', 'Discover anime'],
+    manhwa: ['MANHWA IN MOTION', 'Manhwa stories'],
+    saved: ['YOUR PERSONAL COLLECTION', 'My List']
   };
   const [eyebrow, title] = headings[view] || headings.discover;
   sectionEyebrow.textContent = eyebrow;
@@ -125,20 +125,20 @@ function makeCard(item) {
   const isSaved = getSaved().includes(item.id);
   const local = item.local === true;
   const artClass = local ? 'art-ember' : (item.art || 'art-violet');
-  const topLabel = local ? 'LOKAL' : item.type;
-  const chapter = local ? (item.episode || 'Eigene Episode') : item.subtitle;
-  const progress = item.progress ? `<div class="progress-rail" aria-label="${item.progress} Prozent angesehen"><i style="width:${Number(item.progress)}%"></i></div>` : '';
+  const topLabel = local ? 'LOCAL' : item.type;
+  const chapter = local ? (item.episode || 'Your episode') : item.subtitle;
+  const progress = item.progress ? `<div class="progress-rail" aria-label="${item.progress} % watched"><i style="width:${Number(item.progress)}%"></i></div>` : '';
   return `<article class="poster-card" data-item-id="${safeText(item.id)}">
     <div class="poster-wrap">
-      <button class="poster-art ${artClass}" type="button" data-play="${safeText(item.id)}" aria-label="${local ? 'Lokalen Upload abspielen: ' : 'Vorschau öffnen: '}${safeText(item.title)}">
+      <button class="poster-art ${artClass}" type="button" data-play="${safeText(item.id)}" aria-label="${local ? 'Play local upload: ' : 'Open preview: '}${safeText(item.title)}">
         <span class="poster-wash"></span>
         <span class="poster-topline"><span class="poster-type ${local ? 'poster-local' : ''}">${safeText(topLabel)}</span><span class="poster-rune" aria-hidden="true">${safeText(item.rune || 'NOIR')}</span></span>
         <span class="poster-ornament" aria-hidden="true"><span class="poster-glyph">${safeText(item.glyph || '映')}</span></span>
         <span class="poster-bottom"><span class="poster-chapter">${safeText(chapter || item.episode || '')}</span><span class="poster-title">${safeText(item.title)}</span><span class="poster-subtitle">${safeText(item.genre || 'Story')}</span></span>
       </button>
-      <button class="favorite-button ${isSaved ? 'is-saved' : ''}" type="button" data-save="${safeText(item.id)}" aria-label="${isSaved ? 'Aus Meine Liste entfernen' : 'Zu Meine Liste hinzufügen'}: ${safeText(item.title)}" aria-pressed="${isSaved}">${isSaved ? '♥' : '♡'}</button>
+      <button class="favorite-button ${isSaved ? 'is-saved' : ''}" type="button" data-save="${safeText(item.id)}" aria-label="${isSaved ? 'Remove from My List' : 'Add to My List'}: ${safeText(item.title)}" aria-pressed="${isSaved}">${isSaved ? '♥' : '♡'}</button>
     </div>
-    <div class="poster-info"><strong>${safeText(item.type || 'Anime')}</strong><span>${safeText(item.duration || item.episode || 'Neue Story')}</span><span class="poster-rating">★ ${safeText(item.rating || '—')}</span></div>
+    <div class="poster-info"><strong>${safeText(item.type || 'Anime')}</strong><span>${safeText(item.duration || item.episode || 'New story')}</span><span class="poster-rating">★ ${safeText(item.rating || '—')}</span></div>
     ${progress}
   </article>`;
 }
@@ -148,7 +148,7 @@ function render() {
   const list = visibleItems();
   grid.innerHTML = list.map(makeCard).join('');
   const count = list.length;
-  resultCount.textContent = `${count} ${count === 1 ? 'Geschichte' : 'Geschichten'}`;
+  resultCount.textContent = `${count} ${count === 1 ? 'story' : 'stories'}`;
   emptyState.hidden = count !== 0;
   grid.hidden = count === 0;
   document.querySelectorAll('.nav-link').forEach(button => button.classList.toggle('is-active', button.dataset.view === view));
@@ -156,7 +156,7 @@ function render() {
   const heroSaved = saved.includes('kurohana');
   const heroButton = document.getElementById('heroSave');
   heroButton.setAttribute('aria-pressed', String(heroSaved));
-  heroButton.innerHTML = `<span class="plus-icon" aria-hidden="true">${heroSaved ? '✓' : '+'}</span><span>${heroSaved ? 'Auf deiner Liste' : 'Meine Liste'}</span>`;
+  heroButton.innerHTML = `<span class="plus-icon" aria-hidden="true">${heroSaved ? '✓' : '+'}</span><span>${heroSaved ? 'On your list' : 'My List'}</span>`;
 }
 
 function showToast(message) {
@@ -201,8 +201,8 @@ function openPlayer(id) {
   const item = allItems().find(entry => entry.id === id);
   if (!item) return;
   document.getElementById('playerTitle').textContent = item.title;
-  document.getElementById('playerDescription').textContent = item.description || `${item.episode || 'Eigene Episode'} · ${item.genre || 'Story'}`;
-  document.getElementById('playerMeta').textContent = item.local ? 'DEIN UPLOAD · LOKALE VORSCHAU' : 'NOIR ORIGINAL · DESIGN-VORSCHAU';
+  document.getElementById('playerDescription').textContent = item.description || `${item.episode || 'Your episode'} · ${item.genre || 'Story'}`;
+  document.getElementById('playerMeta').textContent = item.local ? 'YOUR UPLOAD · LOCAL PREVIEW' : 'NOIR ORIGINAL · DESIGN PREVIEW';
   if (item.local && item.file instanceof Blob) {
     playerPlaceholder.hidden = true;
     videoPlayer.hidden = false;
@@ -229,7 +229,7 @@ function toggleSave(id) {
   setSaved(saved);
   render();
   const item = allItems().find(entry => entry.id === id);
-  showToast(index >= 0 ? `„${item?.title || 'Titel'}“ aus Meine Liste entfernt.` : `„${item?.title || 'Titel'}“ zu Meine Liste hinzugefügt.`);
+  showToast(index >= 0 ? `"${item?.title || 'this title'}" removed from My List.` : `"${item?.title || 'this title'}" added to My List.`);
 }
 
 function setGenre(genre) {
@@ -243,9 +243,9 @@ async function refreshUploads() {
     uploads = await getUploads();
   } catch (error) {
     uploads = [];
-    if (!sessionStorage.getItem('akai-storage-notice')) {
-      showToast('Lokaler Videospeicher nicht verfügbar: ' + error.message);
-      sessionStorage.setItem('akai-storage-notice', '1');
+    if (!sessionStorage.getItem('noir-storage-notice')) {
+      showToast('Local video storage unavailable: ' + error.message);
+      sessionStorage.setItem('noir-storage-notice', '1');
     }
   }
   render();
@@ -254,39 +254,39 @@ async function refreshUploads() {
 function selectedFile() { return videoFileInput.files && videoFileInput.files[0]; }
 videoFileInput.addEventListener('change', () => {
   const file = selectedFile();
-  uploadLabel.textContent = file ? `Ausgewählt: ${file.name}` : 'Video hier ablegen oder Datei auswählen';
+  uploadLabel.textContent = file ? `Selected: ${file.name}` : 'Drop a video here or choose a file';
 });
 
 ['dragenter', 'dragover'].forEach(name => dropZone.addEventListener(name, event => { event.preventDefault(); dropZone.classList.add('is-dragging'); }));
 ['dragleave', 'drop'].forEach(name => dropZone.addEventListener(name, event => { event.preventDefault(); dropZone.classList.remove('is-dragging'); }));
 dropZone.addEventListener('drop', event => {
   const file = [...(event.dataTransfer?.files || [])].find(entry => entry.type.startsWith('video/'));
-  if (!file) return showToast('Bitte wähle eine Videodatei aus.');
+  if (!file) return showToast('Please choose a video file.');
   try {
     const transfer = new DataTransfer();
     transfer.items.add(file);
     videoFileInput.files = transfer.files;
-    uploadLabel.textContent = `Ausgewählt: ${file.name}`;
+    uploadLabel.textContent = `Selected: ${file.name}`;
   } catch {
-    showToast('Nutze bitte „Datei auswählen“, um dieses Video hinzuzufügen.');
+    showToast('Please use "choose a file" to add this video.');
   }
 });
 
 uploadForm.addEventListener('submit', async event => {
   event.preventDefault();
   const file = selectedFile();
-  if (!file || !file.type.startsWith('video/')) return showToast('Bitte wähle eine gültige Videodatei aus.');
+  if (!file || !file.type.startsWith('video/')) return showToast('Please choose a valid video file.');
   const form = new FormData(uploadForm);
   const title = String(form.get('title') || '').trim();
-  if (!title) return showToast('Gib deiner Episode einen Titel.');
+  if (!title) return showToast('Give your episode a title.');
   const episode = {
     id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     title,
     type: String(form.get('type') || 'Anime'),
     genre: String(form.get('genre') || 'Fantasy'),
-    episode: String(form.get('episode') || 'Eigene Episode').trim(),
-    description: String(form.get('description') || '').trim() || 'Eigene Geschichte aus deinem Creator Studio.',
-    duration: 'Dein Video',
+    episode: String(form.get('episode') || 'Your episode').trim(),
+    description: String(form.get('description') || '').trim() || 'Your own story from your Creator Studio.',
+    duration: 'Your video',
     rating: '—',
     createdAt: Date.now(),
     local: true,
@@ -294,27 +294,27 @@ uploadForm.addEventListener('submit', async event => {
   };
   const submit = uploadForm.querySelector('[type="submit"]');
   submit.disabled = true;
-  submit.innerHTML = 'Wird lokal gespeichert …';
+  submit.innerHTML = 'Saving locally…';
   try {
     await saveUpload(episode);
     uploads.unshift(episode);
     uploadForm.reset();
-    uploadLabel.textContent = 'Video hier ablegen oder Datei auswählen';
+    uploadLabel.textContent = 'Drop a video here or choose a file';
     closeStudio();
     view = 'discover';
-    activeGenre = 'Alle';
-    document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'Alle'));
+    activeGenre = 'All';
+    document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'All'));
     render();
-    showToast('Episode ist in deiner lokalen Vorschau. Wähle die Karte zum Abspielen.');
+    showToast('Episode added to your local preview. Tap its card to play it.');
   } catch (error) {
-    showToast(error?.name === 'QuotaExceededError' ? 'Der lokale Browser-Speicher ist voll. Entferne alte Dateien oder nutze ein kleineres Video.' : 'Speichern fehlgeschlagen: ' + error.message);
+    showToast(error?.name === 'QuotaExceededError' ? 'Local browser storage is full. Remove old files or use a smaller video.' : 'Saving failed: ' + error.message);
   } finally {
     submit.disabled = false;
-    submit.innerHTML = '<span class="play-triangle" aria-hidden="true"></span> Zur lokalen Bibliothek hinzufügen';
+    submit.innerHTML = '<span class="play-triangle" aria-hidden="true"></span> Add to local library';
   }
 });
 
-uploadForm.addEventListener('reset', () => { uploadLabel.textContent = 'Video hier ablegen oder Datei auswählen'; });
+uploadForm.addEventListener('reset', () => { uploadLabel.textContent = 'Drop a video here or choose a file'; });
 
 document.addEventListener('click', async event => {
   const openButton = event.target.closest('[data-open-studio]');
@@ -337,8 +337,8 @@ document.addEventListener('click', async event => {
       uploads = uploads.filter(entry => entry.id !== id);
       closePlayer();
       render();
-      showToast(`„${item.title}“ wurde aus diesem Browser entfernt.`);
-    } catch (error) { showToast('Löschen fehlgeschlagen: ' + error.message); }
+      showToast(`"${item.title}" was removed from this browser.`);
+    } catch (error) { showToast('Deleting failed: ' + error.message); }
     return;
   }
   const filterButton = event.target.closest('[data-genre]');
@@ -346,17 +346,17 @@ document.addEventListener('click', async event => {
   const navButton = event.target.closest('[data-view]');
   if (navButton) {
     view = navButton.dataset.view;
-    activeGenre = 'Alle';
-    document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'Alle'));
+    activeGenre = 'All';
+    document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'All'));
     render();
     return;
   }
   if (event.target.closest('#heroSave')) return toggleSave('kurohana');
   if (event.target.closest('#clearFilters')) {
     searchInput.value = '';
-    activeGenre = 'Alle';
+    activeGenre = 'All';
     view = 'discover';
-    document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'Alle'));
+    document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'All'));
     render();
   }
 });
