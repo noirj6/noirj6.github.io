@@ -35,13 +35,13 @@
       <section class="hero" aria-labelledby="heroTitle">
         <div class="hero-text">
           <p class="eyebrow">Anime &amp; Manhwa · Creator preview</p>
-          <h1 id="heroTitle">Make room<br>for your <em>stories</em>.</h1>
-          <p class="hero-copy">A home for anime, manhwa and original worlds. Build your collection, arrange episodes into series, and bring your stories to life.</p>
+          <h1 id="heroTitle">Your stories.<br>One <em>dark</em> home.</h1>
+          <p class="hero-copy">An independent home for anime, manhwa and original stories. Explore series, discover new episodes, and find your next story.</p>
           <div class="hero-actions">
             <button class="button button--primary" type="button" data-open-studio>Add your first episode</button>
             <a class="button button--ghost" href="#library">Explore the library</a>
           </div>
-          <p class="hero-footnote">Preview · Videos added here stay on this device</p>
+          <p class="hero-footnote">Preview only · Uploads are stored on this device</p>
         </div>
         <div class="hero-figure hero-carousel" id="heroCarousel" aria-label="Latest uploads">
           <div class="hero-track" id="heroTrack"></div>
@@ -123,7 +123,7 @@
       <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">×</button>
       <p class="modal-eyebrow">Creator Studio <span class="demo-badge">Preview</span></p>
       <h2 id="studioTitle">Your story. <span>Your stream.</span></h2>
-      <p class="modal-intro">Add your own episode and play it right here in this preview.</p>
+      <p class="modal-intro">Add an episode and its details. Choose a series to number its episodes automatically. NOIR will try to create a cover from your video.</p>
       <div class="local-notice"><div><strong>Local upload</strong><span>Stored in this browser profile for this site, not public. Clearing site data can remove these videos.</span></div></div>
       <form id="uploadForm">
         <label class="upload-drop" id="dropZone" for="videoFile">
@@ -135,9 +135,10 @@
           <label class="field-label">Title<input name="title" type="text" maxlength="70" placeholder="e.g. The first chapter" required></label>
           <label class="field-label">Format<select name="type"><option value="Anime">Anime</option><option value="Manhwa">Manhwa Motion</option><option value="Film">Film</option></select></label>
           <label class="field-label">Genre<select name="genre"><option>Action</option><option>Fantasy</option><option>Adventure</option><option>Romance</option><option>Drama</option><option>Sci-Fi</option></select></label>
-          <label class="field-label">Episode / chapter<input name="episode" type="text" maxlength="30" placeholder="Episode 01"></label>
+          <label class="field-label">Episode number<input name="episodeNumber" type="number" min="1" max="999" placeholder="Auto"></label>
         </div>
-        <label class="field-label description-field">Series name (optional)<input name="series" type="text" maxlength="70" placeholder="e.g. Midnight Chronicles"></label>
+        <label class="field-label description-field">Series name<input name="series" type="text" maxlength="70" placeholder="e.g. Midnight Chronicles"></label>
+        <p class="form-help" id="episodePreview">Leave the episode number empty and NOIR will choose the next number in this series.</p>
         <label class="field-label description-field">Short description<textarea name="description" rows="2" maxlength="180" placeholder="What is this episode about?"></textarea></label>
         <label class="rights-check"><input type="checkbox" name="rights" required><span>I upload content for which I hold the necessary rights.</span></label>
         <button class="button button--primary upload-submit" type="submit">Add to local library</button>

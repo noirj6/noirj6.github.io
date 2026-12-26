@@ -20,6 +20,7 @@ const heroTrack = document.getElementById('heroTrack');
 const heroDots = document.getElementById('heroDots');
 const heroPrev = document.getElementById('heroPrev');
 const heroNext = document.getElementById('heroNext');
+const episodePreview = document.getElementById('episodePreview');
 
 let view = 'discover';
 let activeGenre = 'All';
@@ -29,6 +30,24 @@ let toastTimer = null;
 let lastFocusedElement = null;
 let heroIndex = 0;
 let heroSignature = null;
+
+function episodeNumber(item) {
+  const match = String(item?.episode || '').match(/\d+/);
+  return match ? Number(match[0]) : 0;
+}
+function formatEpisode(number) { return `Episode ${String(number).padStart(2, '0')}`; }
+function nextEpisodeNumber(series, excludeId = '') {
+  const key = String(series || '').trim().toLocaleLowerCase('en');
+  if (!key) return 1;
+  const numbers = uploads.filter(item => item.id !== excludeId && String(item.series || '').trim().toLocaleLowerCase('en') === key).map(episodeNumber).filter(Boolean);
+  return numbers.length ? Math.max(...numbers) + 1 : 1;
+}
+function formatRuntime(seconds) {
+  if (!Number.isFinite(seconds) || seconds <= 0) return '';
+  const total = Math.round(seconds);
+  const hours = Math.floor(total / 3600); const minutes = Math.floor((total % 3600) / 60); const secs = total % 60;
+  return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}` : `${minutes}:${String(secs).padStart(2, '0')}`;
+}
 
 function safeText(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -134,7 +153,7 @@ function makeCard(item) {
       </button>
       <button class="favorite-button ${isSaved ? 'is-saved' : ''}" type="button" data-save="${safeText(item.id)}" aria-label="${isSaved ? 'Remove from My List' : 'Add to My List'}: ${safeText(item.title)}" aria-pressed="${isSaved}">${isSaved ? '♥' : '♡'}</button>
     </div>
-    <div class="poster-info"><strong>${safeText(item.type || 'Anime')}</strong><span>${safeText(item.episode || 'New episode')}</span></div>
+    <div class="poster-info"><strong>${safeText(item.type || 'Anime')}</strong><span>${safeText(item.episode || 'New episode')}${item.duration && item.duration !== 'Your video' ? ` · ${safeText(item.duration)}` : ''}</span></div>
   </article>`;
 }
 
@@ -143,7 +162,7 @@ function captureVideoThumbnail(file) {
     const url = URL.createObjectURL(file);
     const video = document.createElement('video');
     let done = false;
-    const finish = value => { if (!done) { done = true; URL.revokeObjectURL(url); resolve(value); } };
+    const finish = (value = '', duration = 0) => { if (!done) { done = true; URL.revokeObjectURL(url); resolve({ thumbnail: value, duration: formatRuntime(duration) }); } };
     const timer = setTimeout(() => finish(''), 6000);
     video.muted = true; video.playsInline = true; video.preload = 'metadata';
     video.addEventListener('loadedmetadata', () => {
@@ -157,7 +176,7 @@ function captureVideoThumbnail(file) {
         canvas.width = width; canvas.height = height;
         canvas.getContext('2d').drawImage(video, 0, 0, width, height);
         clearTimeout(timer);
-        finish(canvas.toDataURL('image/jpeg', 0.72));
+        finish(canvas.toDataURL('image/jpeg', 0.72), video.duration);
       } catch { clearTimeout(timer); finish(''); }
     });
     video.addEventListener('error', () => { clearTimeout(timer); finish(''); });
@@ -168,7 +187,7 @@ function captureVideoThumbnail(file) {
 function heroSlide(item, index) {
   const isNewest = index === 0;
   const kicker = isNewest ? 'Latest upload' : 'Latest uploads';
-  const meta = [item.series ? `${item.series} · ${item.episode || 'Episode'}` : (item.episode || ''), item.type, item.genre].filter(Boolean).join(' · ');
+  const meta = [item.series ? `${item.series} · ${item.episode || 'Episode'}` : (item.episode || ''), item.type, item.genre, item.duration && item.duration !== 'Your video' ? item.duration : ''].filter(Boolean).join(' · ');
   const desc = String(item.description || '').trim() || 'Your newest story, ready to play.';
   return `<article class="hero-slide" data-hero-id="${safeText(item.id)}">
     <img class="hero-slide-media" src="${safeText(item.thumbnail || 'assets/hero-mountains.jpg')}" alt="">
@@ -245,7 +264,7 @@ function render() {
     }
     grid.classList.add('catalog-grid--series');
     const episodeOrder = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
-    grid.innerHTML = [...groups.values()].map(group => `<section class="series-group"><h3>${safeText(group.name)}</h3><div class="series-row">${group.items.sort((a, b) => episodeOrder.compare(a.episode || '', b.episode || '')).map(makeCard).join('')}</div></section>`).join('');
+    grid.innerHTML = [...groups.values()].map(group => `<section class="series-group"><h3>${safeText(group.name)} <span class="series-count">${group.items.length} ${group.items.length === 1 ? 'episode' : 'episodes'}</span></h3><div class="series-row">${group.items.sort((a, b) => (episodeNumber(a) - episodeNumber(b)) || episodeOrder.compare(a.episode || '', b.episode || '')).map(makeCard).join('')}</div></section>`).join('');
   } else {
     grid.classList.remove('catalog-grid--series');
     grid.innerHTML = list.map(makeCard).join('');
@@ -415,6 +434,23 @@ async function refreshUploads() {
 }
 
 function selectedFile() { return videoFileInput.files && videoFileInput.files[0]; }
+
+function updateEpisodePreview() {
+  if (!episodePreview) return;
+  const form = new FormData(uploadForm);
+  const series = String(form.get('series') || '').trim();
+  const entered = Number(form.get('episodeNumber'));
+  if (Number.isInteger(entered) && entered > 0) {
+    episodePreview.textContent = `This will be saved as ${formatEpisode(entered)}${series ? ` in “${series}”` : ''}.`;
+  } else if (series) {
+    episodePreview.textContent = `Next episode in “${series}”: ${formatEpisode(nextEpisodeNumber(series))}.`;
+  } else {
+    episodePreview.textContent = 'Add a series name and NOIR will choose the next episode number automatically.';
+  }
+}
+uploadForm.addEventListener('input', updateEpisodePreview);
+uploadForm.addEventListener('change', updateEpisodePreview);
+
 videoFileInput.addEventListener('change', () => {
   const file = selectedFile();
   uploadLabel.textContent = file ? `Selected: ${file.name}` : 'Drop a video here or choose a file';
@@ -442,13 +478,18 @@ uploadForm.addEventListener('submit', async event => {
   const form = new FormData(uploadForm);
   const title = String(form.get('title') || '').trim();
   if (!title) return showToast('Give your episode a title.');
+  const series = String(form.get('series') || '').trim();
+  const enteredNumber = Number(form.get('episodeNumber'));
+  const chosenNumber = Number.isInteger(enteredNumber) && enteredNumber > 0 ? enteredNumber : nextEpisodeNumber(series);
+  const duplicate = series && uploads.some(item => String(item.series || '').trim().toLocaleLowerCase('en') === series.toLocaleLowerCase('en') && episodeNumber(item) === chosenNumber);
+  if (duplicate) return showToast(`${formatEpisode(chosenNumber)} already exists in “${series}”. Choose another number.`);
   const episode = {
     id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     title,
     type: String(form.get('type') || 'Anime'),
     genre: String(form.get('genre') || 'Fantasy'),
-    episode: String(form.get('episode') || 'Your episode').trim(),
-    series: String(form.get('series') || '').trim(),
+    episode: series || enteredNumber > 0 ? formatEpisode(chosenNumber) : 'Your episode',
+    series,
     description: String(form.get('description') || '').trim() || 'Your own story from your Creator Studio.',
     duration: 'Your video',
     createdAt: Date.now(),
@@ -460,17 +501,20 @@ uploadForm.addEventListener('submit', async event => {
   submit.disabled = true;
   submit.innerHTML = 'Saving locally…';
   try {
-    episode.thumbnail = await captureVideoThumbnail(file);
+    const prepared = await captureVideoThumbnail(file);
+    episode.thumbnail = prepared.thumbnail;
+    episode.duration = prepared.duration || 'Your video';
     await saveUpload(episode);
     uploads.unshift(episode);
     uploadForm.reset();
     uploadLabel.textContent = 'Drop a video here or choose a file';
+    updateEpisodePreview();
     closeStudio();
     view = 'discover';
     activeGenre = 'All';
     document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'All'));
     render();
-    showToast('Episode added — it is now your latest upload at the top. Swipe to browse.');
+    showToast(series ? `${formatEpisode(chosenNumber)} added to “${series}” — now your latest upload.` : 'Episode added — it is now your latest upload at the top.');
     document.getElementById('heroCarousel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (error) {
     showToast(error?.name === 'QuotaExceededError' ? 'Local browser storage is full. Remove old files or use a smaller video.' : 'Saving failed: ' + error.message);
@@ -480,7 +524,7 @@ uploadForm.addEventListener('submit', async event => {
   }
 });
 
-uploadForm.addEventListener('reset', () => { uploadLabel.textContent = 'Drop a video here or choose a file'; });
+uploadForm.addEventListener('reset', () => { uploadLabel.textContent = 'Drop a video here or choose a file'; requestAnimationFrame(updateEpisodePreview); });
 
 document.addEventListener('click', async event => {
   const openButton = event.target.closest('[data-open-studio]');
@@ -551,3 +595,4 @@ document.addEventListener('keydown', event => {
 });
 
 refreshUploads();
+updateEpisodePreview();
