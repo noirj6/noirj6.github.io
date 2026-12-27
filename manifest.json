@@ -1,0 +1,10 @@
+{
+  "name": "NOIR — Stories That Stay",
+  "short_name": "NOIR",
+  "description": "An independent home for anime and manhwa stories.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070708",
+  "theme_color": "#070708",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
