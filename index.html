@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#070708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070708'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23a81735' stroke-width='2'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23f5f3f3' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
   <meta name="description" content="NOIR — an independent home for anime and manhwa stories.">
   <title>NOIR — Stories That Stay</title>
   <style>
@@ -154,6 +155,25 @@
     .page-scroll::-webkit-scrollbar-track{background:#0d0c0d}
     .page-end{height:28px}
     [data-view-panel][hidden]{display:none!important}
+
+    /* v8 polish: no clipped header buttons, back-to-top, hero counter, richer empty states */
+    .nav-links{scrollbar-width:none}
+    .nav-links::-webkit-scrollbar{display:none}
+    .nav-links a{flex:none}
+    @media(max-width:1120px){.nav-links{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-bottom:1px}}
+    @media(max-width:800px){.nav{gap:8px}.brand{margin-right:0}.search{flex:1 1 auto;min-width:0}}
+    .back-to-top{position:fixed;right:16px;bottom:24px;z-index:36;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:linear-gradient(145deg,rgba(133,17,39,.85),rgba(30,10,15,.9));color:#fff;font-size:18px;line-height:1;box-shadow:0 12px 28px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s ease,transform .25s ease;backdrop-filter:blur(14px)}
+    .back-to-top.show{opacity:1;transform:none;pointer-events:auto}
+    @media(max-width:800px){.back-to-top{right:12px;bottom:104px}}
+    .hero-count{position:absolute;right:18px;top:16px;z-index:3;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#efe6e8;border:1px solid rgba(255,255,255,.18);background:rgba(8,7,8,.5);border-radius:99px;padding:6px 12px;backdrop-filter:blur(8px)}
+    .empty{padding:38px 34px;text-align:left}
+    .empty .empty-mark{width:44px;height:44px;border-radius:12px;border:1px solid rgba(209,102,122,.4);background:rgba(133,17,39,.18);display:grid;place-items:center;font-size:19px;color:#e8dce0;margin-bottom:14px}
+    .empty strong{font-size:21px;margin-bottom:8px}
+    .empty .empty-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .empty a.btn-link{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:11px;padding:11px 15px;font-weight:650;font-size:12px;text-decoration:none}
+    .empty a.btn-link:hover{background:rgba(255,255,255,.08);border-color:rgba(219,94,119,.4)}
+    .hero-empty .hero-empty-mark{width:54px;height:54px;border-radius:16px;border:1px solid rgba(209,102,122,.45);background:rgba(133,17,39,.2);display:grid;place-items:center;font-size:24px;margin:0 auto 16px;color:#efe6e8}
+    .hero-empty .hero-hint{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9d9295;margin-top:18px}
   </style>
 </head>
 <body>
@@ -184,7 +204,7 @@
 </div><div id="upload-panel" class="upload-panel" aria-hidden="true"><div class="upload-workflow" aria-label="Episode preparation steps"><div class="workflow-step"><span>Step 1</span><strong>Choose files</strong><p>Select one episode or a batch for a series. Keep this tab open.</p></div><div class="workflow-step"><span>Step 2</span><strong>Check in parts</strong><p>The browser reads each file in parts. This is not an upload or a playback check.</p></div><div class="workflow-step"><span>Step 3</span><strong>Number &amp; sort</strong><p>Review titles and episode numbers before adding them to your library.</p></div></div><label class="dropzone" id="dropzone" for="videoFile"><strong>Select or drop one or more videos</strong><span>Episode files · stays on your device · up to 20 files and 2 GB per file in this preview · 12–27 minute episodes work best</span></label><input id="videoFile" type="file" accept="video/*" multiple hidden><form id="video-form"><div class="episode-tools"><div class="tool-card"><h3>Selected files</h3><p>Review the file order and use the arrows to rearrange it before adding the batch.</p><div class="selected-files" id="selected-files"><p class="muted">No files selected yet.</p></div><div class="chunk-box" aria-live="polite"><div class="chunk-head"><strong>Local chunk check</strong><span id="chunk-percent">0%</span></div><div class="chunk-track"><i id="chunk-bar"></i></div><div class="chunk-status" id="chunk-status">Select files to start the local preparation check.</div></div></div><div class="tool-card"><h3>Episode preview</h3><p>Automatic numbering starts after the highest existing episode in this series.</p><div class="fields" style="grid-template-columns:1fr 1fr;margin:14px 0 0"><div class="field"><label for="video-kind">Category</label><select id="video-kind"><option value="anime">Anime</option><option value="manhwa">Manhwa</option></select></div><div class="field"><label for="video-episode">Starting episode</label><input id="video-episode" type="number" min="1" max="9999" placeholder="Auto"></div></div><div class="field" style="margin-top:12px"><label for="video-series">Series name (optional)</label><input id="video-series" maxlength="100" placeholder="Series name"></div><div class="field" style="margin-top:12px"><label for="video-title">Base title (optional)</label><input id="video-title" maxlength="100" placeholder="Used when only one file is selected"></div><div class="field" style="margin-top:12px"><label for="video-description">Short description (optional, shared by this batch)</label><textarea id="video-description" rows="3" maxlength="240" placeholder="What is this episode about?"></textarea></div><div class="episode-preview" id="episode-preview"><p class="muted">Your numbered episode order will appear here.</p></div><div class="series-warning" id="series-warning" role="status"></div></div></div><div class="form-foot"><button class="btn btn-primary" type="submit">Check files &amp; add episodes</button><span class="status" id="video-status" role="status">Select one or more video files to begin.</span></div></form></div></div></section>
   </main>
   <footer class="wrap footer"><span>NOIR · Concept preview for anime &amp; manhwa</span><span>Public site preview · <a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer">YouTube @Vlog-j6 ↗</a></span></footer><div class="page-end" aria-hidden="true"></div></div></div>
-  <nav class="bottom-nav" aria-label="Mobile navigation"><a href="#top" class="active" data-bottom="top"><span class="bn-icon" aria-hidden="true">⌂</span>Home</a><a href="#discover" data-bottom="discover"><span class="bn-icon" aria-hidden="true">◉</span>Discover</a><a href="#series" data-bottom="series"><span class="bn-icon" aria-hidden="true">▦</span>Series</a><a href="#my-list" data-bottom="my-list"><span class="bn-icon" aria-hidden="true">♡</span>My List</a></nav><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-box"><div class="modal-top"><strong id="modal-title">Local video preview</strong><button class="close" type="button" id="close-modal" aria-label="Close">×</button></div><video id="player" controls playsinline></video><div class="player-tools" aria-label="Playback tools"><button class="tool-btn" type="button" id="ppBtn">Pause</button><button class="tool-btn" type="button" id="back10Btn" aria-label="Back 10 seconds">−10s</button><button class="tool-btn" type="button" id="fwd10Btn" aria-label="Forward 10 seconds">+10s</button><label class="speed-select" style="border:0;background:none;padding:0">Speed <select class="speed-select" id="speedSel" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button class="tool-btn" type="button" id="pipBtn">Picture-in-picture</button><button class="tool-btn" type="button" id="nextEpBtn">Next episode</button><label class="auto-next"><input type="checkbox" id="autoNext"> Autoplay next</label></div><div class="upnext" id="upnext" hidden><div><strong id="upnextTitle">Up next</strong><span id="upnextText">The next episode is ready.</span></div><button class="btn btn-primary" type="button" id="playNextBtn">Play next episode</button></div><div class="modal-bottom">Local preview only · no video is stored on a server. Keys: Space/K play · ←/→ seek · M mute · F fullscreen · N next episode</div></div></div>
+  <nav class="bottom-nav" aria-label="Mobile navigation"><a href="#top" class="active" data-bottom="top"><span class="bn-icon" aria-hidden="true">⌂</span>Home</a><a href="#discover" data-bottom="discover"><span class="bn-icon" aria-hidden="true">◉</span>Discover</a><a href="#series" data-bottom="series"><span class="bn-icon" aria-hidden="true">▦</span>Series</a><a href="#my-list" data-bottom="my-list"><span class="bn-icon" aria-hidden="true">♡</span>My List</a></nav><button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top of this page" title="Back to top">↑</button><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-box"><div class="modal-top"><strong id="modal-title">Local video preview</strong><button class="close" type="button" id="close-modal" aria-label="Close">×</button></div><video id="player" controls playsinline></video><div class="player-tools" aria-label="Playback tools"><button class="tool-btn" type="button" id="ppBtn">Pause</button><button class="tool-btn" type="button" id="back10Btn" aria-label="Back 10 seconds">−10s</button><button class="tool-btn" type="button" id="fwd10Btn" aria-label="Forward 10 seconds">+10s</button><label class="speed-select" style="border:0;background:none;padding:0">Speed <select class="speed-select" id="speedSel" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button class="tool-btn" type="button" id="pipBtn">Picture-in-picture</button><button class="tool-btn" type="button" id="nextEpBtn">Next episode</button><label class="auto-next"><input type="checkbox" id="autoNext"> Autoplay next</label></div><div class="upnext" id="upnext" hidden><div><strong id="upnextTitle">Up next</strong><span id="upnextText">The next episode is ready.</span></div><button class="btn btn-primary" type="button" id="playNextBtn">Play next episode</button></div><div class="modal-bottom">Local preview only · no video is stored on a server. Keys: Space/K play · ←/→ seek · M mute · F fullscreen · N next episode</div></div></div>
   <script>
   (() => {
     'use strict';
@@ -194,6 +214,7 @@
     const el = (tag, className, text) => { const n=document.createElement(tag); if(className)n.className=className; if(text!==undefined)n.textContent=text; return n; };
     const button = (text, action) => { const b=el('button','small-btn',text); b.type='button'; b.addEventListener('click',action); return b; };
     const empty = (title,text,link) => { const box=el('div','empty'), strong=el('strong','',title); box.append(strong,document.createTextNode(text)); if(link){box.append(document.createElement('br')); const a=el('a','',link.text);a.href=link.href;box.append(a);} return box; };
+    const richEmpty = (mark,title,text,actions) => { const box=el('div','empty'); box.append(el('div','empty-mark',mark),el('strong','',title),document.createTextNode(text)); if(actions&&actions.length){const row=el('div','empty-actions');actions.forEach(act=>{const a=el('a','btn-link',act.text);a.href=act.href;row.append(a)});box.append(row)} return box; };
     const label = v => (v.kind==='anime'?'Anime':'Manhwa')+(v.series?' · '+v.series:'')+(v.episode?' · Episode '+v.episode:'');
     let latestIndex = 0, latestCleanup = null, latestPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const matches = (v, q) => [v.title,v.series,v.kind,v.episode,v.description].some(x => String(x||'').toLowerCase().includes(q));
@@ -219,26 +240,26 @@
         const meta=el('div','card-meta'),acts=el('div','row-actions');
         acts.append(button(v.saved?'✓ Saved to My List':'+ My List',()=>{v.saved=!v.saved;toast(v.saved?'Saved to My List.':'Removed from My List.');renderAll()}));
         meta.append(el('strong','',v.title),el('span','',label(v)+(v.duration?' · '+formatTime(v.duration):'')),acts);card.append(cover,meta);grid.append(card)});
-      const box=$('catalog-empty');box.style.display=shown.length?'none':'block';if(!shown.length){box.replaceChildren();const msg=videos.length?'No videos match this search or category.':'Coming soon. The public collection is being prepared.';box.append(el('strong','',videos.length?'No matching videos':'Coming soon'),document.createTextNode(msg));if(!videos.length){box.append(document.createElement('br'));}}
+      const box=$('catalog-empty');box.style.display=shown.length?'none':'block';if(!shown.length){box.replaceChildren();if(!videos.length){box.append(el('div','empty-mark','◎'),el('strong','','Coming soon'),document.createTextNode('The public collection is being prepared. New episodes will appear here when they are released.'));const row=el('div','empty-actions');const a=el('a','btn-link','Visit YouTube @Vlog-j6 ↗');a.href='https://www.youtube.com/@Vlog-j6';a.target='_blank';a.rel='noopener noreferrer';row.append(a);box.append(row)}else{box.append(el('div','empty-mark','⌕'),el('strong','','No matching videos'),document.createTextNode('Nothing matches this search or category. Try a different title or clear the search.'))}}
     }
     const gapSummary = gaps => gaps.slice(0,10).join(', ')+(gaps.length>10?' and '+(gaps.length-10)+' more':'');
-    function renderSeries(){const root=$('series-list');root.replaceChildren();const groups=new Map();videos.filter(v=>v.series).forEach(v=>{const k=v.series.trim().toLowerCase();if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v)});if(!groups.size){root.append(empty('Coming soon','Series will appear here when public episodes are released.'));return}groups.forEach(items=>{items.sort((a,b)=>(Number(a.episode)||899999)-(Number(b.episode)||899999)||((a.addedAt||0)-(b.addedAt||0)));const numbered=items.filter(v=>v.episode).map(v=>Number(v.episode));const used=new Set(numbered);const gaps=numbered.length?Array.from({length:Math.max(...numbered)},(_,i)=>i+1).filter(n=>!used.has(n)):[];const watched=items.filter(v=>v.time>0&&(!v.duration||v.time<v.duration*.97)).length;const finished=items.filter(v=>v.duration&&v.time>=v.duration*.97).length;const pct=items.length?Math.round(items.reduce((sum,v)=>sum+(v.duration?Math.min(1,v.time/v.duration):0),0)/items.length*100):0;const nextUp=items.find(v=>!(v.duration&&v.time>=v.duration*.97)&&v.time< (v.duration||Infinity)*.97)||items[0];const box=el('article','series-card');box.append(el('h3','',items[0].series),el('p','',items.length+(items.length===1?' local episode':' local episodes')+' · '+watched+' in progress'+(gaps.length?' · Missing episode'+(gaps.length>1?'s':'')+': '+gapSummary(gaps):'')));const bar=el('div','series-progress'),fill=el('i');fill.style.width=pct+'%';bar.append(fill);bar.setAttribute('aria-label',pct+' percent watched');box.append(bar);const episodes=el('div','episodes');items.forEach(v=>episodes.append(button((v.episode?'Episode '+v.episode+' · ':'')+v.title,()=>play(v))));if(nextUp)episodes.append(button('▶ Next: '+(nextUp.episode?'EP '+nextUp.episode+' · ':'')+nextUp.title,()=>play(nextUp)));box.append(episodes);root.append(box)})}
-    function renderList(){const root=$('list-content');root.replaceChildren();const saved=videos.filter(v=>v.saved);if(!saved.length){root.append(empty('Coming soon','Saved public episodes will appear here.'));return}const row=el('div','rows');saved.forEach(v=>{const card=el('div','row-card');card.append(el('strong','',v.title),el('p','',label(v)));const acts=el('div','row-actions');acts.append(button('Watch',()=>play(v)),button('Remove',()=>{v.saved=false;renderAll()}));card.append(acts);row.append(card)});root.append(row)}
-    function renderContinue(){const root=$('continue-content');root.replaceChildren();const watching=videos.filter(v=>v.time>0&&(!v.duration||v.time<v.duration*.97)).sort((a,b)=>b.lastViewed-a.lastViewed);if(!watching.length){root.append(empty('Coming soon','Public episodes will appear here when they are released.'));return}const row=el('div','rows');watching.forEach(v=>{const card=el('div','row-card');const left=v.duration?Math.max(0,Math.ceil((v.duration-v.time)/60)):0;card.append(el('strong','',v.title),el('p','',label(v)+(v.duration?' · '+left+' min left':'')));const progress=el('div','progress'),bar=el('i');bar.style.width=(v.duration?Math.min(100,100*v.time/v.duration):0)+'%';progress.append(bar);card.append(progress,button('Continue watching',()=>play(v)));row.append(card)});root.append(row)}
+    function renderSeries(){const root=$('series-list');root.replaceChildren();const groups=new Map();videos.filter(v=>v.series).forEach(v=>{const k=v.series.trim().toLowerCase();if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v)});if(!groups.size){root.append(richEmpty('▦','Coming soon','Series will appear here when public episodes are released.',[{text:'Explore the library ↓',href:'#discover'}]));return}groups.forEach(items=>{items.sort((a,b)=>(Number(a.episode)||899999)-(Number(b.episode)||899999)||((a.addedAt||0)-(b.addedAt||0)));const numbered=items.filter(v=>v.episode).map(v=>Number(v.episode));const used=new Set(numbered);const gaps=numbered.length?Array.from({length:Math.max(...numbered)},(_,i)=>i+1).filter(n=>!used.has(n)):[];const watched=items.filter(v=>v.time>0&&(!v.duration||v.time<v.duration*.97)).length;const finished=items.filter(v=>v.duration&&v.time>=v.duration*.97).length;const pct=items.length?Math.round(items.reduce((sum,v)=>sum+(v.duration?Math.min(1,v.time/v.duration):0),0)/items.length*100):0;const nextUp=items.find(v=>!(v.duration&&v.time>=v.duration*.97)&&v.time< (v.duration||Infinity)*.97)||items[0];const box=el('article','series-card');box.append(el('h3','',items[0].series),el('p','',items.length+(items.length===1?' local episode':' local episodes')+' · '+watched+' in progress'+(gaps.length?' · Missing episode'+(gaps.length>1?'s':'')+': '+gapSummary(gaps):'')));const bar=el('div','series-progress'),fill=el('i');fill.style.width=pct+'%';bar.append(fill);bar.setAttribute('aria-label',pct+' percent watched');box.append(bar);const episodes=el('div','episodes');items.forEach(v=>episodes.append(button((v.episode?'Episode '+v.episode+' · ':'')+v.title,()=>play(v))));if(nextUp)episodes.append(button('▶ Next: '+(nextUp.episode?'EP '+nextUp.episode+' · ':'')+nextUp.title,()=>play(nextUp)));box.append(episodes);root.append(box)})}
+    function renderList(){const root=$('list-content');root.replaceChildren();const saved=videos.filter(v=>v.saved);if(!saved.length){root.append(richEmpty('♡','Nothing saved yet','Tap “+ My List” on any public episode and it will be kept here for this visit.',[{text:'Find an episode ↓',href:'#discover'}]));return}const row=el('div','rows');saved.forEach(v=>{const card=el('div','row-card');card.append(el('strong','',v.title),el('p','',label(v)));const acts=el('div','row-actions');acts.append(button('Watch',()=>play(v)),button('Remove',()=>{v.saved=false;renderAll()}));card.append(acts);row.append(card)});root.append(row)}
+    function renderContinue(){const root=$('continue-content');root.replaceChildren();const watching=videos.filter(v=>v.time>0&&(!v.duration||v.time<v.duration*.97)).sort((a,b)=>b.lastViewed-a.lastViewed);if(!watching.length){root.append(richEmpty('▶','Nothing playing yet','When you start a public episode, your place will be kept here so you can continue watching.',[{text:'Explore the library ↓',href:'#discover'}]));return}const row=el('div','rows');watching.forEach(v=>{const card=el('div','row-card');const left=v.duration?Math.max(0,Math.ceil((v.duration-v.time)/60)):0;card.append(el('strong','',v.title),el('p','',label(v)+(v.duration?' · '+left+' min left':'')));const progress=el('div','progress'),bar=el('i');bar.style.width=(v.duration?Math.min(100,100*v.time/v.duration):0)+'%';progress.append(bar);card.append(progress,button('Continue watching',()=>play(v)));row.append(card)});root.append(row)}
     function latestVideos(){return [...videos].reverse()}
     function renderLatest(){
       const root=$('latest-content'),count=$('latest-count');root.replaceChildren();if(count)count.textContent='';
       if(latestCleanup){latestCleanup();latestCleanup=null}
       const showcaseRoot=root.closest('.hero-showcase');
-      if(showcaseRoot)showcaseRoot.querySelectorAll('.hero-arrow,.hero-dots').forEach(n=>n.remove());
+      if(showcaseRoot)showcaseRoot.querySelectorAll('.hero-arrow,.hero-dots,.hero-count').forEach(n=>n.remove());
       const items=latestVideos();
       if(!items.length){
         latestIndex=0;
         const box=el('div','hero-empty');
         const inner=el('div');
-        inner.append(el('div','eyebrow','ANIME & MANHWA · PREVIEW'));
+        inner.append(el('div','hero-empty-mark','N'),el('div','eyebrow','ANIME & MANHWA · PREVIEW'));
         const h=el('h2','','Your library starts here');inner.append(h);
-        inner.append(el('p','','Coming soon. New public episodes will appear here when they are released.'));
+        inner.append(el('p','','Coming soon. New public episodes will appear here when they are released.'));inner.append(el('div','hero-hint','Newest episode first · swipe to browse'));
         const row=el('div','actions');row.style.justifyContent='center';
         const explore=el('a','btn btn-primary','Explore the library ↓');explore.href='#discover';
         row.append(explore);inner.append(row);box.append(inner);root.append(box);return;
@@ -268,6 +289,7 @@
       const prev=el('button','hero-arrow prev','‹');prev.type='button';prev.setAttribute('aria-label','Previous video');
       const next=el('button','hero-arrow next','›');next.type='button';next.setAttribute('aria-label','Next video');
       const dots=el('div','hero-dots');const dotButtons=[];
+      const counter=el('span','hero-count','');counter.setAttribute('aria-live','polite');
       items.forEach((v,i)=>{const d=el('button','latest-dot');d.type='button';d.setAttribute('aria-label','Show video '+(i+1)+': '+v.title);d.addEventListener('click',()=>goTo(i));dots.append(d);dotButtons.push(d)});
       const autoToggle=el('button','hero-arrow');autoToggle.type='button';autoToggle.style.cssText='left:auto;right:16px;top:auto;bottom:14px;transform:none;width:auto;height:auto;border-radius:99px;padding:7px 13px;font-size:10px';autoToggle.textContent=latestPaused?'▶ Autoplay off':'Ⅱ Autoplay on';autoToggle.setAttribute('aria-label',latestPaused?'Start automatic slideshow':'Pause automatic slideshow');
       function sync(){
@@ -275,6 +297,7 @@
         latestIndex=Math.max(0,Math.min(items.length-1,idx));
         prev.disabled=latestIndex===0;next.disabled=latestIndex===items.length-1;
         dotButtons.forEach((d,i)=>{d.classList.toggle('active',i===latestIndex);d.setAttribute('aria-current',i===latestIndex?'true':'false')});
+        counter.textContent=(latestIndex+1)+' / '+items.length;
         const activeVideo=track.children[latestIndex]&&track.children[latestIndex].querySelector('video.hero-bg');
         [...track.querySelectorAll('video.hero-bg')].forEach(vid=>{if(vid===activeVideo){vid.play().catch(()=>{})}else{vid.pause()}});
       }
@@ -294,7 +317,7 @@
       track.addEventListener('pointerdown',pauseAuto,{passive:true});
       track.addEventListener('focusin',pauseAuto);
       const showcase=$('latest-content').closest('.hero-showcase')||root;
-      showcase.append(prev,next,dots);
+      showcase.append(prev,next,dots,counter);
       if(items.length>1)showcase.append(autoToggle);
       latestCleanup=()=>{window.removeEventListener('resize',resize);clearTimeout(autoTimer)};
       root.append(track);
@@ -303,7 +326,7 @@
     function renderLatestEpisode(){
       const root=$('latest-episode-content');if(!root)return;root.replaceChildren();
       const v=latestVideos()[0];
-      if(!v){const s=el('strong','','No episode yet');const p=el('p','','New public episodes will appear here when they are released.');root.append(s,p);return}
+      if(!v){const s=el('strong','','No episode yet');const p=el('p','','The newest public episode will appear here when it is released.');root.append(s,p);return}
       const row=el('div','latest-ep-row');
       const thumb=el('button','latest-ep-thumb');thumb.type='button';thumb.setAttribute('aria-label','Play '+v.title);
       const preview=el('video');preview.muted=true;preview.playsInline=true;preview.preload='metadata';preview.setAttribute('aria-hidden','true');preview.tabIndex=-1;preview.src=v.url;
@@ -567,6 +590,15 @@ function removeVideo(v){
     function routeFromLocation(){showView(routes[location.hash.slice(1)]||'home')}
     window.addEventListener('popstate',routeFromLocation);
     window.addEventListener('hashchange',routeFromLocation);
+    // Back-to-top (inside the isolated page) + page shortcuts 1–6
+    const _scrollerEl=document.getElementById('page-scroll'),_btt=$('back-to-top');
+    if(_scrollerEl&&_btt){_scrollerEl.addEventListener('scroll',()=>{_btt.classList.toggle('show',_scrollerEl.scrollTop>420)},{passive:true});_btt.addEventListener('click',()=>{_scrollerEl.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}
+    document.addEventListener('keydown',e=>{
+      const t=document.activeElement,typing=t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName);
+      if(typing||$('modal').classList.contains('open')||e.metaKey||e.ctrlKey||e.altKey)return;
+      const pages={'1':'home','2':'discover','3':'anime','4':'manhwa','5':'series','6':'my-list'};
+      if(pages[e.key]){e.preventDefault();navigate(pages[e.key])}
+    });
     renderAll();
     routeFromLocation();
   })();
