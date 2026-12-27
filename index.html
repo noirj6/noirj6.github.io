@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#070708">
+  <script>
+  // NOIR v15 guard: an old cached copy can show the removed long video. Reload once, bypassing cache.
+  (function(){try{var k='noir-v15-reloaded';if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var stale=document.documentElement.innerHTML.indexOf('biYqPp_'+'T5II')>-1||document.documentElement.innerHTML.indexOf('i.yt'+'img.com')>-1;if(stale){var u=new URL(location.href);u.searchParams.set('v','15');location.replace(u.toString());}else if(window.fetch){fetch(location.pathname+'?v=15',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){if(t.indexOf('biYqPp_'+'T5II')>-1){var u2=new URL(location.href);u2.searchParams.set('v','15');location.replace(u2.toString());}}).catch(function(){});}}catch(e){}})();
+  </script>
+
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23070708%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Georgia%27 font-size=%2732%27 fill=%27%23f5f3f3%27 text-anchor=%27middle%27%3EN%3C/text%3E%3C/svg%3E">
   <meta name="description" content="NOIR — an independent home for anime and manhwa stories.">
@@ -414,7 +422,7 @@
       if(!items.length){
         latestIndex=0;
         const box=el('div','hero-empty hero-empty-cover');
-        const bg=el('img','hero-empty-bg');bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='eager';bg.src='channel-banner.jpg';box.append(bg);
+        const bg=el('img','hero-empty-bg');bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='eager';bg.src='noir-channel-cover-v15.jpg';box.append(bg);
         const shade=el('div','hero-empty-shade');box.append(shade);
         const inner=el('div','hero-empty-inner');
         inner.append(el('div','eyebrow','ANIME & MANHWA'));
@@ -429,7 +437,7 @@
       const track=el('div','latest-track');track.tabIndex=0;track.setAttribute('role','region');track.setAttribute('aria-label','Latest videos carousel');
       items.forEach(v=>{
         const slide=el('article','latest-slide hero-slide');
-        {const bg=el('img');bg.className='hero-bg channel-banner-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='eager';bg.src='noir-channel-cover.jpg';bg.addEventListener('error',()=>{bg.src='channel-banner.jpg'},{once:true});slide.append(bg)}
+        {const bg=el('img');bg.className='hero-bg channel-banner-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='eager';bg.src='noir-channel-cover-v15.jpg';bg.addEventListener('error',()=>{bg.src='channel-banner.jpg'},{once:true});slide.append(bg)}
         slide.append(el('div','hero-shade'));
         const content=el('div','hero-content');
         const badges=el('div','hero-badges');
@@ -488,7 +496,7 @@
       if(!v){const s=el('strong','','No episode yet');const p=el('p','','New public episodes will appear here when they are released.');root.append(s,p);return}
       const row=el('div','latest-ep-row');
       const thumb=el('button','yt-thumb');thumb.type='button';thumb.setAttribute('aria-label','Play '+v.title);
-      if(v.youtubeId){const img=el('img');img.alt='';img.loading='lazy';img.src='noir-channel-cover.jpg';thumb.append(img)}
+      if(v.youtubeId){const img=el('img');img.alt='';img.loading='lazy';img.src='noir-channel-cover-v15.jpg';thumb.append(img)}
       thumb.append(el('span','','▶'));thumb.addEventListener('click',()=>play(v));
       const info=el('div','latest-ep-info');
       info.append(el('div','eyebrow',(v.episode?'EPISODE '+v.episode:'NEWEST VIDEO')+' · '+(v.kind==='anime'?'ANIME':'MANHWA')));
