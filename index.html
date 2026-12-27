@@ -242,13 +242,33 @@
     .view-panel-enter{animation:viewIn .32s ease both}
     @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
     @media(prefers-reduced-motion:reduce){.view-panel-enter{animation:none}.reveal{opacity:1;transform:none}}
+
+
+    /* v12b: the bottom bar is the navigation on every screen size */
+    .bottom-nav{display:grid;grid-template-columns:repeat(6,minmax(68px,auto));position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:35;padding:8px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(145deg,rgba(45,14,22,.82),rgba(10,9,10,.9));backdrop-filter:blur(20px) saturate(120%);-webkit-backdrop-filter:blur(20px) saturate(120%);box-shadow:0 14px 34px rgba(0,0,0,.45);width:max-content;max-width:calc(100vw - 32px)}
+    .bottom-nav a{display:grid;justify-items:center;gap:3px;padding:7px 12px;border:0;background:none;border-radius:11px;color:#bdb4b7;font-size:10px;min-height:48px;align-content:center;min-width:68px}
+    .bottom-nav svg{width:19px;height:19px;stroke:currentColor}
+    .bottom-nav a.active{color:#fff;background:rgba(139,18,42,.35)}
+    .toast{bottom:96px}
+    .back-to-top{bottom:96px}
+    .page-end{height:96px}
+    @media(max-width:800px){
+      .bottom-nav{left:8px;right:8px;width:auto;transform:none;grid-template-columns:repeat(6,1fr)}
+      .bottom-nav a{min-width:0;padding:7px 2px}
+      .back-to-top{bottom:104px}
+    }
+    /* v12: header keeps only the NOIR brand and the search bar — navigation lives at the bottom */
+    .nav-links{display:none!important}
+    .nav{flex-wrap:nowrap}
+    .search{flex:1 1 auto;max-width:420px;margin-left:auto}
+    @media(max-width:800px){.search{max-width:none}}
   </style>
 </head>
 <body>
   <div class="app-shell"><div class="wrap nav-wrap">
     <nav class="nav glass" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="NOIR home"><span class="brand-mark">N</span><span class="brand-word">NOIR</span></a>
-      <div class="nav-links"><a href="#top" class="active">Home</a><a href="#discover">Discover</a><a href="#anime">Anime</a><a href="#manhwa">Manhwa</a><a href="#series">Series</a><a href="#my-list">My List</a><a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer" aria-label="Open the NOIR YouTube channel">YouTube ↗</a></div>
+      
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search titles" aria-label="Search titles"><kbd aria-hidden="true" style="position:absolute;right:9px;top:50%;transform:translateY(-50%)">/</kbd></label>
     </nav>
   </div>
