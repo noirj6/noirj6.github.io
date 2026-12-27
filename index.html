@@ -298,6 +298,31 @@
     .hero-empty-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;z-index:0;filter:brightness(.88) saturate(.9)}
     .hero-empty-shade{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(5,5,6,.93) 0%,rgba(5,5,6,.68) 46%,rgba(5,5,6,.22) 78%,rgba(29,8,16,.35) 100%),linear-gradient(0deg,rgba(5,5,6,.88) 0%,rgba(5,5,6,0) 55%)}
     .hero-empty-cover .hero-empty-inner{position:relative;z-index:1}
+
+    /* v12: calm dark NOIR hero titling — channel cover, no grey thumbnail */
+    .hero-empty-cover{position:relative;overflow:hidden}
+    .hero-empty-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;filter:brightness(.72) saturate(.92)}
+    .hero-empty-cover .hero-empty-inner{max-width:640px;margin:0;padding:26px 28px 22px;border-radius:18px;border:1px solid rgba(255,255,255,.11);background:linear-gradient(150deg,rgba(32,18,21,.74),rgba(8,7,8,.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.48);backdrop-filter:blur(20px) saturate(115%);-webkit-backdrop-filter:blur(20px) saturate(115%);text-align:left}
+    .hero-empty-cover .hero-empty-inner p{color:#bcb0b3}
+    .hero-slide img.channel-banner-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;opacity:1;filter:brightness(.78) saturate(.95)}
+    .hero-slide .hero-shade{background:radial-gradient(620px circle at 84% 18%,rgba(157,16,44,.18),transparent 62%),linear-gradient(90deg,rgba(4,4,5,.92) 0%,rgba(4,4,5,.58) 48%,rgba(10,3,5,.34) 100%),linear-gradient(0deg,rgba(4,4,5,.94) 0%,rgba(4,4,5,.32) 44%,rgba(4,4,5,.08) 72%)}
+    .hero-slide .hero-content{left:64px;right:auto;bottom:28px;max-width:min(680px,calc(100% - 96px));padding:26px 28px 22px;border-radius:18px;border:1px solid rgba(255,255,255,.11);background:linear-gradient(150deg,rgba(32,18,21,.72),rgba(8,7,8,.80));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.48);backdrop-filter:blur(20px) saturate(115%);-webkit-backdrop-filter:blur(20px) saturate(115%)}
+    .hero-badges{gap:7px;margin-bottom:16px}
+    .hero-badge{font-size:9.5px;letter-spacing:.16em;border-radius:999px;border-color:rgba(255,255,255,.15);background:rgba(8,7,8,.58);color:#e9e1e3;padding:6px 11px}
+    .hero-badge.hot{border-color:rgba(198,52,76,.48);background:linear-gradient(145deg,rgba(122,16,36,.58),rgba(18,9,11,.66))}
+    .hero-title{font-size:clamp(32px,4.3vw,54px);line-height:1.08;letter-spacing:-.015em;margin:0 0 10px;color:#f6f2f2;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+    .hero-desc{color:#bcb0b3;font-size:12.5px;line-height:1.7;letter-spacing:.01em;margin:0 0 18px}
+    .hero-channel-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#cbb8bc}
+    .hero-channel-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .hero-channel-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid rgba(209,102,122,.55);flex:none}
+    @media(max-width:800px){
+      .hero-arrow.prev,.hero-arrow.next{display:none}
+      .hero-slide .hero-content{left:12px;right:12px;bottom:44px;max-width:none;padding:20px 18px 16px;border-radius:16px}
+      .hero-empty-cover .hero-empty-inner{margin:12px;padding:20px 18px 16px}
+      .hero-title{font-size:30px}
+      .hero-desc{font-size:12px}
+      .hero-badges{margin-bottom:12px}
+    }
   </style>
 </head>
 <body>
@@ -398,13 +423,13 @@
         const row=el('div','hero-empty-actions');
         const explore=el('a','btn btn-primary','Explore the library →');explore.href='#discover';
         const series=el('a','btn','Browse series');series.href='#series';
-        row.append(explore,series);inner.append(row);box.append(inner);root.append(box);return;
+        row.append(explore,series);inner.append(row);const chan2=el('a','hero-channel-link');chan2.href='https://www.youtube.com/@Vlog-j6';chan2.target='_blank';chan2.rel='noopener noreferrer';chan2.innerHTML='<img class="hero-channel-avatar" src="channel-avatar.jpg" alt="@Vlog-j6 channel avatar" loading="lazy">YouTube \u00b7 @Vlog-j6 <span aria-hidden="true">\u2197</span>';inner.append(chan2);box.append(inner);root.append(box);return;
       }
       latestIndex=Math.min(latestIndex,items.length-1);
       const track=el('div','latest-track');track.tabIndex=0;track.setAttribute('role','region');track.setAttribute('aria-label','Latest videos carousel');
       items.forEach(v=>{
         const slide=el('article','latest-slide hero-slide');
-        {const bg=el('img');bg.className='hero-bg yt-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='lazy';bg.src='channel-banner.jpg';slide.append(bg)}
+        {const bg=el('img');bg.className='hero-bg channel-banner-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='eager';bg.src='noir-channel-cover.jpg';bg.addEventListener('error',()=>{bg.src='channel-banner.jpg'},{once:true});slide.append(bg)}
         slide.append(el('div','hero-shade'));
         const content=el('div','hero-content');
         const badges=el('div','hero-badges');
@@ -418,7 +443,7 @@
         const watch=button('▶ Watch now',()=>play(v));watch.className='btn btn-primary';
         const save=button(v.saved?'✓ In My List':'+ My List',()=>{v.saved=!v.saved;toast(v.saved?'Saved to My List.':'Removed from My List.');renderAll()});
         actions.append(watch,save);
-        content.append(badges,title,desc,actions);
+        const chan=el('a','hero-channel-link');chan.href='https://www.youtube.com/@Vlog-j6';chan.target='_blank';chan.rel='noopener noreferrer';chan.innerHTML='<img class="hero-channel-avatar" src="channel-avatar.jpg" alt="@Vlog-j6 channel avatar" loading="lazy">YouTube \u00b7 @Vlog-j6 <span aria-hidden="true">\u2197</span>';content.append(badges,title,desc,actions,chan);
         slide.append(content);track.append(slide);
       });
       const prev=el('button','hero-arrow prev','‹');prev.type='button';prev.setAttribute('aria-label','Previous video');
