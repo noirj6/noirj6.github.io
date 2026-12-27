@@ -32,16 +32,16 @@
     </header>
 
     <main id="top">
-      <section class="hero" aria-labelledby="heroTitle">
+      <section class="hero reveal" aria-labelledby="heroTitle">
         <div class="hero-text">
-          <p class="eyebrow">Anime &amp; Manhwa · Creator preview</p>
+          <p class="eyebrow">Anime &amp; Manhwa · By its creator</p>
           <h1 id="heroTitle">Your stories.<br>One <em>dark</em> home.</h1>
           <p class="hero-copy">An independent home for anime, manhwa and original stories. Explore series, discover new episodes, and find your next story.</p>
           <div class="hero-actions">
             <button class="button button--primary" type="button" data-open-studio>Add your first episode</button>
             <a class="button button--ghost" href="#library">Explore the library</a>
           </div>
-          <p class="hero-footnote">Preview only · Uploads are stored on this device</p>
+          <p class="hero-footnote" id="backendStatus">Local preview · Uploads stay on this device</p>
         </div>
         <div class="hero-figure hero-carousel" id="heroCarousel" aria-label="Latest uploads">
           <div class="hero-track" id="heroTrack"></div>
@@ -53,7 +53,7 @@
         </div>
       </section>
 
-      <section class="ai-strip glass" aria-labelledby="aiTitle">
+      <section class="ai-strip glass reveal" aria-labelledby="aiTitle">
         <div class="ai-copy">
           <p class="section-kicker">NOIR AI · concept preview</p>
           <h2 id="aiTitle">Not sure what to watch?</h2>
@@ -65,11 +65,38 @@
             <input id="aiInput" type="text" maxlength="120" placeholder="e.g. a quiet winter night…" autocomplete="off">
           </label>
           <button class="button button--primary" type="submit">Find my story</button>
+          <div class="chip-row" role="group" aria-label="Quick moods">
+            <button class="mood-chip" type="button" data-mood="dark fantasy battle">Dark fantasy battle</button>
+            <button class="mood-chip" type="button" data-mood="quiet winter night">Quiet winter night</button>
+            <button class="mood-chip" type="button" data-mood="ocean adventure">Ocean adventure</button>
+            <button class="mood-chip" type="button" data-mood="romantic city lights">Romantic city</button>
+          </div>
           <p class="ai-result" id="aiResult" aria-live="polite"></p>
         </form>
       </section>
 
-      <section class="library-section" id="library" aria-labelledby="sectionTitle">
+      <section class="rail-section reveal" id="continueSection" hidden aria-labelledby="continueTitle">
+        <div class="section-topline">
+          <div>
+            <p class="section-kicker">Pick up where you left off</p>
+            <h2 id="continueTitle">Continue watching<span class="red-period">.</span></h2>
+          </div>
+          <button class="text-button" id="clearContinue" type="button">Clear</button>
+        </div>
+        <div class="rail-row" id="continueRow"></div>
+      </section>
+
+      <section class="rail-section reveal" id="topSection" hidden aria-labelledby="topTitle">
+        <div class="section-topline">
+          <div>
+            <p class="section-kicker">Most played on this device</p>
+            <h2 id="topTitle">Your top plays<span class="red-period">.</span></h2>
+          </div>
+        </div>
+        <div class="rail-row rail-row--top" id="topRow"></div>
+      </section>
+
+      <section class="library-section reveal" id="library" aria-labelledby="sectionTitle">
         <div class="section-topline">
           <div>
             <p class="section-kicker" id="sectionEyebrow">The shelf</p>
@@ -77,6 +104,7 @@
           </div>
           <div class="section-tools">
             <span class="selection-note" id="resultCount">0 stories</span>
+            <label class="sort-wrap"><span class="sr-only">Sort episodes</span><select id="sortSelect" aria-label="Sort episodes"><option value="newest">Newest first</option><option value="az">Title A–Z</option><option value="episode">Series &amp; episode</option></select></label>
             <button class="scroll-control" id="scrollLeft" type="button" aria-label="Scroll left">‹</button>
             <button class="scroll-control" id="scrollRight" type="button" aria-label="Scroll right">›</button>
           </div>
@@ -95,7 +123,7 @@
         <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
         <div class="empty-state" id="emptyState" hidden>
           <h3 id="emptyTitle">Your library is waiting</h3>
-          <p id="emptyCopy">Add an episode in Creator Studio to start your collection on this device.</p>
+          <p id="emptyCopy">Add an episode in Creator Studio to start your collection in this browser.</p>
           <button class="button button--ghost" id="clearFilters" type="button">Reset filters</button>
         </div>
       </section>
@@ -104,7 +132,7 @@
         <div class="callout-copy">
           <p class="section-kicker">For creators</p>
           <h2>Add your own chapter.</h2>
-          <p>Upload a video and it appears in your library instantly — in this preview it stays on your device.</p>
+          <p id="calloutCopy">Local preview: uploads are saved in this browser only and are not public yet. Creator-only publishing for everyone is being connected.</p>
         </div>
         <button class="button button--primary callout-button" type="button" data-open-studio>Open Creator Studio</button>
       </section>
@@ -112,7 +140,7 @@
       <footer class="footer">
         <a class="brand brand--footer" href="#top"><span class="brand-word">NOIR</span><span class="brand-period">.</span></a>
         <span>Anime, manhwa &amp; stories — in the dark.</span>
-        <span class="footer-note">Preview build · Local uploads stay on this device</span>
+        <span class="footer-note" id="footerNote">Local preview · Uploads stay on this device</span>
       </footer>
     </main>
   </div>
@@ -121,15 +149,15 @@
     <div class="modal-backdrop" data-close-modal></div>
     <section class="modal-card studio-modal" role="dialog" aria-modal="true" aria-labelledby="studioTitle" tabindex="-1">
       <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">×</button>
-      <p class="modal-eyebrow">Creator Studio <span class="demo-badge">Preview</span></p>
+      <p class="modal-eyebrow">Creator Studio <span class="demo-badge" id="studioBadge">Local preview</span></p>
       <h2 id="studioTitle">Your story. <span>Your stream.</span></h2>
-      <p class="modal-intro">Add an episode and its details. Choose a series to number its episodes automatically. NOIR will try to create a cover from your video.</p>
-      <div class="local-notice"><div><strong>Local upload</strong><span>Stored in this browser profile for this site, not public. Clearing site data can remove these videos.</span></div></div>
+      <p class="modal-intro" id="studioIntro">Preview only: videos you add here are stored in this browser on this device and are not public yet. Real creator-only publishing is being connected.</p>
+      <div class="local-notice" id="authNotice"><div><strong id="authNoticeTitle">Local preview upload</strong><span id="authNoticeText">Stored in this browser profile for this site, not public. Clearing site data can remove these videos.</span></div></div>
       <form id="uploadForm">
         <label class="upload-drop" id="dropZone" for="videoFile">
           <input id="videoFile" name="video" type="file" accept="video/*" required>
           <span class="upload-label" id="uploadLabel">Drop a video here or <b>choose a file</b></span>
-          <small>MP4, WebM, MOV · Storage depends on your device</small>
+          <small id="uploadLimitNote">MP4, WebM, MOV · Storage depends on your device</small>
         </label>
         <div class="form-grid">
           <label class="field-label">Title<input name="title" type="text" maxlength="70" placeholder="e.g. The first chapter" required></label>
@@ -141,9 +169,10 @@
         <p class="form-help" id="episodePreview">Leave the episode number empty and NOIR will choose the next number in this series.</p>
         <label class="field-label description-field">Short description<textarea name="description" rows="2" maxlength="180" placeholder="What is this episode about?"></textarea></label>
         <label class="rights-check"><input type="checkbox" name="rights" required><span>I upload content for which I hold the necessary rights.</span></label>
+        <p class="upload-progress" id="uploadProgress" aria-live="polite"></p>
         <button class="button button--primary upload-submit" type="submit">Add to local library</button>
       </form>
-      <p class="production-note"><b>For the real creator-only stream:</b> this preview has no secure sign-in or public video storage yet. That needs a verified creator account, protected server storage and hosting.</p>
+      <p class="production-note" id="studioNote"><b>Preview:</b> this local upload has no sign-in and is not visible to other visitors. Real creator-only publishing is being connected.</p>
     </section>
   </div>
 
@@ -154,23 +183,36 @@
       <div class="player-screen" id="playerScreen">
         <video id="videoPlayer" controls playsinline preload="metadata" hidden></video>
         <div class="player-placeholder" id="playerPlaceholder">
-          <p class="placeholder-label">NOIR · Preview</p>
+          <p class="placeholder-label">NOIR</p>
           <strong id="placeholderTitle">Your story</strong>
-          <p>This is a design preview. Add your own episode in the Creator Studio to play a real video here.</p>
-          <button class="button button--ghost" type="button" data-open-studio>Upload your own episode</button>
+          <p id="placeholderCopy">This episode will play here once it is published.</p>
+          <button class="button button--ghost" type="button" data-open-studio id="placeholderStudioButton">Creator Studio</button>
         </div>
+      </div>
+      <div class="auto-advance" id="autoAdvance" hidden>
+        <span id="autoAdvanceText">Up next…</span>
+        <button class="button button--ghost auto-advance-cancel" id="cancelAutoplay" type="button">Cancel</button>
       </div>
       <div class="player-info">
         <div>
-          <p class="modal-eyebrow" id="playerMeta">NOIR · Preview</p>
+          <p class="modal-eyebrow" id="playerMeta">NOIR</p>
           <h2 id="playerTitle">Your story</h2>
           <p id="playerDescription">Your episode details appear here.</p>
         </div>
-        <button class="delete-upload" id="deleteUpload" type="button" hidden>Delete upload</button>
+        <div class="player-actions">
+          <button class="delete-upload" id="theatreToggle" type="button">Theatre mode</button>
+          <button class="delete-upload" id="nextEpisodeBtn" type="button" hidden>Next episode →</button>
+          <button class="delete-upload" id="deleteUpload" type="button" hidden>Delete episode</button>
+        </div>
       </div>
+      <section class="up-next" id="upNextSection" hidden aria-labelledby="upNextTitle">
+        <h3 id="upNextTitle">Up next on NOIR</h3>
+        <div class="up-next-list" id="upNextList"></div>
+      </section>
     </section>
   </div>
 
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top" hidden>↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>

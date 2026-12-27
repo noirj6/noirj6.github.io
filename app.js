@@ -1,4 +1,6 @@
-// The library starts empty. Only episodes added on this device are shown.
+// Local preview build: the library starts empty. Uploads are stored
+// only in this browser (IndexedDB) and are not public. Real creator-only
+// publishing is being connected separately and is not part of this release.
 const titles = [];
 
 const grid = document.getElementById('catalogGrid');
@@ -21,6 +23,9 @@ const heroDots = document.getElementById('heroDots');
 const heroPrev = document.getElementById('heroPrev');
 const heroNext = document.getElementById('heroNext');
 const episodePreview = document.getElementById('episodePreview');
+const uploadProgress = document.getElementById('uploadProgress');
+const backendStatus = document.getElementById('backendStatus');
+const footerNote = document.getElementById('footerNote');
 
 let view = 'discover';
 let activeGenre = 'All';
@@ -30,12 +35,19 @@ let toastTimer = null;
 let lastFocusedElement = null;
 let heroIndex = 0;
 let heroSignature = null;
+let sortMode = 'newest';
+let currentPlayingId = null;
+let countedCurrentPlay = false;
+let lastProgressSave = 0;
+let autoTimer = null;
+let autoInterval = null;
 
 function episodeNumber(item) {
   const match = String(item?.episode || '').match(/\d+/);
   return match ? Number(match[0]) : 0;
 }
 function formatEpisode(number) { return `Episode ${String(number).padStart(2, '0')}`; }
+function seriesKey(value) { return String(value || '').trim().toLocaleLowerCase('en'); }
 function nextEpisodeNumber(series, excludeId = '') {
   const key = String(series || '').trim().toLocaleLowerCase('en');
   if (!key) return 1;
@@ -60,6 +72,49 @@ function getSaved() {
 function setSaved(items) {
   try { localStorage.setItem('noir-saved', JSON.stringify(items)); }
   catch { showToast('Your list could not be saved on this device.'); }
+}
+
+const PROGRESS_KEY = 'noir-progress';
+const PLAYS_KEY = 'noir-plays';
+function getProgressMap() { try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}'); } catch { return {}; } }
+function getProgressItem(id) {
+  const entry = getProgressMap()[id];
+  if (!entry || !entry.d || entry.t < 2) return null;
+  const pct = entry.t / entry.d;
+  return pct > 0.95 ? null : { t: entry.t, d: entry.d, pct };
+}
+function saveProgress(id, t, d) {
+  if (!id || !Number.isFinite(d) || d <= 0) return;
+  const map = getProgressMap();
+  if (t / d > 0.95) delete map[id]; else map[id] = { t: Math.round(t), d: Math.round(d), updated: Date.now() };
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(map)); } catch {}
+}
+function getPlays() { try { return JSON.parse(localStorage.getItem(PLAYS_KEY) || '{}'); } catch { return {}; } }
+function bumpPlays(id) {
+  const map = getPlays(); map[id] = (map[id] || 0) + 1;
+  try { localStorage.setItem(PLAYS_KEY, JSON.stringify(map)); } catch {}
+}
+function itemMediaUrl(item) {
+  if (!item) return '';
+  if (item.videoUrl) return item.videoUrl;
+  if (item.local && item.file instanceof Blob) {
+    if (!item._objectUrl) item._objectUrl = URL.createObjectURL(item.file);
+    return item._objectUrl;
+  }
+  return '';
+}
+function nextEpisodeFor(id) {
+  const item = allItems().find(entry => entry.id === id);
+  if (!item) return null;
+  const key = seriesKey(item.series);
+  if (key) {
+    const siblings = allItems().filter(entry => seriesKey(entry.series) === key).sort((a, b) => episodeNumber(a) - episodeNumber(b));
+    const idx = siblings.findIndex(entry => entry.id === id);
+    if (idx >= 0 && idx < siblings.length - 1) return siblings[idx + 1];
+    if (idx >= 0) return null;
+  }
+  const idx = uploads.findIndex(entry => entry.id === id);
+  return idx >= 0 && idx < uploads.length - 1 ? uploads[idx + 1] : null;
 }
 
 function openDatabase() {
@@ -120,6 +175,9 @@ function visibleItems() {
   if (activeGenre !== 'All') list = list.filter(item => item.genre === activeGenre);
   const query = searchInput.value.trim().toLocaleLowerCase('en');
   if (query) list = list.filter(item => [item.title, item.subtitle, item.genre, item.type, item.description, item.episode, item.series].join(' ').toLocaleLowerCase('en').includes(query));
+  if (sortMode === 'az') list.sort((a, b) => String(a.title || '').localeCompare(String(b.title || '')));
+  else if (sortMode === 'episode') list.sort((a, b) => String(a.series || '').localeCompare(String(b.series || '')) || (episodeNumber(a) - episodeNumber(b)) || String(a.title || '').localeCompare(String(b.title || '')));
+  else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   return list;
 }
 
@@ -136,20 +194,27 @@ function refreshSectionHeading() {
   sectionTitle.innerHTML = `${safeText(title)}<span class="red-period">.</span>`;
 }
 
-function makeCard(item) {
+function makeCard(item, index = 0) {
   const isSaved = getSaved().includes(item.id);
   const local = item.local === true;
-  const artClass = local ? 'art-city' : (item.art || 'art-hero');
+  const artClass = item.thumbnail ? '' : (item.art || 'art-hero');
   const topLabel = local ? 'LOCAL' : item.type;
   const chapter = item.series ? `${item.series} · ${item.episode || 'Episode'}` : (item.episode || 'Your episode');
   const posStyle = item.backgroundPosition ? ` style="background-position:${safeText(item.backgroundPosition)}"` : '';
   const posterStyle = item.thumbnail ? ` style="--poster-bg:url('${safeText(item.thumbnail)}');background-position:center"` : posStyle;
-  return `<article class="poster-card" data-item-id="${safeText(item.id)}">
+  const prog = getProgressItem(item.id);
+  const progPct = prog ? Math.round(prog.pct * 100) : 0;
+  const mediaUrl = item.videoUrl || '';
+  const previewTag = item.videoUrl
+    ? `<video class="poster-preview" muted loop playsinline preload="none" data-preview src="${safeText(item.videoUrl)}"></video>`
+    : ((item.local && item.file instanceof Blob) ? `<video class="poster-preview" muted loop playsinline preload="none" data-preview></video>` : '');
+  return `<article class="poster-card" data-item-id="${safeText(item.id)}" style="--d:${Math.min(Number(index) * 45, 360)}ms">
     <div class="poster-wrap">
-      <button class="poster-art ${artClass}"${posterStyle} type="button" data-play="${safeText(item.id)}" aria-label="${local ? 'Play local upload: ' : 'Open preview: '}${safeText(item.title)}">
+      <button class="poster-art ${artClass}"${posterStyle} type="button" data-play="${safeText(item.id)}" aria-label="${local ? 'Play local upload: ' : 'Play: '}${safeText(item.title)}">
         <span class="poster-wash"></span>
         <span class="poster-topline"><span class="poster-type ${local ? 'poster-local' : ''}">${safeText(topLabel)}</span></span>
-        <span class="poster-bottom"><span class="poster-chapter">${safeText(chapter || item.episode || '')}</span><span class="poster-title">${safeText(item.title)}</span><span class="poster-subtitle">${safeText(item.genre || 'Story')}</span></span>
+        ${previewTag}
+        <span class="poster-bottom"><span class="poster-chapter">${safeText(chapter || item.episode || '')}</span><span class="poster-title">${safeText(item.title)}</span><span class="poster-subtitle">${safeText(item.genre || 'Story')}</span>${prog ? `<span class="progress-rail poster-progress"><i style="width:${progPct}%"></i></span>` : ''}</span>
       </button>
       <button class="favorite-button ${isSaved ? 'is-saved' : ''}" type="button" data-save="${safeText(item.id)}" aria-label="${isSaved ? 'Remove from My List' : 'Add to My List'}: ${safeText(item.title)}" aria-pressed="${isSaved}">${isSaved ? '♥' : '♡'}</button>
     </div>
@@ -162,24 +227,27 @@ function captureVideoThumbnail(file) {
     const url = URL.createObjectURL(file);
     const video = document.createElement('video');
     let done = false;
-    const finish = (value = '', duration = 0) => { if (!done) { done = true; URL.revokeObjectURL(url); resolve({ thumbnail: value, duration: formatRuntime(duration) }); } };
-    const timer = setTimeout(() => finish(''), 6000);
-    video.muted = true; video.playsInline = true; video.preload = 'metadata';
-    video.addEventListener('loadedmetadata', () => {
-      const target = Number.isFinite(video.duration) && video.duration > 1 ? Math.min(2, video.duration * 0.15) : 0;
-      video.currentTime = target;
-    });
-    video.addEventListener('seeked', () => {
+    const finish = (value = '', duration = 0) => { if (!done) { done = true; clearTimeout(timer); URL.revokeObjectURL(url); resolve({ thumbnail: value, duration: formatRuntime(duration) }); } };
+    const grab = () => {
       try {
+        if (!video.videoWidth) return false;
         const canvas = document.createElement('canvas');
         const width = 640; const height = Math.max(120, Math.round(640 * (video.videoHeight || 360) / (video.videoWidth || 640)));
         canvas.width = width; canvas.height = height;
         canvas.getContext('2d').drawImage(video, 0, 0, width, height);
-        clearTimeout(timer);
         finish(canvas.toDataURL('image/jpeg', 0.72), video.duration);
-      } catch { clearTimeout(timer); finish(''); }
+        return true;
+      } catch { return false; }
+    };
+    const timer = setTimeout(() => { if (!grab()) finish(''); }, 2500);
+    video.muted = true; video.playsInline = true; video.preload = 'metadata';
+    video.addEventListener('loadedmetadata', () => {
+      const target = Number.isFinite(video.duration) && video.duration > 1 ? Math.min(2, video.duration * 0.15) : 0;
+      if (target > 0) { try { video.currentTime = target; } catch { if (!grab()) finish(''); } }
+      else setTimeout(() => { if (!grab()) finish('', video.duration); }, 500);
     });
-    video.addEventListener('error', () => { clearTimeout(timer); finish(''); });
+    video.addEventListener('seeked', grab);
+    video.addEventListener('error', () => finish(''));
     video.src = url;
   });
 }
@@ -189,8 +257,12 @@ function heroSlide(item, index) {
   const kicker = isNewest ? 'Latest upload' : 'Latest uploads';
   const meta = [item.series ? `${item.series} · ${item.episode || 'Episode'}` : (item.episode || ''), item.type, item.genre, item.duration && item.duration !== 'Your video' ? item.duration : ''].filter(Boolean).join(' · ');
   const desc = String(item.description || '').trim() || 'Your newest story, ready to play.';
+  const mediaUrl = itemMediaUrl(item);
+  const mediaTag = mediaUrl
+    ? `<video class="hero-slide-media" data-hero-video muted loop playsinline preload="metadata" src="${safeText(mediaUrl)}"></video>`
+    : `<img class="hero-slide-media" src="${safeText(item.thumbnail || 'assets/hero-mountains.jpg')}" alt="">`;
   return `<article class="hero-slide" data-hero-id="${safeText(item.id)}">
-    <img class="hero-slide-media" src="${safeText(item.thumbnail || 'assets/hero-mountains.jpg')}" alt="">
+    ${mediaTag}
     <div class="hero-slide-copy">
       <span class="hero-slide-kicker"><b>●</b> ${safeText(kicker)}</span>
       <span class="hero-slide-title">${safeText(item.title)}</span>
@@ -213,8 +285,8 @@ function renderHero() {
       <img class="hero-slide-media" src="assets/hero-mountains.jpg" alt="">
       <div class="hero-slide-copy">
         <span class="hero-slide-kicker"><b>●</b> Latest uploads</span>
-        <span class="hero-slide-title">Your newest video lands here.</span>
-        <p class="hero-slide-desc">Upload your first episode and it appears here automatically — newest first, ready to swipe through.</p>
+        <span class="hero-slide-title">A new story is coming.</span>
+        <p class="hero-slide-desc">The latest episodes will appear here, ready to swipe through.</p>
         <div class="hero-slide-actions"><button class="button button--primary hero-play" type="button" data-open-studio>Upload your first episode</button></div>
       </div>
     </article>`;
@@ -227,7 +299,17 @@ function renderHero() {
   heroDots.innerHTML = latest.map((item, i) => `<button class="hero-dot ${i === heroIndex ? 'is-active' : ''}" type="button" data-hero-dot="${i}" aria-label="Show ${safeText(item.title)}"></button>`).join('');
   if (heroPrev) heroPrev.disabled = latest.length < 2;
   if (heroNext) heroNext.disabled = latest.length < 2;
-  requestAnimationFrame(() => heroTrack.scrollTo({ left: heroIndex * heroTrack.clientWidth, behavior: 'auto' }));
+  requestAnimationFrame(() => { heroTrack.scrollTo({ left: heroIndex * heroTrack.clientWidth, behavior: 'auto' }); updateHeroPlayback(); });
+}
+
+function updateHeroPlayback() {
+  if (!heroTrack) return;
+  heroTrack.querySelectorAll('.hero-slide').forEach((slide, i) => {
+    const video = slide.querySelector('video[data-hero-video]');
+    if (!video) return;
+    if (i === heroIndex) video.play().catch(() => {});
+    else video.pause();
+  });
 }
 
 function goToHeroSlide(index) {
@@ -236,8 +318,10 @@ function goToHeroSlide(index) {
   heroIndex = Math.max(0, Math.min(index, count - 1));
   heroTrack.scrollTo({ left: heroIndex * heroTrack.clientWidth, behavior: 'smooth' });
   heroDots.querySelectorAll('.hero-dot').forEach((dot, i) => dot.classList.toggle('is-active', i === heroIndex));
+  setTimeout(updateHeroPlayback, 450);
 }
 
+let heroScrollTimer = null;
 if (heroTrack) {
   heroTrack.addEventListener('scroll', () => {
     const index = Math.round(heroTrack.scrollLeft / Math.max(1, heroTrack.clientWidth));
@@ -245,14 +329,53 @@ if (heroTrack) {
       heroIndex = index;
       heroDots.querySelectorAll('.hero-dot').forEach((dot, i) => dot.classList.toggle('is-active', i === index));
     }
+    clearTimeout(heroScrollTimer);
+    heroScrollTimer = setTimeout(updateHeroPlayback, 180);
   }, { passive: true });
 }
 if (heroPrev) heroPrev.addEventListener('click', () => goToHeroSlide(heroIndex - 1));
 if (heroNext) heroNext.addEventListener('click', () => goToHeroSlide(heroIndex + 1));
 
+function renderContinue() {
+  const sec = document.getElementById('continueSection');
+  const row = document.getElementById('continueRow');
+  if (!sec || !row) return;
+  const map = getProgressMap();
+  const items = Object.entries(map)
+    .filter(([, entry]) => entry && entry.d && entry.t >= 2 && entry.t / entry.d <= 0.95)
+    .sort((a, b) => (b[1].updated || 0) - (a[1].updated || 0))
+    .map(([id]) => allItems().find(item => item.id === id))
+    .filter(Boolean);
+  sec.hidden = !items.length;
+  if (items.length) row.innerHTML = items.map((item, i) => makeCard(item, i)).join('');
+}
+
+function renderTop10() {
+  const sec = document.getElementById('topSection');
+  const row = document.getElementById('topRow');
+  if (!sec || !row) return;
+  const plays = getPlays();
+  const items = [...uploads]
+    .filter(item => (plays[item.id] || 0) > 0)
+    .sort((a, b) => ((plays[b.id] || 0) - (plays[a.id] || 0)) || ((b.createdAt || 0) - (a.createdAt || 0)))
+    .slice(0, 10);
+  sec.hidden = items.length === 0;
+  if (items.length) row.innerHTML = items.map((item, i) => `<div class="top-card"><span class="top-rank" aria-hidden="true">${i + 1}</span>${makeCard(item, i)}</div>`).join('');
+}
+
+function renderStats() {
+  if (!backendStatus) return;
+  if (!uploads.length) { backendStatus.textContent = 'Local preview · Uploads stay on this device'; return; }
+  const seriesCount = new Set(uploads.map(item => String(item.series || '').trim().toLocaleLowerCase('en')).filter(Boolean)).size;
+  backendStatus.textContent = `${uploads.length} ${uploads.length === 1 ? 'episode' : 'episodes'}${seriesCount ? ` · ${seriesCount} ${seriesCount === 1 ? 'series' : 'series'}` : ''} · ${'Preview · on this device'}`;
+}
+
 function render() {
   refreshSectionHeading();
   renderHero();
+  renderContinue();
+  renderTop10();
+  renderStats();
   const list = visibleItems();
   if (view === 'series') {
     const groups = new Map();
@@ -314,12 +437,44 @@ function setModalOpen(modal, open) {
   }
 }
 
+function updateBackendStatus() {}
+function updateStudioAccess() {}
+
 function openStudio() {
   if (!playerModal.hidden) closePlayer();
+  updateStudioAccess();
   setModalOpen(studioModal, true);
 }
 function closeStudio() { setModalOpen(studioModal, false); }
+function stopAutoAdvance() {
+  if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  if (autoInterval) { clearInterval(autoInterval); autoInterval = null; }
+  const box = document.getElementById('autoAdvance');
+  if (box) box.hidden = true;
+}
+function startAutoAdvance(item) {
+  stopAutoAdvance();
+  const box = document.getElementById('autoAdvance');
+  const text = document.getElementById('autoAdvanceText');
+  if (!box || !text || !item) return;
+  let seconds = 6;
+  box.hidden = false;
+  text.textContent = `Up next: ${item.title} — playing in ${seconds}s`;
+  autoInterval = setInterval(() => {
+    seconds -= 1;
+    if (seconds <= 0) { stopAutoAdvance(); openPlayer(item.id); return; }
+    text.textContent = `Up next: ${item.title} — playing in ${seconds}s`;
+  }, 1000);
+}
 function closePlayer() {
+  stopAutoAdvance();
+  if (currentPlayingId && videoPlayer.duration) saveProgress(currentPlayingId, videoPlayer.currentTime, videoPlayer.duration);
+  currentPlayingId = null;
+  const card = document.querySelector('.player-modal');
+  if (card) card.classList.remove('player-modal--theatre');
+  const theatre = document.getElementById('theatreToggle');
+  if (theatre) theatre.textContent = 'Theatre mode';
+  videoPlayer.onloadedmetadata = null;
   videoPlayer.pause();
   videoPlayer.removeAttribute('src');
   videoPlayer.load();
@@ -329,16 +484,51 @@ function closePlayer() {
   playerObjectUrl = null;
   document.getElementById('deleteUpload').hidden = true;
   setModalOpen(playerModal, false);
+  render();
+}
+
+function renderUpNext(item) {
+  const wrap = document.getElementById('upNextList');
+  const section = document.getElementById('upNextSection');
+  const titleEl = document.getElementById('upNextTitle');
+  if (!wrap || !section) return;
+  let list = [];
+  if (seriesKey(item.series)) list = allItems().filter(entry => seriesKey(entry.series) === seriesKey(item.series) && entry.id !== item.id).sort((a, b) => episodeNumber(a) - episodeNumber(b));
+  if (!list.length) list = uploads.filter(entry => entry.id !== item.id).slice(0, 6);
+  if (titleEl) titleEl.textContent = item.series ? `More from ${item.series}` : 'Up next on NOIR';
+  section.hidden = !list.length;
+  wrap.innerHTML = list.map(entry => `<button class="up-next-item" type="button" data-play="${safeText(entry.id)}"><span class="up-next-thumb"${entry.thumbnail ? ` style="background-image:url('${safeText(entry.thumbnail)}')"` : ''}></span><span class="up-next-copy"><strong>${safeText(entry.title)}</strong><small>${safeText(entry.series ? `${entry.series} · ${entry.episode || ''}` : (entry.episode || entry.genre || ''))}</small></span><span class="up-next-play" aria-hidden="true">▶</span></button>`).join('');
+  const next = nextEpisodeFor(item.id);
+  const nextBtn = document.getElementById('nextEpisodeBtn');
+  if (nextBtn) { nextBtn.hidden = !next; if (next) nextBtn.dataset.play = next.id; }
 }
 
 function openPlayer(id) {
   const item = allItems().find(entry => entry.id === id);
   if (!item) return;
+  stopAutoAdvance();
+  if (currentPlayingId && currentPlayingId !== id && videoPlayer.duration) saveProgress(currentPlayingId, videoPlayer.currentTime, videoPlayer.duration);
+  if (playerObjectUrl) { URL.revokeObjectURL(playerObjectUrl); playerObjectUrl = null; }
+  currentPlayingId = id;
+  countedCurrentPlay = false;
+  renderUpNext(item);
   document.getElementById('playerTitle').textContent = item.title;
   document.getElementById('placeholderTitle').textContent = item.title;
   document.getElementById('playerDescription').textContent = item.description || `${item.episode || 'Your episode'} · ${item.genre || 'Story'}`;
-  document.getElementById('playerMeta').textContent = item.local ? 'YOUR UPLOAD · LOCAL PREVIEW' : 'NOIR ORIGINAL · DESIGN PREVIEW';
-  if (item.local && item.file instanceof Blob) {
+  document.getElementById('playerMeta').textContent = item.local ? 'YOUR UPLOAD \u00b7 LOCAL PREVIEW' : (item.series ? `${item.series} \u00b7 ${item.episode || 'Episode'}` : 'NOIR \u00b7 Published episode');
+  const restorePoint = getProgressItem(id);
+  videoPlayer.onloadedmetadata = () => {
+    if (restorePoint && videoPlayer.duration) { try { videoPlayer.currentTime = restorePoint.t; } catch {} }
+  };
+  if (item.videoUrl) {
+    playerPlaceholder.hidden = true;
+    videoPlayer.hidden = false;
+    videoPlayer.removeAttribute('data-local');
+    videoPlayer.src = item.videoUrl;
+    const deleteButton = document.getElementById('deleteUpload');
+    deleteButton.hidden = true;
+    deleteButton.dataset.deleteUpload = item.id;
+  } else if (item.local && item.file instanceof Blob) {
     playerPlaceholder.hidden = true;
     videoPlayer.hidden = false;
     playerObjectUrl = URL.createObjectURL(item.file);
@@ -354,6 +544,7 @@ function openPlayer(id) {
     document.getElementById('deleteUpload').hidden = true;
   }
   setModalOpen(playerModal, true);
+  if (!videoPlayer.hidden) videoPlayer.play().catch(() => showToast('Press play to start this episode.'));
 }
 
 function toggleSave(id) {
@@ -416,7 +607,7 @@ if (aiForm) {
       aiResult.innerHTML = `No close match on this shelf yet. Try words like <strong>winter</strong>, <strong>ocean</strong>, <strong>desert</strong> or <strong>dark fantasy</strong>.`;
       return;
     }
-    aiResult.innerHTML = `For “${safeText(text)}”, NOIR suggests <strong>${safeText(pick.title)}</strong> — ${safeText(pick.description)} <button class="button button--primary" type="button" data-play="${safeText(pick.id)}">Open preview</button>`;
+    aiResult.innerHTML = `For “${safeText(text)}”, NOIR suggests <strong>${safeText(pick.title)}</strong> — ${safeText(pick.description)} <button class="button button--primary" type="button" data-play="${safeText(pick.id)}">Play episode</button>`;
   });
 }
 
@@ -483,48 +674,50 @@ uploadForm.addEventListener('submit', async event => {
   const chosenNumber = Number.isInteger(enteredNumber) && enteredNumber > 0 ? enteredNumber : nextEpisodeNumber(series);
   const duplicate = series && uploads.some(item => String(item.series || '').trim().toLocaleLowerCase('en') === series.toLocaleLowerCase('en') && episodeNumber(item) === chosenNumber);
   if (duplicate) return showToast(`${formatEpisode(chosenNumber)} already exists in “${series}”. Choose another number.`);
-  const episode = {
-    id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    title,
-    type: String(form.get('type') || 'Anime'),
-    genre: String(form.get('genre') || 'Fantasy'),
-    episode: series || enteredNumber > 0 ? formatEpisode(chosenNumber) : 'Your episode',
-    series,
-    description: String(form.get('description') || '').trim() || 'Your own story from your Creator Studio.',
-    duration: 'Your video',
-    createdAt: Date.now(),
-    local: true,
-    thumbnail: '',
-    file
-  };
   const submit = uploadForm.querySelector('[type="submit"]');
-  submit.disabled = true;
-  submit.innerHTML = 'Saving locally…';
-  try {
-    const prepared = await captureVideoThumbnail(file);
-    episode.thumbnail = prepared.thumbnail;
-    episode.duration = prepared.duration || 'Your video';
-    await saveUpload(episode);
-    uploads.unshift(episode);
-    uploadForm.reset();
-    uploadLabel.textContent = 'Drop a video here or choose a file';
-    updateEpisodePreview();
-    closeStudio();
-    view = 'discover';
-    activeGenre = 'All';
-    document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'All'));
-    render();
-    showToast(series ? `${formatEpisode(chosenNumber)} added to “${series}” — now your latest upload.` : 'Episode added — it is now your latest upload at the top.');
-    document.getElementById('heroCarousel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } catch (error) {
-    showToast(error?.name === 'QuotaExceededError' ? 'Local browser storage is full. Remove old files or use a smaller video.' : 'Saving failed: ' + error.message);
-  } finally {
-    submit.disabled = false;
-    submit.textContent = 'Add to local library';
-  }
+  const setProgress = message => { if (uploadProgress) uploadProgress.textContent = message; };
+
+    const episode = {
+      id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      title,
+      type: String(form.get('type') || 'Anime'),
+      genre: String(form.get('genre') || 'Fantasy'),
+      episode: series || enteredNumber > 0 ? formatEpisode(chosenNumber) : 'Your episode',
+      series,
+      description: String(form.get('description') || '').trim() || 'Your own story from your Creator Studio.',
+      duration: 'Your video',
+      createdAt: Date.now(),
+      local: true,
+      thumbnail: '',
+      file
+    };
+    submit.disabled = true;
+    submit.innerHTML = 'Saving locally…';
+    try {
+      const prepared = await captureVideoThumbnail(file);
+      episode.thumbnail = prepared.thumbnail;
+      episode.duration = prepared.duration || 'Your video';
+      await saveUpload(episode);
+      uploads.unshift(episode);
+      uploadForm.reset();
+      uploadLabel.textContent = 'Drop a video here or choose a file';
+      updateEpisodePreview();
+      closeStudio();
+      view = 'discover';
+      activeGenre = 'All';
+      document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('is-active', chip.dataset.genre === 'All'));
+      render();
+      showToast(series ? `${formatEpisode(chosenNumber)} added to “${series}” — now your latest upload.` : 'Episode added — it is now your latest upload at the top.');
+      document.getElementById('heroCarousel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (error) {
+      showToast(error?.name === 'QuotaExceededError' ? 'Local browser storage is full. Remove old files or use a smaller video.' : 'Saving failed: ' + error.message);
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Add to local library';
+    }
 });
 
-uploadForm.addEventListener('reset', () => { uploadLabel.textContent = 'Drop a video here or choose a file'; requestAnimationFrame(updateEpisodePreview); });
+uploadForm.addEventListener('reset', () => { uploadLabel.textContent = 'Drop a video here or choose a file'; if (uploadProgress) uploadProgress.textContent = ''; requestAnimationFrame(updateEpisodePreview); });
 
 document.addEventListener('click', async event => {
   const openButton = event.target.closest('[data-open-studio]');
@@ -539,6 +732,26 @@ document.addEventListener('click', async event => {
   if (heroDot) return goToHeroSlide(Number(heroDot.dataset.heroDot));
   const saveButton = event.target.closest('[data-save]');
   if (saveButton) return toggleSave(saveButton.dataset.save);
+  const moodChip = event.target.closest('[data-mood]');
+  if (moodChip) {
+    aiInput.value = moodChip.dataset.mood;
+    if (aiForm) aiForm.requestSubmit();
+    return;
+  }
+  if (event.target.closest('#cancelAutoplay')) { stopAutoAdvance(); return; }
+  if (event.target.closest('#theatreToggle')) {
+    const card = document.querySelector('.player-modal');
+    const btn = document.getElementById('theatreToggle');
+    const on = card.classList.toggle('player-modal--theatre');
+    if (btn) btn.textContent = on ? 'Exit theatre' : 'Theatre mode';
+    return;
+  }
+  if (event.target.closest('#clearContinue')) {
+    try { localStorage.removeItem(PROGRESS_KEY); } catch {}
+    render();
+    showToast('Continue watching cleared.');
+    return;
+  }
   const deleteButton = event.target.closest('[data-delete-upload]');
   if (deleteButton) {
     const id = deleteButton.dataset.deleteUpload;
@@ -546,6 +759,7 @@ document.addEventListener('click', async event => {
     if (!item) return;
     if (!window.confirm(`Delete "${item.title}" from this browser? This cannot be undone.`)) return;
     try {
+      if (item._objectUrl) { URL.revokeObjectURL(item._objectUrl); item._objectUrl = null; }
       await deleteUploadFromDb(id);
       uploads = uploads.filter(entry => entry.id !== id);
       setSaved(getSaved().filter(savedId => savedId !== id));
@@ -594,5 +808,88 @@ document.addEventListener('keydown', event => {
   }
 });
 
+videoPlayer.addEventListener('playing', () => {
+  if (currentPlayingId && !countedCurrentPlay) { bumpPlays(currentPlayingId); countedCurrentPlay = true; }
+});
+videoPlayer.addEventListener('timeupdate', () => {
+  if (!currentPlayingId) return;
+  const now = Date.now();
+  if (now - lastProgressSave > 2000) {
+    lastProgressSave = now;
+    saveProgress(currentPlayingId, videoPlayer.currentTime, videoPlayer.duration);
+  }
+});
+videoPlayer.addEventListener('ended', () => {
+  if (!currentPlayingId) return;
+  saveProgress(currentPlayingId, videoPlayer.duration, videoPlayer.duration);
+  const next = nextEpisodeFor(currentPlayingId);
+  if (next) startAutoAdvance(next);
+  else render();
+});
+
+/* Hover previews on posters (desktop pointers only). */
+let previewTimer = null;
+let previewVideoEl = null;
+document.addEventListener('mouseover', event => {
+  const art = event.target.closest('.poster-art[data-play]');
+  if (!art) return;
+  const vid = art.querySelector('[data-preview]');
+  if (!vid || previewVideoEl === vid) return;
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => {
+    const item = allItems().find(entry => entry.id === art.dataset.play);
+    const url = itemMediaUrl(item);
+    if (!url) return;
+    if (vid.dataset.src !== url) { vid.src = url; vid.dataset.src = url; }
+    try { vid.currentTime = 0; } catch {}
+    vid.play().catch(() => {});
+    previewVideoEl = vid;
+  }, 550);
+});
+document.addEventListener('mouseout', event => {
+  const art = event.target.closest('.poster-art[data-play]');
+  if (!art) return;
+  if (event.relatedTarget && art.contains(event.relatedTarget)) return;
+  clearTimeout(previewTimer);
+  const vid = art.querySelector('[data-preview]');
+  if (vid) { vid.pause(); if (previewVideoEl === vid) previewVideoEl = null; }
+});
+
+/* Scroll polish: shrinking glass header, reveal-on-scroll, back-to-top. */
+const topbarEl = document.querySelector('.topbar');
+const backTopBtn = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (topbarEl) topbarEl.classList.toggle('is-scrolled', y > 24);
+  if (backTopBtn) backTopBtn.hidden = y < 700;
+}, { passive: true });
+if (backTopBtn) backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js-reveal');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-revealed'); revealObserver.unobserve(entry.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-revealed'));
+}
+
+/* Subtle hero parallax (fine pointers only). */
+const heroEl = document.querySelector('.hero');
+if (heroEl && window.matchMedia('(pointer: fine)').matches) {
+  heroEl.addEventListener('mousemove', event => {
+    const rect = heroEl.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * -12;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * -8;
+    heroEl.style.setProperty('--hx', `${x.toFixed(1)}px`);
+    heroEl.style.setProperty('--hy', `${y.toFixed(1)}px`);
+  });
+}
+
+const sortSelect = document.getElementById('sortSelect');
+if (sortSelect) sortSelect.addEventListener('change', () => { sortMode = sortSelect.value; render(); });
+
+window.addEventListener('beforeunload', () => uploads.forEach(item => { if (item._objectUrl) URL.revokeObjectURL(item._objectUrl); }));
 refreshUploads();
 updateEpisodePreview();
