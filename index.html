@@ -8,7 +8,7 @@
   <title>NOIR — Stories That Stay</title>
   <style>
     :root{color-scheme:dark;--bg:#070708;--text:#f5f3f3;--muted:#a7a1a3;--line:rgba(255,255,255,.11);--crimson:#9d102c;--glass:rgba(22,18,19,.72)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}button,input,select{font:inherit}button,a{color:inherit}button{cursor:pointer}a{text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #d23a57;outline-offset:3px}.wrap{width:min(1320px,calc(100% - 80px));margin:0 auto}.muted{color:var(--muted);line-height:1.65}.eyebrow{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#cfbac0;font-weight:650}.eyebrow:before{content:"";display:inline-block;width:22px;height:1px;vertical-align:middle;margin-right:10px;background:#a81735}
+    *{box-sizing:border-box}html{scroll-behavior:auto;scroll-padding-top:110px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}button,input,select{font:inherit}button,a{color:inherit}button{cursor:pointer}a{text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #d23a57;outline-offset:3px}.wrap{width:min(1320px,calc(100% - 80px));margin:0 auto}.muted{color:var(--muted);line-height:1.65}.eyebrow{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#cfbac0;font-weight:650}.eyebrow:before{content:"";display:inline-block;width:22px;height:1px;vertical-align:middle;margin-right:10px;background:#a81735}
     .glass{background:linear-gradient(145deg,rgba(67,21,30,.42),rgba(19,17,18,.78) 53%,rgba(13,12,13,.87));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 32px rgba(0,0,0,.22);backdrop-filter:blur(22px) saturate(120%);-webkit-backdrop-filter:blur(22px) saturate(120%)}
     .nav-wrap{position:sticky;top:0;z-index:20;padding-top:17px}.nav{min-height:66px;padding:10px 13px 10px 20px;border-radius:18px;display:flex;align-items:center;gap:26px}.brand{display:flex;align-items:center;gap:11px;flex:none}.brand-mark{height:32px;width:32px;border:1px solid rgba(188,49,77,.65);border-radius:10px;display:grid;place-items:center;font-family:Georgia,serif;font-size:20px;background:rgba(95,10,28,.28)}.brand-word{font-size:15px;letter-spacing:.24em;font-weight:750}.nav-links{display:flex;align-items:center;gap:3px;min-width:0;flex:1}.nav-links a{padding:9px 10px;border:1px solid transparent;border-radius:10px;font-size:12px;color:#ccc5c7;white-space:nowrap;transition:background .2s,border .2s,color .2s}.nav-links a:hover,.nav-links a:focus-visible,.nav-links a.active{background:linear-gradient(145deg,rgba(137,30,52,.28),rgba(255,255,255,.035));border-color:rgba(255,255,255,.10);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(14px)}.search{position:relative;flex:0 0 170px}.search svg{position:absolute;width:15px;top:50%;left:12px;transform:translateY(-50%);color:#aca1a3}.search input{width:100%;padding:10px 10px 10px 34px;border-radius:10px;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.3);color:#fff;font-size:12px;outline:none}.search input:focus{border-color:rgba(200,74,99,.65)}
     /* Professional header: deep graphite liquid glass, crimson only as a restrained edge. */
@@ -125,6 +125,7 @@
     .latest-ep-info h3{font-family:Georgia,serif;font-size:20px;font-weight:400;margin:8px 0 6px;overflow-wrap:anywhere}
     .latest-ep-info p{color:#a99fa2;font-size:12px;line-height:1.6;margin:0;max-width:560px}
     [data-view-panel][hidden]{display:none!important}
+    #catalog-filters[hidden],#curator[hidden]{display:none!important}
     .section-head h2{max-width:none;margin:9px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3.2vw,42px);font-weight:400;letter-spacing:-.02em;text-align:left}
     .bottom-nav{display:none}
     @media(max-width:800px){
@@ -147,11 +148,11 @@
   <div class="wrap nav-wrap">
     <nav class="nav glass" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="NOIR home"><span class="brand-mark">N</span><span class="brand-word">NOIR</span></a>
-      <div class="nav-links"><a href="#top" class="active">Home</a><a href="#discover" data-nav-filter="all">Discover</a><a href="#discover" data-nav-filter="anime">Anime</a><a href="#discover" data-nav-filter="manhwa">Manhwa</a><a href="#series">Series</a><a href="#my-list">My List</a><a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+      <div class="nav-links"><a href="#top" class="active">Home</a><a href="#discover">Discover</a><a href="#anime">Anime</a><a href="#manhwa">Manhwa</a><a href="#series">Series</a><a href="#my-list">My List</a><a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search titles" aria-label="Search titles"><kbd aria-hidden="true" style="position:absolute;right:9px;top:50%;transform:translateY(-50%)">/</kbd></label>
     </nav>
   </div>
-  <main class="wrap" id="top">
+  <main class="wrap" id="app-main">
     <section class="hero-showcase" data-view-panel="home" aria-label="Featured latest videos">
       <div id="latest-content"></div>
     </section>
@@ -160,10 +161,9 @@
       <aside class="hero-note glass"><span class="eyebrow">LATEST EPISODE</span><div id="latest-episode-content"></div><a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer">Visit @Vlog-j6 on YouTube ↗</a></aside>
     </section>
     <section class="section" id="continue" data-view-panel="home"><div class="section-head"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Continue watching</h2></div><p class="muted">Playback progress is available only while this preview remains open.</p></div><div id="continue-content"></div></section>
-    <section class="section" id="discover" data-view-panel="discover" hidden><div class="section-head"><div><div class="eyebrow">THE COLLECTION</div><h2>Discover</h2></div><p class="muted">Public episodes will appear here when they are released.</p></div><div class="chips" role="group" aria-label="Filter content"><button class="chip active" type="button" data-filter="all">All</button><button class="chip" type="button" data-filter="anime">Anime</button><button class="chip" type="button" data-filter="manhwa">Manhwa</button></div><div class="catalog" id="catalog"></div><div class="empty" id="catalog-empty"><strong>Coming soon</strong>The public collection is being prepared. New episodes will appear here when they are released.</div></section>
-    <section class="section" id="series" data-view-panel="series" hidden><div class="section-head"><div><div class="eyebrow">IN EPISODES</div><h2>Series</h2></div><p class="muted">Series and episodes will appear here as the public collection grows.</p></div><div class="series-list" id="series-list"></div></section>
-    <section class="section" id="my-list" data-view-panel="my-list" hidden><div class="section-head"><div><div class="eyebrow">KEEP FOR LATER</div><h2>My List</h2></div><p class="muted">Save public episodes here to find them again during this visit.</p></div><div id="list-content"></div></section>
-    <section class="section" id="curator" data-view-panel="discover" hidden><div class="curator glass"><div class="eyebrow">NOIR CURATOR · LOCAL DEMO</div><h2>Find something in your library</h2><p class="muted">Search the public collection by title, series or category.</p><form class="curator-form" id="curator-form"><input id="curator-input" placeholder="Search a title, series or category" aria-label="Describe what you want to find"><button class="btn" type="submit">Find a title</button></form><div id="curator-result" class="curator-result" aria-live="polite"></div></div></section>
+    <section class="section" id="view-catalog" data-view-panel="catalog" hidden><div class="section-head"><div><div class="eyebrow">THE COLLECTION</div><h2 id="catalog-title">Discover</h2></div><p class="muted" id="catalog-intro">Public episodes will appear here when they are released.</p></div><div class="chips" id="catalog-filters" role="group" aria-label="Filter content"><button class="chip active" type="button" data-filter="all">All</button><button class="chip" type="button" data-filter="anime">Anime</button><button class="chip" type="button" data-filter="manhwa">Manhwa</button></div><div class="catalog" id="catalog"></div><div class="empty" id="catalog-empty"><strong>Coming soon</strong>The public collection is being prepared. New episodes will appear here when they are released.</div><details class="curator glass" id="curator" style="margin-top:20px"><summary>Find a title · local demo</summary><h2>Find something in your library</h2><p class="muted">Search the public collection by title, series or category.</p><form class="curator-form" id="curator-form"><input id="curator-input" placeholder="Search a title, series or category" aria-label="Describe what you want to find"><button class="btn" type="submit">Find a title</button></form><div id="curator-result" class="curator-result" aria-live="polite"></div></details></section>
+    <section class="section" id="view-series" data-view-panel="series" hidden><div class="section-head"><div><div class="eyebrow">IN EPISODES</div><h2>Series</h2></div><p class="muted">Series and episodes will appear here as the public collection grows.</p></div><div class="series-list" id="series-list"></div></section>
+    <section class="section" id="view-my-list" data-view-panel="my-list" hidden><div class="section-head"><div><div class="eyebrow">KEEP FOR LATER</div><h2>My List</h2></div><p class="muted">Save public episodes here to find them again during this visit.</p></div><div id="list-content"></div></section>
 <section class="studio" id="creator" hidden aria-hidden="true"><div class="studio-panel glass"><div class="studio-copy"><div class="eyebrow">CREATOR STUDIO</div><h2>Bring your stories to NOIR.</h2><p class="muted">Select one episode or several files at once. NOIR checks each file locally in parts, previews the episode order, then adds your own videos to this session's library.</p><p class="muted">Local preview only — there is no sign-in, no upload and no publishing. Anyone who can use this open browser tab can see the local preview; the files themselves stay on this device until the page is refreshed or closed. Creator-only publishing would need secure sign-in and storage.</p></div><div class="studio-actions"><button class="btn btn-primary" id="chooseVideo" type="button" aria-expanded="false" aria-controls="upload-panel">＋ Add local episode files</button><small>Local preview only · no public upload</small></div><div class="manage-panel" id="manage-panel" style="margin-top:18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;background:rgba(255,255,255,.03)">
 <div class="eyebrow" style="margin-bottom:8px">MANAGE · DELETE</div>
 <h3 style="margin:0 0 6px;font-size:18px">Delete episodes</h3>
@@ -510,24 +510,32 @@ function removeVideo(v){
       if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
       else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
     });
-    // These are distinct, bookmarkable views; the creator demo remains hidden.
-    const routes={top:'home',discover:'discover',series:'series','my-list':'my-list'};
+    // Every route displays only its own content; the creator demo stays hidden.
+    const routes={top:'home',discover:'discover',anime:'anime',manhwa:'manhwa',series:'series','my-list':'my-list'};
     let currentView='home';
+    if('scrollRestoration' in history)history.scrollRestoration='manual';
     function syncNavigation(){
       document.querySelectorAll('.nav-links a[href^="#"],.bottom-nav a[href^="#"]').forEach(link=>{
         const target=routes[link.getAttribute('href').slice(1)];
-        const filter=link.dataset.navFilter;
-        const active=target===currentView && (!filter||activeFilter===filter);
+        const active=target===currentView || (link.closest('.bottom-nav') && target==='discover' && ['anime','manhwa'].includes(currentView));
         link.classList.toggle('active',active);
         if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
       });
     }
     function showView(view,scroll=true){
-      currentView=['home','discover','series','my-list'].includes(view)?view:'home';
-      document.querySelectorAll('[data-view-panel]').forEach(panel=>{panel.hidden=panel.dataset.viewPanel!==currentView});
+      const previousView=currentView;
+      currentView=['home','discover','anime','manhwa','series','my-list'].includes(view)?view:'home';
+      const catalogView=['discover','anime','manhwa'].includes(currentView);
+      document.querySelectorAll('[data-view-panel]').forEach(panel=>{panel.hidden=panel.dataset.viewPanel!==(catalogView?'catalog':currentView)});
+      $('catalog-title').textContent=({'discover':'Discover','anime':'Anime','manhwa':'Manhwa'})[currentView]||'Discover';
+      $('catalog-intro').textContent=currentView==='anime'?'Anime episodes will appear here when they are released.':currentView==='manhwa'?'Manhwa episodes will appear here when they are released.':'Public episodes will appear here when they are released.';
+      $('catalog-filters').hidden=currentView!=='discover';
+      $('curator').hidden=currentView!=='discover';
+      if(currentView==='anime'||currentView==='manhwa')setFilter(currentView);
+      else if(currentView==='discover' && previousView!=='discover')setFilter('all');
       syncNavigation();
-      document.title=(currentView==='home'?'NOIR':({'discover':'Discover','series':'Series','my-list':'My List'}[currentView]+' · NOIR'))+' — Stories That Stay';
-      if(scroll)window.scrollTo({top:0,behavior:'instant'});
+      document.title=(currentView==='home'?'NOIR':({'discover':'Discover','anime':'Anime','manhwa':'Manhwa','series':'Series','my-list':'My List'}[currentView]+' · NOIR'))+' — Stories That Stay';
+      if(scroll)window.scrollTo({top:0,left:0,behavior:'instant'});
       if(currentView==='home')window.dispatchEvent(new Event('resize'));
     }
     function navigate(view){
@@ -539,8 +547,7 @@ function removeVideo(v){
       const link=e.target.closest('a[href^="#"]');if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       const key=link.getAttribute('href').slice(1),view=routes[key];if(!view)return;
       e.preventDefault();
-      if(view==='discover' && link.closest('.nav-links'))setFilter(link.dataset.navFilter||'all');
-      else if(view==='discover' && link.closest('.bottom-nav'))setFilter('all');
+      if(view==='discover' && (link.closest('.nav-links')||link.closest('.bottom-nav')))setFilter('all');
       navigate(view);
     });
     function routeFromLocation(){showView(routes[location.hash.slice(1)]||'home')}
