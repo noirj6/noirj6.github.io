@@ -4,7 +4,7 @@ NOIR is a responsive static preview with a dark graphite and deep-crimson Liquid
 
 ## Local preview
 
-Run `python3 -m http.server 8000` in this directory and open `http://localhost:8000`. This viewer-only preview has no creator interface, sign-in, file selection, public upload, or video storage. No episodes are currently published.
+Run `python3 -m http.server 8000` in this directory and open `http://localhost:8000`. This viewer-only preview has no visible creator interface, sign-in, public upload, or video storage. No episodes are currently published. A hidden Creator Studio demo (for the future verified-admin login only) includes local episode management with confirmed deletion of single episodes, whole series, or all videos in the current browser tab; this is a demo and does not delete anything on a server.
 
 ## Production boundary
 

@@ -162,6 +162,12 @@
     <section class="section" id="series"><div class="section-head"><div><div class="eyebrow">IN EPISODES</div><h2>Series</h2></div><p class="muted">Series and episodes will appear here as the public collection grows.</p></div><div class="series-list" id="series-list"></div></section>
     <section class="section" id="my-list"><div class="section-head"><div><div class="eyebrow">KEEP FOR LATER</div><h2>My List</h2></div><p class="muted">Save public episodes here to find them again during this visit.</p></div><div id="list-content"></div></section>
     <section class="section" id="curator"><div class="curator glass"><div class="eyebrow">NOIR CURATOR · LOCAL DEMO</div><h2>Find something in your library</h2><p class="muted">Search the public collection by title, series or category.</p><form class="curator-form" id="curator-form"><input id="curator-input" placeholder="Search a title, series or category" aria-label="Describe what you want to find"><button class="btn" type="submit">Find a title</button></form><div id="curator-result" class="curator-result" aria-live="polite"></div></div></section>
+<section class="studio" id="creator" hidden aria-hidden="true"><div class="studio-panel glass"><div class="studio-copy"><div class="eyebrow">CREATOR STUDIO</div><h2>Bring your stories to NOIR.</h2><p class="muted">Select one episode or several files at once. NOIR checks each file locally in parts, previews the episode order, then adds your own videos to this session's library.</p><p class="muted">Local preview only — there is no sign-in, no upload and no publishing. Anyone who can use this open browser tab can see the local preview; the files themselves stay on this device until the page is refreshed or closed. Creator-only publishing would need secure sign-in and storage.</p></div><div class="studio-actions"><button class="btn btn-primary" id="chooseVideo" type="button" aria-expanded="false" aria-controls="upload-panel">＋ Add local episode files</button><small>Local preview only · no public upload</small></div><div class="manage-panel" id="manage-panel" style="margin-top:18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;background:rgba(255,255,255,.03)">
+<div class="eyebrow" style="margin-bottom:8px">MANAGE · DELETE</div>
+<h3 style="margin:0 0 6px;font-size:18px">Delete episodes</h3>
+<p class="muted" style="margin:0 0 12px">Demo only — this removes videos from this browser tab. Once secure sign-in and storage are connected, deleting here will permanently remove the episode for all visitors. Every deletion asks for confirmation first.</p>
+<div id="manage-list"><p class="muted">No videos in this preview yet.</p></div>
+</div><div id="upload-panel" class="upload-panel" aria-hidden="true"><div class="upload-workflow" aria-label="Episode preparation steps"><div class="workflow-step"><span>Step 1</span><strong>Choose files</strong><p>Select one episode or a batch for a series. Keep this tab open.</p></div><div class="workflow-step"><span>Step 2</span><strong>Check in parts</strong><p>The browser reads each file in parts. This is not an upload or a playback check.</p></div><div class="workflow-step"><span>Step 3</span><strong>Number &amp; sort</strong><p>Review titles and episode numbers before adding them to your library.</p></div></div><label class="dropzone" id="dropzone" for="videoFile"><strong>Select or drop one or more videos</strong><span>Episode files · stays on your device · up to 20 files and 2 GB per file in this preview · 12–27 minute episodes work best</span></label><input id="videoFile" type="file" accept="video/*" multiple hidden><form id="video-form"><div class="episode-tools"><div class="tool-card"><h3>Selected files</h3><p>Review the file order and use the arrows to rearrange it before adding the batch.</p><div class="selected-files" id="selected-files"><p class="muted">No files selected yet.</p></div><div class="chunk-box" aria-live="polite"><div class="chunk-head"><strong>Local chunk check</strong><span id="chunk-percent">0%</span></div><div class="chunk-track"><i id="chunk-bar"></i></div><div class="chunk-status" id="chunk-status">Select files to start the local preparation check.</div></div></div><div class="tool-card"><h3>Episode preview</h3><p>Automatic numbering starts after the highest existing episode in this series.</p><div class="fields" style="grid-template-columns:1fr 1fr;margin:14px 0 0"><div class="field"><label for="video-kind">Category</label><select id="video-kind"><option value="anime">Anime</option><option value="manhwa">Manhwa</option></select></div><div class="field"><label for="video-episode">Starting episode</label><input id="video-episode" type="number" min="1" max="9999" placeholder="Auto"></div></div><div class="field" style="margin-top:12px"><label for="video-series">Series name (optional)</label><input id="video-series" maxlength="100" placeholder="Series name"></div><div class="field" style="margin-top:12px"><label for="video-title">Base title (optional)</label><input id="video-title" maxlength="100" placeholder="Used when only one file is selected"></div><div class="field" style="margin-top:12px"><label for="video-description">Short description (optional, shared by this batch)</label><textarea id="video-description" rows="3" maxlength="240" placeholder="What is this episode about?"></textarea></div><div class="episode-preview" id="episode-preview"><p class="muted">Your numbered episode order will appear here.</p></div><div class="series-warning" id="series-warning" role="status"></div></div></div><div class="form-foot"><button class="btn btn-primary" type="submit">Check files &amp; add episodes</button><span class="status" id="video-status" role="status">Select one or more video files to begin.</span></div></form></div></div></section>
   </main>
   <footer class="wrap footer"><span>NOIR · Concept preview for anime &amp; manhwa</span><span>Public site preview · <a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer">YouTube @Vlog-j6 ↗</a></span></footer>
   <nav class="bottom-nav" aria-label="Mobile navigation"><a href="#top" class="active" data-bottom="top"><span class="bn-icon" aria-hidden="true">⌂</span>Home</a><a href="#discover" data-bottom="discover"><span class="bn-icon" aria-hidden="true">◉</span>Discover</a><a href="#series" data-bottom="series"><span class="bn-icon" aria-hidden="true">▦</span>Series</a><a href="#my-list" data-bottom="my-list"><span class="bn-icon" aria-hidden="true">♡</span>My List</a></nav><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-box"><div class="modal-top"><strong id="modal-title">Local video preview</strong><button class="close" type="button" id="close-modal" aria-label="Close">×</button></div><video id="player" controls playsinline></video><div class="player-tools" aria-label="Playback tools"><button class="tool-btn" type="button" id="ppBtn">Pause</button><button class="tool-btn" type="button" id="back10Btn" aria-label="Back 10 seconds">−10s</button><button class="tool-btn" type="button" id="fwd10Btn" aria-label="Forward 10 seconds">+10s</button><label class="speed-select" style="border:0;background:none;padding:0">Speed <select class="speed-select" id="speedSel" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button class="tool-btn" type="button" id="pipBtn">Picture-in-picture</button><button class="tool-btn" type="button" id="nextEpBtn">Next episode</button><label class="auto-next"><input type="checkbox" id="autoNext"> Autoplay next</label></div><div class="upnext" id="upnext" hidden><div><strong id="upnextTitle">Up next</strong><span id="upnextText">The next episode is ready.</span></div><button class="btn btn-primary" type="button" id="playNextBtn">Play next episode</button></div><div class="modal-bottom">Local preview only · no video is stored on a server. Keys: Space/K play · ←/→ seek · M mute · F fullscreen · N next episode</div></div></div>
@@ -169,7 +175,7 @@
   (() => {
     'use strict';
     const $ = id => document.getElementById(id);
-    const videos = []; let activeFilter = 'all', current = null, lastFocus = null, upNextTimer = null, toastTimer = null;
+    const videos = []; let selectedFiles = [], checkingFiles = false, activeFilter = 'all', current = null, lastFocus = null, upNextTimer = null, toastTimer = null;
     const filterButtons = [...document.querySelectorAll('[data-filter]')];
     const el = (tag, className, text) => { const n=document.createElement(tag); if(className)n.className=className; if(text!==undefined)n.textContent=text; return n; };
     const button = (text, action) => { const b=el('button','small-btn',text); b.type='button'; b.addEventListener('click',action); return b; };
@@ -297,7 +303,156 @@
       const acts=el('div','row-actions');acts.style.marginTop='12px';acts.append(button('▶ Watch now',()=>play(v)));
       info.append(acts);row.append(thumb,info);root.append(row);
     }
-    function renderAll(){renderLatest();renderLatestEpisode();renderCatalog();renderSeries();renderList();renderContinue();updateStats()}
+    $('chooseVideo').addEventListener('click',e=>{const btn=e.currentTarget,rect=btn.getBoundingClientRect(),r=el('span','ripple'),size=Math.max(rect.width,rect.height);r.style.width=r.style.height=size+'px';r.style.left=((e.clientX||rect.left+rect.width/2)-rect.left-size/2)+'px';r.style.top=((e.clientY||rect.top+rect.height/2)-rect.top-size/2)+'px';btn.append(r);setTimeout(()=>r.remove(),600);const panel=$('upload-panel'),opening=!panel.classList.contains('open');panel.classList.toggle('open',opening);panel.inert=!opening;panel.setAttribute('aria-hidden',String(!opening));btn.setAttribute('aria-expanded',String(opening));const studio=document.querySelector('.studio-panel');studio.classList.remove('opening');void studio.offsetWidth;studio.classList.add('opening')});
+    const cleanName = file => file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim() || 'Untitled episode';
+    const formatSize = bytes => bytes<1024*1024 ? Math.max(1,Math.round(bytes/1024))+' KB' : (bytes/1024/1024).toFixed(bytes>100*1024*1024?0:1)+' MB';
+    
+        function nextEpisodeFor(series){
+      const key=(series||'').trim().toLowerCase();
+      if(!key)return 1;
+      const used=videos.filter(v=>v.series.trim().toLowerCase()===key&&v.episode).map(v=>Number(v.episode));
+      return used.length?Math.max(...used)+1:1;
+    }
+    function plannedEpisodes(){
+      const series=$('video-series').value.trim();
+      const base=$('video-title').value.trim();
+      const manual=Number($('video-episode').value||0);
+      const start=manual>0?manual:nextEpisodeFor(series);
+      return selectedFiles.map((file,i)=>{
+        const episode=series||manual>0?String(start+i):'';
+        const title=selectedFiles.length===1&&base?base:cleanName(file);
+        return {file,episode,title};
+      });
+    }
+    function renderSelectedFiles(){
+      const root=$('selected-files');root.replaceChildren();
+      if(!selectedFiles.length){root.append(el('p','muted','No files selected yet.'));$('chunk-bar').style.width='0%';$('chunk-percent').textContent='0%';$('chunk-status').textContent='Select files to start the local preparation check.';renderEpisodePreview();return}
+      $('chunk-bar').style.width='0%';$('chunk-percent').textContent='0%';
+      selectedFiles.forEach((file,i)=>{
+        const row=el('div','selected-file');const badge=el('b','',String(i+1));
+        const main=el('span');main.append(document.createTextNode(file.name),el('small','',formatSize(file.size)+' · ready for local chunk check'));
+        const actions=el('div','file-actions');
+        const up=el('button','remove-file','↑');up.type='button';up.disabled=i===0;up.setAttribute('aria-label','Move '+file.name+' up');up.addEventListener('click',()=>{[selectedFiles[i-1],selectedFiles[i]]=[selectedFiles[i],selectedFiles[i-1]];renderSelectedFiles()});
+        const down=el('button','remove-file','↓');down.type='button';down.disabled=i===selectedFiles.length-1;down.setAttribute('aria-label','Move '+file.name+' down');down.addEventListener('click',()=>{[selectedFiles[i+1],selectedFiles[i]]=[selectedFiles[i],selectedFiles[i+1]];renderSelectedFiles()});
+        const remove=el('button','remove-file','×');remove.type='button';remove.setAttribute('aria-label','Remove '+file.name);remove.addEventListener('click',()=>{selectedFiles.splice(i,1);renderSelectedFiles();$('video-status').textContent='Removed “'+file.name+'” from this batch.'});
+        actions.append(up,down,remove);row.append(badge,main,actions);root.append(row);
+      });
+      $('chunk-status').textContent=selectedFiles.length+' file'+(selectedFiles.length===1?'':'s')+' selected · '+formatSize(selectedFiles.reduce((sum,f)=>sum+f.size,0))+' total. The check starts when you add the episodes.';
+      renderEpisodePreview();
+    }
+    function renderEpisodePreview(){
+      const root=$('episode-preview'),warning=$('series-warning');root.replaceChildren();warning.textContent='';
+      if(!selectedFiles.length){root.append(el('p','muted','Your numbered episode order will appear here.'));return}
+      const plan=plannedEpisodes();
+      plan.forEach(item=>{const row=el('div','episode-preview-row');row.append(el('b','',item.episode?'EP '+item.episode:'—'),el('span','',item.title));root.append(row)});
+      const series=$('video-series').value.trim();
+      if(series){
+        const used=new Set(videos.filter(v=>v.series.trim().toLowerCase()===series.toLowerCase()&&v.episode).map(v=>Number(v.episode)));
+        const planned=plan.map(x=>Number(x.episode)).filter(Boolean);
+        const conflicts=planned.filter(n=>used.has(n));
+        const gaps=planned.length?Array.from({length:Math.max(...planned)},(_,i)=>i+1).filter(n=>!used.has(n)&&!planned.includes(n)):[];
+        const notes=[];
+        if(conflicts.length)notes.push('Episode '+conflicts.join(', ')+' already exists in this local preview.');
+        if(gaps.length)notes.push('Still missing in this series: '+gapSummary(gaps)+'.');
+        if(notes.length)warning.textContent=notes.join(' ');
+      }
+    }
+    async function checkFilesInChunks(files,onProgress){
+      const total=files.reduce((sum,f)=>sum+f.size,0)||1;let done=0;
+      for(const file of files){
+        let offset=0;const chunkSize=1024*1024;
+        while(offset<file.size){
+          const chunk=file.slice(offset,offset+chunkSize);
+          await chunk.arrayBuffer();
+          offset+=chunk.size;done+=chunk.size;
+          onProgress(Math.min(100,Math.round(done/total*100)),file.name);
+          await new Promise(resolve=>requestAnimationFrame(resolve));
+        }
+        if(file.size===0)onProgress(Math.round(done/total*100),file.name);
+      }
+      onProgress(100,'Complete');
+    }
+    const MAX_PREVIEW_FILES=20, MAX_PREVIEW_FILE_BYTES=2*1024*1024*1024;
+    function selectFiles(list){
+      if(checkingFiles)return;
+      const files=[...(list||[])];
+      if(!files.length)return;
+      const room=Math.max(0,MAX_PREVIEW_FILES-videos.length);
+      const usable=files.slice(0,room);
+      const valid=usable.filter(file=>file.size>0&&file.size<=MAX_PREVIEW_FILE_BYTES&&(file.type.startsWith('video/')||(!file.type&&/\.(mp4|webm|mov|m4v|ogv)$/i.test(file.name))));
+      selectedFiles=valid;
+      $('video-title').value=files.length===1&&valid.length===1?cleanName(valid[0]):'';
+      $('video-status').textContent=valid.length?(valid.length+' file'+(valid.length===1?'':'s')+' selected · ready for the local chunk check.'):'Please select video files.';
+      if(valid.length!==files.length)$('video-status').textContent+=' Empty, non-video, over-2-GB or over-the-20-file preview files were ignored.';
+      renderSelectedFiles();
+    }
+    $('videoFile').addEventListener('change',e=>selectFiles(e.target.files));
+    ['video-series','video-title','video-episode'].forEach(id=>$(id).addEventListener('input',renderEpisodePreview));
+    const zone=$('dropzone');['dragenter','dragover'].forEach(event=>zone.addEventListener(event,e=>{e.preventDefault();zone.classList.add('drag-over')}));['dragleave','drop'].forEach(event=>zone.addEventListener(event,e=>{e.preventDefault();zone.classList.remove('drag-over')}));zone.addEventListener('drop',e=>{e.preventDefault();selectFiles(e.dataTransfer.files)});
+    $('video-form').addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(!selectedFiles.length){$('video-status').textContent='Please select one or more video files first.';return}
+      if(checkingFiles)return;
+      const plan=plannedEpisodes();
+      if(plan.some(item=>Number(item.episode)>9999)){$('video-status').textContent='Episode numbers must be 9999 or lower. Choose another starting number.';return}
+      const buttonEl=$('video-form').querySelector('button[type=submit]');
+      const fields=[...$('video-form').querySelectorAll('button,input,select,textarea')];
+      const metadata={kind:$('video-kind').value,series:$('video-series').value.trim(),description:$('video-description').value.trim()};
+      checkingFiles=true;fields.forEach(field=>field.disabled=true);$('videoFile').disabled=true;
+      try{
+        await checkFilesInChunks(plan.map(x=>x.file),(percent,name)=>{
+          $('chunk-bar').style.width=percent+'%';$('chunk-percent').textContent=percent+'%';
+          $('chunk-status').textContent=percent>=100?'Local check complete. Files stay on this device.':'Checking '+name+' in parts… '+percent+'%';
+        });
+        const now=Date.now();
+        plan.forEach((item,i)=>{
+          videos.push({id:(window.crypto&&crypto.randomUUID?crypto.randomUUID():'v'+Date.now()+'-'+i+'-'+Math.random().toString(16).slice(2)),title:item.title,kind:metadata.kind,series:metadata.series,episode:item.episode,description:metadata.description,url:URL.createObjectURL(item.file),saved:false,time:0,duration:0,lastViewed:0,addedAt:now+i});
+        });
+        latestIndex=0;selectedFiles=[];$('videoFile').value='';$('video-form').reset();renderSelectedFiles();renderAll();
+        $('chunk-bar').style.width='100%';$('chunk-percent').textContent='100%';$('chunk-status').textContent='Local read complete. No file was uploaded or validated for playback.';
+        $('video-status').textContent='Added '+plan.length+' episode'+(plan.length===1?'':'s')+' to your local preview. Nothing was uploaded or published.';
+      }catch(error){$('chunk-status').textContent='Could not read the selected files. Check file access and try again.';$('video-status').textContent='Local preparation could not be completed.'}
+      finally{checkingFiles=false;fields.forEach(field=>field.disabled=false);$('videoFile').disabled=false;buttonEl.disabled=false}
+    });
+function removeVideo(v){
+      const idx=videos.indexOf(v);if(idx<0)return;
+      if(current===v){$('player').pause();$('player').removeAttribute('src');$('player').load();current=null}
+      videos.splice(idx,1);try{URL.revokeObjectURL(v.url)}catch(err){}
+      latestIndex=0;renderAll();
+    }
+    function confirmDeleteVideo(v){
+      const name=v.episode?('Episode '+v.episode+' · '+v.title):v.title;
+      if(window.confirm('Delete "'+name+'" from this preview?\n\nDemo: this only removes it from this browser tab. Nothing is deleted on a server yet.')){removeVideo(v);toast('Deleted "'+v.title+'" from this preview.')}
+    }
+    function confirmDeleteSeries(seriesName,items){
+      if(window.confirm('Delete the whole series "'+seriesName+'" ('+items.length+' episode'+(items.length===1?'':'s')+') from this preview?\n\nDemo: this only removes them from this browser tab. Nothing is deleted on a server yet.')){[...items].forEach(removeVideo);toast('Deleted series "'+seriesName+'" from this preview.')}
+    }
+    function renderManage(){
+      const root=$('manage-list');if(!root)return;root.replaceChildren();
+      if(!videos.length){root.append(el('p','muted','No videos in this preview yet.'));return}
+      const head=el('div','row-actions');head.style.marginBottom='10px';
+      const delAll=el('button','btn','Delete all videos');delAll.type='button';
+      delAll.addEventListener('click',()=>{if(window.confirm('Delete ALL '+videos.length+' video'+(videos.length===1?'':'s')+' from this preview?\n\nDemo: this only clears this browser tab. Nothing is deleted on a server yet.')){[...videos].forEach(removeVideo);toast('All videos removed from this preview.')}});
+      head.append(delAll);root.append(head);
+      const groups=new Map();
+      videos.forEach(v=>{const key=v.series&&v.series.trim()?v.series.trim():'No series';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(v)});
+      groups.forEach((items,seriesName)=>{
+        const box=el('div','manage-group');box.style.marginBottom='14px';
+        const titleRow=el('div','row-actions');titleRow.style.justifyContent='space-between';
+        titleRow.append(el('strong','',seriesName+' · '+items.length+(items.length===1?' episode':' episodes')));
+        if(seriesName!=='No series'){const delSeries=el('button','btn','Delete series');delSeries.type='button';delSeries.addEventListener('click',()=>confirmDeleteSeries(seriesName,items));titleRow.append(delSeries)}
+        box.append(titleRow);
+        [...items].sort((a,b)=>(Number(a.episode)||899999)-(Number(b.episode)||899999)).forEach(v=>{
+          const row=el('div','row-actions');row.style.justifyContent='space-between';row.style.marginTop='8px';
+          row.append(el('span','',(v.episode?'Episode '+v.episode+' · ':'')+v.title));
+          const del=el('button','btn','Delete');del.type='button';del.addEventListener('click',()=>confirmDeleteVideo(v));
+          row.append(del);box.append(row);
+        });
+        root.append(box);
+      });
+    }
+    function renderAll(){renderLatest();renderLatestEpisode();renderCatalog();renderSeries();renderList();renderContinue();renderManage();updateStats()}
+    
     function formatTime(sec){if(!Number.isFinite(sec)||sec<0)return '0:00';sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return h>0?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):m+':'+String(x).padStart(2,'0')}
     function updateStats(){const sv=$('stat-videos'),se=$('stat-episodes'),sr=$('stat-runtime');if(!sv)return;sv.textContent=String(videos.length);se.textContent=String(videos.filter(v=>v.episode||v.series).length);sr.textContent=formatTime(videos.reduce((sum,v)=>sum+(Number.isFinite(v.duration)?v.duration:0),0))}
     function toast(msg){const t=$('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
