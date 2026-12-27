@@ -278,6 +278,9 @@
     .cover.preview-on .yt-preview{opacity:1}
     .yt-note{margin-top:10px;font-size:10.5px;color:#8f8589;line-height:1.5}
     .yt-badge{display:inline-flex;align-items:center;gap:6px}
+    /* Dark NOIR cover: never show a bright automatic YouTube thumbnail as artwork. */
+    .hero-slide .yt-bg,.hero-slide .hero-bg{opacity:.82;filter:brightness(.68) saturate(.88)}
+    .yt-thumb img,.cover .yt-preview{filter:brightness(.72) saturate(.9)}
 
     /* Demo label appears within the page content, not in the navigation header. */
     .demo-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 15px;margin:12px 0 18px;border:1px solid rgba(191,69,82,.46);border-radius:13px;background:#211519;color:#e9dfe1;font-size:13px;line-height:1.4}
@@ -350,7 +353,7 @@
         const card=el('article','card'), cover=button('',()=>play(v));cover.className='cover';cover.setAttribute('aria-label','Play '+v.title);
         const durBadge=el('span','duration-badge',v.duration?formatTime(v.duration):'');
         let preview=null,hoverTimer=null;
-        const startPreview=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!v.youtubeId)return;hoverTimer=setTimeout(()=>{cover.classList.add('preview-on');if(!preview){preview=el('img');preview.className='yt-preview';preview.alt='';preview.setAttribute('aria-hidden','true');preview.loading='lazy';preview.src='https://i.ytimg.com/vi/'+v.youtubeId+'/hqdefault.jpg';cover.prepend(preview)}},380)};
+        const startPreview=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!v.youtubeId)return;hoverTimer=setTimeout(()=>{cover.classList.add('preview-on');if(!preview){preview=el('img');preview.className='yt-preview';preview.alt='';preview.setAttribute('aria-hidden','true');preview.loading='lazy';preview.src='noir-cover.svg';cover.prepend(preview)}},380)};
         const stopPreview=()=>{clearTimeout(hoverTimer);hoverTimer=null;cover.classList.remove('preview-on')};
         cover.addEventListener('mouseenter',startPreview);cover.addEventListener('mouseleave',stopPreview);
         cover.addEventListener('focus',startPreview);cover.addEventListener('blur',stopPreview);
@@ -389,7 +392,7 @@
       const track=el('div','latest-track');track.tabIndex=0;track.setAttribute('role','region');track.setAttribute('aria-label','Latest videos carousel');
       items.forEach(v=>{
         const slide=el('article','latest-slide hero-slide');
-        if(v.youtubeId){const bg=el('img');bg.className='yt-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='lazy';bg.src='https://i.ytimg.com/vi/'+v.youtubeId+'/maxresdefault.jpg';bg.addEventListener('error',()=>{bg.src='https://i.ytimg.com/vi/'+v.youtubeId+'/hqdefault.jpg'},{once:true});slide.append(bg)}
+        {const bg=el('img');bg.className='yt-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='lazy';bg.src='noir-cover.svg';slide.append(bg)}
         slide.append(el('div','hero-shade'));
         const content=el('div','hero-content');
         const badges=el('div','hero-badges');
@@ -448,7 +451,7 @@
       if(!v){const s=el('strong','','No episode yet');const p=el('p','','New public episodes will appear here when they are released.');root.append(s,p);return}
       const row=el('div','latest-ep-row');
       const thumb=el('button','yt-thumb');thumb.type='button';thumb.setAttribute('aria-label','Play '+v.title);
-      if(v.youtubeId){const img=el('img');img.alt='';img.loading='lazy';img.src='https://i.ytimg.com/vi/'+v.youtubeId+'/hqdefault.jpg';thumb.append(img)}
+      if(v.youtubeId){const img=el('img');img.alt='';img.loading='lazy';img.src='noir-cover.svg';thumb.append(img)}
       thumb.append(el('span','','▶'));thumb.addEventListener('click',()=>play(v));
       const info=el('div','latest-ep-info');
       info.append(el('div','eyebrow',(v.episode?'EPISODE '+v.episode:'NEWEST VIDEO')+' · '+(v.kind==='anime'?'ANIME':'MANHWA')));

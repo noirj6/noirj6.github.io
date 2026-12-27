@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Dark NOIR cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171217"/>
+      <stop offset=".55" stop-color="#0b090a"/>
+      <stop offset="1" stop-color="#070607"/>
+    </linearGradient>
+    <linearGradient id="crimson" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6f1024"/>
+      <stop offset=".5" stop-color="#9d1b34"/>
+      <stop offset="1" stop-color="#57101e"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="veil" cx=".78" cy=".18" r=".9">
+      <stop offset="0" stop-color="#a51f39" stop-opacity=".28"/>
+      <stop offset=".45" stop-color="#5d1220" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#veil)"/>
+  <g opacity=".55" filter="url(#soft)">
+    <ellipse cx="1220" cy="180" rx="360" ry="150" fill="#7c162b"/>
+    <ellipse cx="330" cy="790" rx="420" ry="190" fill="#2b1419"/>
+  </g>
+  <g opacity=".42" stroke="#ffffff" stroke-opacity=".08">
+    <path d="M-80 720 C300 610 560 790 920 680 S1400 540 1680 650" fill="none" stroke-width="1.5"/>
+    <path d="M-80 770 C330 650 590 830 950 725 S1420 590 1680 700" fill="none" stroke-width="1"/>
+    <path d="M-80 180 C360 260 760 90 1160 190 S1500 250 1680 170" fill="none" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(1035 255)">
+    <rect x="0" y="0" width="390" height="390" rx="38" fill="#120d10" fill-opacity=".78" stroke="#ffffff" stroke-opacity=".14"/>
+    <rect x="0" y="0" width="390" height="390" rx="38" fill="url(#glass)"/>
+    <path d="M108 102 V288 H150 V207 L226 288 H274 V102 H232 V183 L156 102 Z" fill="url(#crimson)"/>
+    <path d="M108 102 V288 H150 V207 L226 288 H274 V102 H232 V183 L156 102 Z" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+    <circle cx="314" cy="104" r="7" fill="#b52a43"/>
+    <path d="M66 318 H324" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+    <path d="M66 338 H238" stroke="#b52a43" stroke-opacity=".55" stroke-width="3"/>
+  </g>
+  <!-- Left side stays quiet: the live episode title is rendered by the page itself. -->
+  <rect x="92" y="196" width="72" height="4" rx="2" fill="#9d1b34"/>
+  <g opacity=".55">
+    <path d="M92 272 H310" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M92 304 H238" stroke="#9d1b34" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M92 336 H342" stroke="#ffffff" stroke-opacity=".07" stroke-width="2"/>
+  </g>
+  <rect width="1600" height="900" fill="none" stroke="#ffffff" stroke-opacity=".05"/>
+</svg>
