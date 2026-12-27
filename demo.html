@@ -278,6 +278,16 @@
     .cover.preview-on .yt-preview{opacity:1}
     .yt-note{margin-top:10px;font-size:10.5px;color:#8f8589;line-height:1.5}
     .yt-badge{display:inline-flex;align-items:center;gap:6px}
+
+    /* v14: calm serious typography + real channel cover (darkened) */
+    h1,h2,h3,.hero-title,.latest-ep-info h3,.brand-word{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif!important}
+    h1,.hero-title{font-weight:600;letter-spacing:-.015em;line-height:1.08}
+    .hero-title{font-size:clamp(30px,4vw,50px);text-shadow:0 2px 18px rgba(0,0,0,.75)}
+    .hero-desc{color:#b7a9ad;font-size:13.5px;line-height:1.65}
+    .hero-badge{letter-spacing:.16em}
+    .eyebrow{letter-spacing:.22em;color:#c08b96}
+    .hero-slide .yt-bg,.hero-slide .hero-bg{opacity:.95;filter:none}
+    .yt-thumb img,.cover .yt-preview{filter:brightness(.8) saturate(.85)}
     /* Dark NOIR cover: never show a bright automatic YouTube thumbnail as artwork. */
     .hero-slide .yt-bg,.hero-slide .hero-bg{opacity:.82;filter:brightness(.68) saturate(.88)}
     .yt-thumb img,.cover .yt-preview{filter:brightness(.72) saturate(.9)}
@@ -392,7 +402,7 @@
       const track=el('div','latest-track');track.tabIndex=0;track.setAttribute('role','region');track.setAttribute('aria-label','Latest videos carousel');
       items.forEach(v=>{
         const slide=el('article','latest-slide hero-slide');
-        {const bg=el('img');bg.className='yt-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='lazy';bg.src='noir-cover.svg';slide.append(bg)}
+        {const bg=el('img');bg.className='yt-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='lazy';bg.src='noir-channel-cover.jpg';slide.append(bg)}
         slide.append(el('div','hero-shade'));
         const content=el('div','hero-content');
         const badges=el('div','hero-badges');
