@@ -280,7 +280,7 @@
     .yt-note{margin-top:10px;font-size:10.5px;color:#8f8589;line-height:1.5}
     .yt-badge{display:inline-flex;align-items:center;gap:6px}
 
-    /* v14: calm serious typography + real channel cover (darkened) */
+    /* Calm typography and the channel's actual banner with a restrained NOIR overlay. */
     h1,h2,h3,.hero-title,.latest-ep-info h3,.brand-word{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif!important}
     h1,.hero-title{font-weight:600;letter-spacing:-.015em;line-height:1.08}
     .hero-title{font-size:clamp(30px,4vw,50px);text-shadow:0 2px 18px rgba(0,0,0,.75)}
@@ -292,6 +292,7 @@
     /* Dark NOIR cover: never show a bright automatic YouTube thumbnail as artwork. */
     .hero-slide .yt-bg,.hero-slide .hero-bg{opacity:.82;filter:brightness(.68) saturate(.88)}
     .yt-thumb img,.cover .yt-preview{filter:brightness(.72) saturate(.9)}
+    .hero-slide .hero-shade{background:linear-gradient(90deg,rgba(4,4,5,.84),rgba(4,4,5,.25)),linear-gradient(0deg,rgba(4,4,5,.88),transparent 65%),linear-gradient(125deg,transparent 42%,rgba(95,10,28,.22))}
   </style>
 </head>
 <body>
@@ -334,7 +335,7 @@
     // Format: { youtubeId, title, kind:'anime'|'manhwa', series, episode, description, duration? }
     // Example (episode 01): { youtubeId:'VIDEO_ID', title:'...', kind:'anime', series:'...', episode:'1', description:'...' }
     const YOUTUBE_EPISODES = [
-      { youtubeId:'biYqPp_T5II', title:'Noir manhwa Angel \u2014 Episode 1', kind:'manhwa', series:'Noir manhwa Angel', episode:'1', description:'Boss\u2019s first episode on the NOIR YouTube channel (@Vlog-j6), streamed here on NOIR. Demo episode \u2014 new episodes appear here as Boss publishes them.' },
+      { youtubeId:'biYqPp_T5II', title:'Noir manhwa Angel \u2014 Episode 1', kind:'manhwa', series:'Noir manhwa Angel', episode:'1', description:'Watch the first episode of Noir manhwa Angel on NOIR.' },
     ];
     const YOUTUBE_CHANNEL = 'https://www.youtube.com/@Vlog-j6';
     const ytEmbedUrl = id => 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
@@ -352,7 +353,7 @@
     filterButtons.forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
     $('search').addEventListener('input',()=>{renderCatalog();if(currentView!=='discover')navigate('discover')});
     function renderCatalog(){
-      const q=$('search').value.trim().toLowerCase(), shown=[...videos].reverse().filter(v=>(activeFilter==='all'||v.kind===activeFilter)&&(!q||matches(v,q)));
+      const q=$('search').value.trim().toLowerCase(), shown=latestVideos().filter(v=>(activeFilter==='all'||v.kind===activeFilter)&&(!q||matches(v,q)));
       const grid=$('catalog');grid.replaceChildren();
       shown.forEach(v=>{
         const card=el('article','card'), cover=button('',()=>play(v));cover.className='cover';cover.setAttribute('aria-label','Play '+v.title);
@@ -374,7 +375,7 @@
     function renderSeries(){const root=$('series-list');root.replaceChildren();const groups=new Map();videos.filter(v=>v.series).forEach(v=>{const k=v.series.trim().toLowerCase();if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v)});if(!groups.size){root.append(empty('No series yet','Numbered series will appear here when episodes are published on YouTube.',{text:'Back to Home',href:'#top'}));return}groups.forEach(items=>{items.sort((a,b)=>(Number(a.episode)||899999)-(Number(b.episode)||899999)||((a.addedAt||0)-(b.addedAt||0)));const numbered=items.filter(v=>v.episode).map(v=>Number(v.episode));const used=new Set(numbered);const gaps=numbered.length?Array.from({length:Math.max(...numbered)},(_,i)=>i+1).filter(n=>!used.has(n)):[];const watched=items.filter(v=>v.time>0&&(!v.duration||v.time<v.duration*.97)).length;const finished=items.filter(v=>v.duration&&v.time>=v.duration*.97).length;const pct=items.length?Math.round(items.reduce((sum,v)=>sum+(v.duration?Math.min(1,v.time/v.duration):0),0)/items.length*100):0;const nextUp=items.find(v=>!(v.duration&&v.time>=v.duration*.97)&&v.time< (v.duration||Infinity)*.97)||items[0];const box=el('article','series-card');box.append(el('h3','',items[0].series),el('p','',items.length+(items.length===1?' local episode':' local episodes')+' · '+watched+' in progress'+(gaps.length?' · Missing episode'+(gaps.length>1?'s':'')+': '+gapSummary(gaps):'')));const bar=el('div','series-progress'),fill=el('i');fill.style.width=pct+'%';bar.append(fill);bar.setAttribute('aria-label',pct+' percent watched');box.append(bar);const episodes=el('div','episodes');items.forEach(v=>episodes.append(button((v.episode?'Episode '+v.episode+' · ':'')+v.title,()=>play(v))));if(nextUp)episodes.append(button('▶ Next: '+(nextUp.episode?'EP '+nextUp.episode+' · ':'')+nextUp.title,()=>play(nextUp)));box.append(episodes);root.append(box)})}
     function renderList(){const root=$('list-content');root.replaceChildren();const saved=videos.filter(v=>v.saved);if(!saved.length){root.append(empty('Nothing saved yet','Episodes you save will stay here during this visit.',{text:'Discover episodes',href:'#discover'}));return}const row=el('div','rows');saved.forEach(v=>{const card=el('div','row-card');card.append(el('strong','',v.title),el('p','',label(v)));const acts=el('div','row-actions');acts.append(button('Watch',()=>play(v)),button('Remove',()=>{v.saved=false;renderAll()}));card.append(acts);row.append(card)});root.append(row)}
     function renderContinue(){const root=$('continue-content');root.replaceChildren();const watching=videos.filter(v=>v.time>0&&(!v.duration||v.time<v.duration*.97)).sort((a,b)=>b.lastViewed-a.lastViewed);if(!watching.length){root.append(empty('Nothing in progress','Episodes you start watching will appear here during this visit.',{text:'Explore the library',href:'#discover'}));return}const row=el('div','rows');watching.forEach(v=>{const card=el('div','row-card');const left=v.duration?Math.max(0,Math.ceil((v.duration-v.time)/60)):0;card.append(el('strong','',v.title),el('p','',label(v)+(v.duration?' · '+left+' min left':'')));const progress=el('div','progress'),bar=el('i');bar.style.width=(v.duration?Math.min(100,100*v.time/v.duration):0)+'%';progress.append(bar);card.append(progress,button('Continue watching',()=>play(v)));row.append(card)});root.append(row)}
-    function latestVideos(){return [...videos].reverse()}
+    function latestVideos(){return [...videos].sort((a,b)=>(b.addedAt||0)-(a.addedAt||0))}
     function renderLatest(){
       const root=$('latest-content'),count=$('latest-count');root.replaceChildren();if(count)count.textContent='';
       if(latestCleanup){latestCleanup();latestCleanup=null}
@@ -397,7 +398,7 @@
       const track=el('div','latest-track');track.tabIndex=0;track.setAttribute('role','region');track.setAttribute('aria-label','Latest videos carousel');
       items.forEach(v=>{
         const slide=el('article','latest-slide hero-slide');
-        {const bg=el('img');bg.className='hero-bg yt-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='lazy';bg.src='noir-channel-cover.jpg';slide.append(bg)}
+        {const bg=el('img');bg.className='hero-bg yt-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='lazy';bg.src='channel-banner.jpg';slide.append(bg)}
         slide.append(el('div','hero-shade'));
         const content=el('div','hero-content');
         const badges=el('div','hero-badges');
@@ -733,11 +734,8 @@ function removeVideo(v){
   })();
   </script>
 
-  <!-- NOIR private visitor counter (v9): set NOIR_ANALYTICS_CODE to your free GoatCounter site code
-       (e.g. https://goatcounter.com -> site "noir" -> code "noir") to enable it.
-       No cookies, no public number on the page. Dashboard is private to Boss only.
-       Until then, GitHub repo -> Insights -> Traffic shows private view counts to Boss only. -->
-  <script>window.NOIR_ANALYTICS_CODE='';</script>
+  <!-- GoatCounter: no public visitor number; the dashboard requires an account login. -->
+  <script>window.NOIR_ANALYTICS_CODE='noir-vlogj6';</script>
   <script>
   (function(){var c=window.NOIR_ANALYTICS_CODE;if(!c)return;var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+c+'.goatcounter.com/count';s.setAttribute('data-goatcounter-settings','{"allow_local":false,"allow_remote":true}');document.head.appendChild(s);})();
   </script>

@@ -279,7 +279,7 @@
     .yt-note{margin-top:10px;font-size:10.5px;color:#8f8589;line-height:1.5}
     .yt-badge{display:inline-flex;align-items:center;gap:6px}
 
-    /* v14: calm serious typography + real channel cover (darkened) */
+    /* Calm typography and the channel's actual banner with a restrained NOIR overlay. */
     h1,h2,h3,.hero-title,.latest-ep-info h3,.brand-word{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif!important}
     h1,.hero-title{font-weight:600;letter-spacing:-.015em;line-height:1.08}
     .hero-title{font-size:clamp(30px,4vw,50px);text-shadow:0 2px 18px rgba(0,0,0,.75)}
@@ -291,6 +291,7 @@
     /* Dark NOIR cover: never show a bright automatic YouTube thumbnail as artwork. */
     .hero-slide .yt-bg,.hero-slide .hero-bg{opacity:.82;filter:brightness(.68) saturate(.88)}
     .yt-thumb img,.cover .yt-preview{filter:brightness(.72) saturate(.9)}
+    .hero-slide .hero-shade{background:linear-gradient(90deg,rgba(4,4,5,.84),rgba(4,4,5,.25)),linear-gradient(0deg,rgba(4,4,5,.88),transparent 65%),linear-gradient(125deg,transparent 42%,rgba(95,10,28,.22))}
 
     /* Demo label appears within the page content, not in the navigation header. */
     .demo-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 15px;margin:12px 0 18px;border:1px solid rgba(191,69,82,.46);border-radius:13px;background:#211519;color:#e9dfe1;font-size:13px;line-height:1.4}
@@ -402,7 +403,7 @@
       const track=el('div','latest-track');track.tabIndex=0;track.setAttribute('role','region');track.setAttribute('aria-label','Latest videos carousel');
       items.forEach(v=>{
         const slide=el('article','latest-slide hero-slide');
-        {const bg=el('img');bg.className='yt-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='lazy';bg.src='noir-channel-cover.jpg';slide.append(bg)}
+        {const bg=el('img');bg.className='yt-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='lazy';bg.src='channel-banner.jpg';slide.append(bg)}
         slide.append(el('div','hero-shade'));
         const content=el('div','hero-content');
         const badges=el('div','hero-badges');
