@@ -1,6 +1,6 @@
 # NOIR — Stories in the Dark
 
-NOIR is a responsive static preview with a dark graphite and deep-crimson Liquid Glass-inspired interface. The single-file page includes a large swipeable latest-episode carousel (newest first, with title, short description, arrows, dots and "Watch now"), a "Latest Episode" panel, series with numbered episodes, search, My List, continue-watching for the current session, and a mobile bottom navigation.
+NOIR is a responsive static preview with a dark graphite and deep-crimson Liquid Glass-inspired interface. The single-file page includes a large swipeable latest-episode carousel (newest first, with title, short description, arrows, dots and "Watch now"), a "Latest Episode" panel, series with numbered episodes, search, My List, continue-watching for the current session, and a mobile bottom navigation. Home, Discover, Series and My List are separate hash-routed views (`#top`, `#discover`, `#series`, `#my-list`): only the active view is shown, search opens Discover, and the desktop and mobile navigation mark the current view.
 
 ## Local preview
 
