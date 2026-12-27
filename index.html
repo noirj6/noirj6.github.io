@@ -422,7 +422,7 @@
       if(!items.length){
         latestIndex=0;
         const box=el('div','hero-empty hero-empty-cover');
-        const bg=el('img','hero-empty-bg');bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='eager';bg.src='noir-channel-cover-v15.jpg';box.append(bg);
+        const bg=el('img','hero-empty-bg');bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='eager';bg.src='channel-banner.jpg';box.append(bg);
         const shade=el('div','hero-empty-shade');box.append(shade);
         const inner=el('div','hero-empty-inner');
         inner.append(el('div','eyebrow','ANIME & MANHWA'));
@@ -437,7 +437,7 @@
       const track=el('div','latest-track');track.tabIndex=0;track.setAttribute('role','region');track.setAttribute('aria-label','Latest videos carousel');
       items.forEach(v=>{
         const slide=el('article','latest-slide hero-slide');
-        {const bg=el('img');bg.className='hero-bg channel-banner-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='eager';bg.src='noir-channel-cover-v15.jpg';bg.addEventListener('error',()=>{bg.src='channel-banner.jpg'},{once:true});slide.append(bg)}
+        {const bg=el('img');bg.className='hero-bg channel-banner-bg';bg.alt='';bg.setAttribute('aria-hidden','true');bg.loading='eager';bg.src='channel-banner.jpg';slide.append(bg)}
         slide.append(el('div','hero-shade'));
         const content=el('div','hero-content');
         const badges=el('div','hero-badges');
