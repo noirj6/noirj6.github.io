@@ -315,7 +315,7 @@
     $('back10Btn').addEventListener('click',()=>{player.currentTime=Math.max(0,player.currentTime-10)});
     $('fwd10Btn').addEventListener('click',()=>{player.currentTime=Math.min(player.duration||player.currentTime+10,player.currentTime+10)});
     $('speedSel').addEventListener('change',e=>{player.playbackRate=parseFloat(e.target.value||'1');toast('Playback speed: '+e.target.value+'×')});
-    $('pipBtn').addEventListener('click',async()=>{try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else await player.requestPictureInPicture()}catch(err){toast('Picture-in-picture is not available in this browser here.')}});
+    $('pipBtn').addEventListener('click',async()=>{try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else if(typeof player.requestPictureInPicture==='function')await player.requestPictureInPicture();else toast('Picture-in-picture is not available in this browser here.')}catch(err){toast('Picture-in-picture is not available in this browser here.')}});
     $('nextEpBtn').addEventListener('click',()=>{const n=nextEpisodeForVideo(current);if(n)play(n);else toast('No next episode in this local preview yet.')});
     $('playNextBtn').addEventListener('click',()=>{const n=nextEpisodeForVideo(current);if(n)play(n)});
     player.addEventListener('ended',()=>{if(current){current.time=current.duration||current.time;renderContinue()}const n=nextEpisodeForVideo(current);if(!n)return;$('upnextTitle').textContent='Up next'+(n.episode?' · Episode '+n.episode:'');$('upnextText').textContent=n.title+' — '+(n.series||'Local preview');$('upnext').hidden=false;clearTimeout(upNextTimer);if($('autoNext').checked){toast('Playing the next episode in 5 seconds…');upNextTimer=setTimeout(()=>{if(current&&$('modal').classList.contains('open'))play(n)},5000)}});
@@ -347,6 +347,13 @@
     }
     document.querySelectorAll('[data-bottom]').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('[data-bottom]').forEach(x=>x.classList.toggle('active',x===a))}));
     $('curator-form').addEventListener('submit',e=>{e.preventDefault();const q=$('curator-input').value.trim().toLowerCase(),result=$('curator-result');result.replaceChildren();if(!videos.length){result.textContent='Coming soon. No public episodes are available yet.';return}if(!q){result.textContent='Enter a title, series name or category.';return}const found=videos.find(v=>matches(v,q));if(!found){result.textContent='No matching local title found.';return}result.append(document.createTextNode('Local match: '+found.title+' · '),button('Watch',()=>play(found)))});
+    document.addEventListener('keydown',e=>{
+      const modal=$('modal');if(!modal.classList.contains('open')||e.key!=='Tab')return;
+      const focusable=[...modal.querySelectorAll('button:not([disabled]),select,input,[tabindex]:not([tabindex="-1"])')].filter(n=>n.offsetParent!==null||n===document.activeElement);
+      if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    });
     renderAll();
   })();
   </script>
