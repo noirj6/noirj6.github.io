@@ -121,16 +121,16 @@
   <section class="total-card" aria-label="Total views">
     <div class="total-label"><span class="live-dot" aria-hidden="true"></span>Total views · all time</div>
     <div class="total-number" id="total-number">—</div>
-    <div class="total-note" id="total-note">Loading your numbers…</div>
+    <div class="total-note" id="total-note">Private numbers only — shown here after your sign-in is verified. Until then this page stays at “—”.</div>
   </section>
 
-  <section class="setup" id="setup" aria-label="One-time setup needed">
-    <div class="eyebrow">One small step</div>
+  <section class="setup show" id="setup" aria-label="Private sign-in needed">
+    <div class="eyebrow">Private · Boss only</div>
     <h2>Your numbers remain private</h2>
-    <p>Sign in to your GoatCounter dashboard to see your visitor statistics. The redesigned private analytics view is being prepared; public visitor counts remain disabled.</p>
+    <p>Sign in to your GoatCounter dashboard to see your visitor statistics. This page does not read any public counter, and nothing here guesses or invents a number — every value stays at “—” until the private sign-in view is verified. Public visitor counts remain disabled.</p>
+    <p style="margin-top:14px">Do not turn on any public visitor-count setting: the public NOIR site never shows a number, and only you as Boss should ever see how many people visit.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="https://noir-vlogj6.goatcounter.com/" target="_blank" rel="noopener noreferrer">Open GoatCounter dashboard ↗</a>
-      <button class="btn" type="button" id="retry-top">Refresh</button>
+      <a class="btn btn-primary" href="https://noir-vlogj6.goatcounter.com/" target="_blank" rel="noopener noreferrer">Open private GoatCounter dashboard ↗</a>
     </div>
   </section>
 
@@ -150,7 +150,7 @@
   </section>
 
   <div class="actions">
-    <button class="btn btn-primary" type="button" id="refresh-btn">↻ Refresh numbers</button>
+    <button class="btn btn-primary" type="button" id="refresh-btn">↻ Refresh view</button>
     <a class="btn" href="https://noir-vlogj6.goatcounter.com/" target="_blank" rel="noopener noreferrer">Detailed dashboard ↗</a>
     <a class="btn" href="./">Back to NOIR</a>
     <span class="updated" id="updated"></span>
@@ -158,151 +158,21 @@
 
   <footer class="foot">
     Private analytics for NOIR · <a href="./">timothynjeri078-stack.github.io</a><br>
-    Counts come from GoatCounter (no cookies on NOIR, no public number). Detailed pages &amp; referrers stay in the GoatCounter dashboard.
+    Counts stay in your private GoatCounter dashboard after your sign-in (no cookies on NOIR, no public number). Detailed pages &amp; referrers stay in the GoatCounter dashboard.
   </footer>
 </main>
 <script>
 (function(){
   'use strict';
-  var CODE = 'noir-vlogj6';
-  var BASE = 'https://' + CODE + '.goatcounter.com/counter/TOTAL.json';
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function fmtDate(d){
-    var p = function(n){ return (n < 10 ? '0' : '') + n; };
-    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
-  }
-  function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
-  function rangeLabel(from, to){
-    var f = {day:'numeric', month:'short'}, y = {day:'numeric', month:'short', year:'numeric'};
-    return from.toLocaleDateString(undefined, f) + ' – ' + to.toLocaleDateString(undefined, y);
-  }
-  var today = new Date(); today.setHours(0,0,0,0);
-  var ranges = {
-    today: {from: today, to: today},
-    week:  {from: addDays(today, -6),  to: today},
-    month: {from: addDays(today, -29), to: today}
-  };
-  Object.keys(ranges).forEach(function(k){
-    var el = document.getElementById(k + '-range');
-    if (el) el.textContent = rangeLabel(ranges[k].from, ranges[k].to);
-  });
-
-  function parseCount(text){
-    if (text == null) return null;
-    var n = parseInt(String(text).replace(/[^0-9]/g, ''), 10);
-    return isNaN(n) ? null : n;
-  }
-  function animateNumber(el, target){
-    if (target == null){ el.textContent = '—'; return; }
-    var formatted = target.toLocaleString(undefined);
-    if (reduceMotion){ el.textContent = formatted; return; }
-    var start = null, dur = 900;
-    function step(ts){
-      if (!start) start = ts;
-      var t = Math.min(1, (ts - start) / dur);
-      var eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = Math.round(target * eased).toLocaleString(undefined);
-      if (t < 1) requestAnimationFrame(step);
-      else el.textContent = formatted;
-    }
-    requestAnimationFrame(step);
-  }
-  function fetchCount(from, to){
-    var url = BASE;
-    if (from && to) url += '?start=' + fmtDate(from) + '&end=' + fmtDate(to);
-    return fetch(url, {headers:{'Accept':'application/json'}}).then(function(r){
-      if (!r.ok){ var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
-      return r.json();
-    }).then(function(j){ return parseCount(j && j.count); });
-  }
-
-  var totalEl = document.getElementById('total-number');
-  var noteEl = document.getElementById('total-note');
-  var setupEl = document.getElementById('setup');
-  var updatedEl = document.getElementById('updated');
-  var loading = false;
-
-  function setLoading(on){
-    [totalEl].concat(Array.prototype.slice.call(document.querySelectorAll('[data-count]'))).forEach(function(el){
-      if (on){ el.dataset.prev = el.textContent; el.classList.add('skeleton'); el.textContent = el.id === 'total-number' ? '88,888' : '888'; }
-      else { el.classList.remove('skeleton'); if (el.textContent === '888,888' || el.textContent === '888') el.textContent = '—'; }
-    });
-  }
-
-  function load(){
-    totalEl.textContent = '—';
-    noteEl.textContent = 'Numbers are private. Sign in to GoatCounter to view them.';
-    setupEl.classList.add('show');
-    updatedEl.textContent = '';
-    return;
-    if (loading) return;
-    loading = true;
-    setupEl.classList.remove('show');
-    noteEl.textContent = 'Loading your numbers…';
-    setLoading(true);
-    var jobs = {
-      total: fetchCount(null, null),
-      today: fetchCount(ranges.today.from, ranges.today.to),
-      week:  fetchCount(ranges.week.from, ranges.week.to),
-      month: fetchCount(ranges.month.from, ranges.month.to)
-    };
-    var anyOk = false;
-    jobs.total.then(function(n){
-      anyOk = true;
-      animateNumber(totalEl, n);
-      noteEl.textContent = 'Updated just now · GoatCounter may cache counts for up to 4 hours.';
-    }).catch(function(){ /* handled below */ });
-
-    Object.keys(ranges).forEach(function(k){
-      jobs[k].then(function(n){
-        var el = document.querySelector('[data-count="' + k + '"]');
-        if (el) animateNumber(el, n);
-        var bar = document.querySelector('[data-bar="' + k + '"]');
-        if (bar && n != null){
-          // width relative to month when available; filled after month resolves too
-          bar.style.width = '0%';
-          setTimeout(function(){ bar.style.width = Math.max(3, Math.min(100, n)) + '%'; }, 60);
-        }
-      }).catch(function(){ /* card stays — */ });
-    });
-
-    Promise.allSettled([jobs.total, jobs.today, jobs.week, jobs.month]).then(function(results){
-      loading = false;
-      setLoading(false);
-      ['today','week','month'].forEach(function(k, idx){
-        var el = document.querySelector('[data-count="' + k + '"]');
-        var r = results[idx + 1];
-        if (el && (r.status !== 'fulfilled' || r.value == null)) el.textContent = '—';
-      });
-      var okCount = results.filter(function(r){ return r.status === 'fulfilled' && r.value != null; }).length;
-      // relative bars: scale week/today against month once known
-      var monthN = (results[3].status === 'fulfilled') ? results[3].value : null;
-      if (monthN){
-        [['today', results[1]], ['week', results[2]]].forEach(function(pair){
-          var n = pair[1].status === 'fulfilled' ? pair[1].value : null;
-          var bar = document.querySelector('[data-bar="' + pair[0] + '"]');
-          if (bar && n != null) bar.style.width = Math.max(3, Math.round(n / monthN * 100)) + '%';
-        });
-        var mb = document.querySelector('[data-bar="month"]');
-        if (mb) mb.style.width = '100%';
-      }
-      if (okCount === 0){
-        totalEl.textContent = '—';
-        noteEl.textContent = 'Numbers are private. Sign in to GoatCounter to view them.';
-        setupEl.classList.add('show');
-        updatedEl.textContent = '';
-      } else {
-        setupEl.classList.remove('show');
-        updatedEl.textContent = 'Last refreshed ' + new Date().toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'});
-        if (!anyOk) noteEl.textContent = 'Period numbers loaded. The all-time total is still being read.';
-      }
-    });
-  }
-
-  document.getElementById('refresh-btn').addEventListener('click', load);
-  document.getElementById('retry-top').addEventListener('click', load);
-  load();
+  function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+  function rangeLabel(from,to){ var f={day:'numeric',month:'short'}, y={day:'numeric',month:'short',year:'numeric'}; return from.toLocaleDateString(undefined,f)+' – '+to.toLocaleDateString(undefined,y); }
+  var today=new Date(); today.setHours(0,0,0,0);
+  var ranges={ today:{from:today,to:today}, week:{from:addDays(today,-6),to:today}, month:{from:addDays(today,-29),to:today} };
+  Object.keys(ranges).forEach(function(k){ var el=document.getElementById(k+'-range'); if(el) el.textContent=rangeLabel(ranges[k].from,ranges[k].to); });
+  var note=document.getElementById('total-note');
+  var msg='Private numbers only — shown here after your sign-in is verified. Until then this page stays at “—”.';
+  var btn=document.getElementById('refresh-btn');
+  if(btn){ btn.addEventListener('click', function(){ if(note) note.textContent=msg; document.getElementById('updated').textContent='Private view · numbers stay in your GoatCounter dashboard after sign-in'; }); }
 })();
 </script>
 </body>
