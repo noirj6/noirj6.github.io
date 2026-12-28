@@ -126,14 +126,8 @@
 
   <section class="setup" id="setup" aria-label="One-time setup needed">
     <div class="eyebrow">One small step</div>
-    <h2>Visitor counts are not enabled yet</h2>
-    <p>GoatCounter is protecting your numbers — that is why this page cannot read them yet. Nothing is broken, and no numbers are being guessed here. Enable the visitor count once, and this page fills itself in, in this same calm design:</p>
-    <ol>
-      <li>Open your GoatCounter dashboard (button below) and sign in.</li>
-      <li>In your site settings, turn on <code>Allow adding visitor counts on your website</code>.</li>
-      <li>Come back here and tap <strong>Refresh</strong>. GoatCounter caches counts for up to 4 hours, so very new views can take a little while to appear.</li>
-    </ol>
-    <p style="margin-top:14px">Keep this link private: once the count is enabled, anyone who knows this exact address could read the total. The public NOIR homepage never shows any number.</p>
+    <h2>Your numbers remain private</h2>
+    <p>Sign in to your GoatCounter dashboard to see your visitor statistics. The redesigned private analytics view is being prepared; public visitor counts remain disabled.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://noir-vlogj6.goatcounter.com/" target="_blank" rel="noopener noreferrer">Open GoatCounter dashboard ↗</a>
       <button class="btn" type="button" id="retry-top">Refresh</button>
@@ -237,6 +231,11 @@
   }
 
   function load(){
+    totalEl.textContent = '—';
+    noteEl.textContent = 'Numbers are private. Sign in to GoatCounter to view them.';
+    setupEl.classList.add('show');
+    updatedEl.textContent = '';
+    return;
     if (loading) return;
     loading = true;
     setupEl.classList.remove('show');
@@ -290,7 +289,7 @@
       }
       if (okCount === 0){
         totalEl.textContent = '—';
-        noteEl.textContent = 'Numbers are protected until the one-time switch below is on.';
+        noteEl.textContent = 'Numbers are private. Sign in to GoatCounter to view them.';
         setupEl.classList.add('show');
         updatedEl.textContent = '';
       } else {
