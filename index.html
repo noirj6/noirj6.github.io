@@ -528,14 +528,20 @@ html.large-text .noah-sub{font-size:15px}html.large-text .noah-msg{font-size:15.
  applyNewTab();
  if(headBtn)headBtn.addEventListener('click',function(){
   try{log.scrollTop=log.scrollHeight;}catch(e){}
-  input.focus({preventScroll:true});
+  var target=input.closest('.noah-form')||input;
+  try{target.scrollIntoView({behavior:document.documentElement.classList.contains('reduce-motion')?'auto':'smooth',block:'center'});}catch(e){try{input.scrollIntoView();}catch(e2){}}
+  try{input.focus({preventScroll:true});}catch(e){input.focus();}
+  setTimeout(function(){try{target.scrollIntoView({behavior:'auto',block:'center'});}catch(e){}},80);
   if(statusEl)statusEl.textContent='You are chatting with Noah — type your question below.';
  });
  function answer(q){
   var t=' '+q.toLowerCase()+' ';
   function has(){for(var i=0;i<arguments.length;i++){if(t.indexOf(arguments[i])>-1)return true;}return false;}
-  if(has('what does noir mean','noir mean','meaning of noir','noir in french','noir auf französisch','what is noir','bedeutet noir','noir bedeutet')){
-   return {text:'NOIR means "black" in French — that is where the name comes from. Schwarz auf Französisch.',links:[{href:'#apps',label:'See your apps ↓'}]};
+  if(has('was heißt noir','was heisst noir','noir auf französisch','noir auf franzoesisch','bedeutet noir','noir bedeutet','was bedeutet noir','heißt noir','heisst noir')){
+   return {text:'NOIR heißt schwarz auf Französisch — daher kommt der Name.',links:[{href:'#apps',label:'See your apps ↓'}]};
+  }
+  if(has('what does noir mean','noir mean','meaning of noir','noir in french','what is noir')){
+   return {text:'NOIR means "black" in French — that is where the name comes from.',links:[{href:'#apps',label:'See your apps ↓'}]};
   }
   if(has('my list','saved','save ','bookmark','watch later','continue watching')){
    return {text:'My List is your personal shelf inside NOIR Manhwa. Tap "+ My List" on an episode and it is kept on this device — no account needed. Open My List at the bottom of NOIR Manhwa to find it again, and your watch progress is remembered there too.',links:[{href:'manhwa/',label:'Open NOIR Manhwa →',app:true},{href:'manhwa/#my-list',label:'Go to My List →',app:true}]};
