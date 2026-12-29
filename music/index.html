@@ -146,6 +146,18 @@ body{font-size:16px;line-height:1.6}
 .tt-stage-note a:hover{text-decoration:underline;text-underline-offset:3px}
 .tt-close{margin:0 auto 14px;display:block}
 @media(max-width:640px){.hero{padding-top:40px}.nowcard{padding:20px}.tt-src{display:none}.tt-framewrap iframe{height:520px}}
+
+/* Preview cards and responsive NOIR finish */
+.playlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:transparent;border:0;overflow:visible}
+.track,.track:first-child{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:linear-gradient(145deg,rgba(41,19,26,.7),rgba(13,12,13,.9));padding:14px;min-width:0}
+.track:hover,.track:focus-visible{border-color:rgba(206,93,115,.6)}
+.track.playing{border-color:rgba(206,93,115,.65)}
+.track .num{width:40px;height:40px;border:1px solid rgba(255,255,255,.13);border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#4d0e1f,#17090e)}
+.track .card-play{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.17);border-radius:50%;background:linear-gradient(145deg,#97112e,#610a1d);font-size:14px}
+.playlist-heading{max-width:760px;margin:32px auto 0;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.playlist-heading h2{margin:0;font:400 clamp(25px,4vw,34px) Georgia,serif}.playlist-heading span{color:var(--muted);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+@media(max-width:640px){.playlist{grid-template-columns:1fr}.track .t-tag{display:none}.topbar{gap:8px}.brand{letter-spacing:.2em}.top-links{gap:5px}.top-links a{font-size:11px;padding:7px 9px}}
+
 </style>
 </head>
 <body>
@@ -205,6 +217,7 @@ body{font-size:16px;line-height:1.6}
   <div class="count" id="count" role="status" aria-live="polite"></div>
  </section>
 
+ <div class="playlist-heading"><h2>Preview Playlist</h2><span>Browser-generated tones</span></div>
  <div class="playlist" id="playlist" role="group" aria-label="Tracks"></div>
  <div class="empty" id="empty">No tracks match your search.<br><button class="tbtn" id="resetSearch" type="button" style="margin-top:12px">Show all tracks</button></div>
 
@@ -212,13 +225,13 @@ body{font-size:16px;line-height:1.6}
   <div class="section-head">
    <div class="eyebrow">TikTok Sounds</div>
    <h2>Sounds that play right here</h2>
-   <p>TikTok clips Boss picks play inside NOIR Music — no downloads, no leaving the page, nothing stored here. Tap a sound and it opens in the player above the list.</p>
+   <p>Choose a sound to open TikTok’s official player here. Availability depends on TikTok; use the fallback link if a video cannot be embedded.</p>
   </div>
   <div class="tt-panel">
    <div id="ttList" class="tt-list" role="group" aria-label="TikTok sounds"></div>
    <div class="tt-empty" id="ttEmpty">
     <span class="tt-plus" aria-hidden="true">+</span>
-    <p><strong>Send a TikTok link and it will play here.</strong><br>Share any TikTok link (3–5 is perfect) and each one becomes a row in this list — tap it and the sound plays on this page. No TikTok songs are copied or downloaded; TikTok itself plays them.</p>
+    <p><strong>Send Boss’s TikTok links — they’ll play here.</strong><br>Send public TikTok video links to add sounds. Videos open in TikTok’s official embedded player when available; a link to TikTok is always provided as a fallback.</p>
    </div>
    <div class="tt-stage" id="ttStage">
     <div class="tt-framewrap"><iframe id="ttFrame" title="TikTok sound player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
@@ -279,15 +292,16 @@ function render(){
  vis.forEach(function(x){
   var b=document.createElement('button');
   b.type="button"; b.className="track"+(x.i===state.current&&state.playing?" playing":"");
-  b.setAttribute('aria-label',(x.i===state.current&&state.playing?"Playing: ":"Play ")+x.t.title+" by "+x.t.artist);
+  b.setAttribute('aria-label',(x.i===state.current&&state.playing?"Pause ":"Play ")+x.t.title+" by "+x.t.artist);
   b.innerHTML='<span class="num">'+(x.i===state.current&&state.playing?"♪":(x.i+1))+'</span>'+
    '<span class="meta"><span class="t-title"></span><span class="t-artist"></span></span>'+
    '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>'+
-   '<span class="t-tag"></span><span class="t-dur">'+fmt(x.t.dur)+'</span>';
+   '<span class="t-tag"></span><span class="t-dur">'+fmt(x.t.dur)+'</span>'+
+   '<span class="card-play" aria-hidden="true">'+(x.i===state.current&&state.playing?'⏸':'▶')+'</span>';
   b.querySelector('.t-title').textContent=x.t.title;
   b.querySelector('.t-artist').textContent=x.t.artist+" · "+x.t.mood;
   b.querySelector('.t-tag').textContent=x.t.mood;
-  b.addEventListener('click',function(){select(x.i,true)});
+  b.addEventListener('click',function(){if(x.i===state.current&&state.playing)pause();else select(x.i,true)});
   playlist.appendChild(b);
  });
  empty.classList.toggle('show',vis.length===0);
@@ -328,7 +342,7 @@ function tick(){
  var cur=TRACKS[state.current];
  var pos=(audioCtx?audioCtx.currentTime-startedAt:offset);
  if(pos>=cur.dur){
-  if(state.repeat){offset=0;startTone()}
+  if(state.repeat){offset=0;startTone();timer=requestAnimationFrame(tick)}
   else{next(true)}
   return;
  }
@@ -357,7 +371,7 @@ function next(auto){
  var pos=vis.findIndex(function(x){return x.i===state.current});
  if(state.shuffle&&vis.length>1){
   var n; do{n=vis[Math.floor(Math.random()*vis.length)]}while(n.i===state.current);
-  select(n.i,true); return;
+  select(n.i,auto||state.playing); return;
  }
  var nxt=vis[(pos+1)%vis.length];
  if(pos===-1)nxt=vis[0];
@@ -409,28 +423,34 @@ document.querySelectorAll('#filters button').forEach(function(b){
 });
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('reduce-motion');
 
-/* TikTok Sounds — Boss sends TikTok links; each becomes a row here and plays
-   via TikTok's own embed (no files stored). To add one later, add one entry:
-   {title:"...", desc:"...", url:"https://www.tiktok.com/@user/video/123...", id:"123..."} */
-var TIKTOK_SOUNDS=[
- /* Example entry (replace with Boss' links when he sends them):
- {title:"Example TikTok sound", desc:"Sent by Boss — plays here via TikTok", url:"https://www.tiktok.com/@example/video/0000000000000000000", id:"0000000000000000000"} */
-];
+/* Add public canonical TikTok video links as strings below. No audio is copied. */
+var TIKTOK_SOUNDS=[];
+function parseTikTok(item){
+ try {
+  var raw=typeof item==='string'?item:item.url, u=new URL(raw);
+  if(u.protocol!=='https:'||!['www.tiktok.com','tiktok.com','m.tiktok.com'].includes(u.hostname))return null;
+  var m=u.pathname.match(/^\/@[^/]+\/video\/(\d+)\/?$/);
+  if(!m)return null;
+  return {id:m[1],url:'https://www.tiktok.com'+u.pathname,title:(typeof item==='object'&&item.title)||'TikTok sound',desc:(typeof item==='object'&&item.desc)||'Official TikTok video'};
+ } catch(e){return null}
+}
 var ttList=document.getElementById('ttList'),ttEmpty=document.getElementById('ttEmpty'),ttStage=document.getElementById('ttStage'),ttFrame=document.getElementById('ttFrame'),ttStageNote=document.getElementById('ttStageNote'),ttClose=document.getElementById('ttClose');
 function ttOpen(entry,btn){
  document.querySelectorAll('.tt-row').forEach(function(r){r.setAttribute('aria-pressed','false')});
  if(btn)btn.setAttribute('aria-pressed','true');
- ttFrame.src='https://www.tiktok.com/embed/v2/'+entry.id;
+ if(state.playing)pause();
+ ttFrame.src='https://www.tiktok.com/player/v1/'+entry.id+'?music_info=1&description=1';
  ttStageNote.innerHTML='';
  var a=document.createElement('a'); a.href=entry.url; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Open on TikTok ↗';
- ttStageNote.appendChild(document.createTextNode((entry.title||'TikTok sound')+' · plays via TikTok, stays on NOIR Music · '));
+ ttStageNote.appendChild(document.createTextNode((entry.title||'TikTok sound')+' · If the player is blocked, use the link: '));
  ttStageNote.appendChild(a);
  ttStage.classList.add('show');
  ttStage.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function ttRender(){
  ttList.innerHTML='';
- TIKTOK_SOUNDS.forEach(function(entry){
+ var entries=TIKTOK_SOUNDS.map(parseTikTok).filter(Boolean);
+ entries.forEach(function(entry){
   var b=document.createElement('button');
   b.type='button'; b.className='tt-row'; b.setAttribute('aria-pressed','false');
   b.setAttribute('aria-label','Play on this page: '+entry.title);
@@ -440,8 +460,8 @@ function ttRender(){
   b.addEventListener('click',function(){ttOpen(entry,b)});
   ttList.appendChild(b);
  });
- ttEmpty.style.display=TIKTOK_SOUNDS.length?'none':'';
- ttList.style.display=TIKTOK_SOUNDS.length?'':'none';
+ ttEmpty.style.display=entries.length?'none':'';
+ ttList.style.display=entries.length?'':'none';
 }
 ttClose.addEventListener('click',function(){
  ttFrame.src=''; ttStage.classList.remove('show');
