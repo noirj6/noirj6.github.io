@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a0b">
-<meta name="description" content="NOIR Music — listen in. A playable preview playlist in the NOIR family: press play, search, filter and shuffle. More NOIR music coming soon.">
+<meta name="description" content="NOIR Music — listen in. A playable preview playlist plus TikTok Sounds that play right on this page. Press play, search, filter and shuffle.">
 <title>NOIR Music — Listen in</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
@@ -99,6 +99,53 @@ footer{max-width:1080px;margin:44px auto 0;padding:20px;border-top:1px solid var
 }
 @media(prefers-reduced-motion:reduce){.eq i{animation:none}}
 body.reduce-motion .eq i{animation:none}
+
+/* Music v2 polish: calmer type, cleaner spacing, TikTok Sounds */
+body{font-size:16px;line-height:1.6}
+.topbar{padding:16px 0 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{font-size:14px}
+.hero{padding:52px 0 4px}
+.hero h1{font-size:clamp(36px,6vw,54px);letter-spacing:-.01em;margin:18px 0 14px}
+.lede{font-size:15.5px;line-height:1.8;max-width:600px}
+.nowcard{margin-top:36px;padding:26px;border-radius:20px}
+.now-title{font-size:clamp(22px,3.6vw,28px)}
+.transport{gap:8px;margin-top:20px}
+.tbtn{padding:10px 15px;font-size:13px}
+.tbtn.main{padding:11px 20px}
+.progress-row{margin-top:18px}
+.tools{margin-top:30px;gap:14px}
+.searchbox{padding:4px 4px 4px 18px}
+.filters button{padding:8px 15px}
+.playlist{border-radius:18px}
+.track{padding:16px 18px}
+.note{margin-top:26px}
+.section{max-width:760px;margin:44px auto 0}
+.section-head{margin:0 0 16px}
+.section-head h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(26px,4vw,34px);margin:10px 0 8px}
+.section-head p{color:var(--muted);font-size:13.5px;line-height:1.75;margin:0;max-width:620px}
+.tt-panel{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(150deg,rgba(88,18,36,.26),rgba(20,17,19,.82) 58%,rgba(13,12,13,.94));backdrop-filter:blur(20px) saturate(115%)}
+.tt-empty{padding:30px 24px;text-align:center}
+.tt-empty .tt-plus{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(8,7,8,.5);font-size:26px;font-weight:300;color:#e9e1e3;margin-bottom:14px}
+.tt-empty p{color:var(--muted);font-size:13.5px;line-height:1.75;margin:0 auto;max-width:520px}
+.tt-empty strong{color:var(--text)}
+.tt-list{padding:6px}
+.tt-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 14px;border:0;border-radius:14px;background:transparent;cursor:pointer}
+.tt-row:hover{background:rgba(255,255,255,.04)}
+.tt-row[aria-pressed="true"]{background:linear-gradient(90deg,rgba(124,14,38,.32),rgba(255,255,255,.02))}
+.tt-play{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,var(--crimson),var(--crimson2));font-size:13px}
+.tt-meta{flex:1;min-width:0}
+.tt-title{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-desc{display:block;color:var(--muted);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-src{flex:none;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#e9e1e3;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 9px;background:rgba(8,7,8,.5)}
+.tt-stage{display:none;border-top:1px solid rgba(255,255,255,.08);padding:20px 16px 8px}
+.tt-stage.show{display:block}
+.tt-framewrap{max-width:420px;margin:0 auto}
+.tt-framewrap iframe{width:100%;height:560px;border:0;border-radius:16px;background:#000;display:block}
+.tt-stage-note{color:var(--muted);font-size:12px;line-height:1.7;text-align:center;padding:12px 8px 16px;max-width:520px;margin:0 auto}
+.tt-stage-note a{color:#e9e1e3;font-weight:700}
+.tt-stage-note a:hover{text-decoration:underline;text-underline-offset:3px}
+.tt-close{margin:0 auto 14px;display:block}
+@media(max-width:640px){.hero{padding-top:40px}.nowcard{padding:20px}.tt-src{display:none}.tt-framewrap iframe{height:520px}}
 </style>
 </head>
 <body>
@@ -108,14 +155,14 @@ body.reduce-motion .eq i{animation:none}
   <nav class="top-links" aria-label="NOIR family">
    <a href="../manhwa/">NOIR Manhwa</a>
    <a href="../noir-talk/">NOIR Talk</a>
-   <a class="hot" href="./" aria-current="page">NOIR Music</a>
+   <a href="#tiktok-sounds">TikTok Sounds</a><a class="hot" href="./" aria-current="page">NOIR Music</a>
   </nav>
  </header>
 
  <section class="hero">
   <div class="eyebrow">NOIR Music</div>
   <h1>Listen in.<br><em>Press play.</em></h1>
-  <p class="lede">The newest member of the NOIR family. This is a <strong>playable preview playlist</strong> — every track really plays in your browser. Search, filter by mood, shuffle, and seek. Your own NOIR tracks will join here soon.</p>
+  <p class="lede">The newest member of the NOIR family. A <strong>playable preview playlist</strong> that really plays in your browser — plus <strong>TikTok Sounds</strong> below that play right on this page. Search, filter by mood, shuffle, and seek.</p>
  </section>
 
  <section class="nowcard" aria-label="Now playing">
@@ -161,7 +208,27 @@ body.reduce-motion .eq i{animation:none}
  <div class="playlist" id="playlist" role="group" aria-label="Tracks"></div>
  <div class="empty" id="empty">No tracks match your search.<br><button class="tbtn" id="resetSearch" type="button" style="margin-top:12px">Show all tracks</button></div>
 
- <p class="note"><strong>Preview, honestly labelled.</strong> These preview tones are generated in your browser — no downloads, no account, no cost. They stand in for real NOIR Music tracks: when Boss’ own music is ready, each preview is replaced by the real track right here, in the same playlist.</p>
+ <section class="section" id="tiktok-sounds" aria-label="TikTok Sounds">
+  <div class="section-head">
+   <div class="eyebrow">TikTok Sounds</div>
+   <h2>Sounds that play right here</h2>
+   <p>TikTok clips Boss picks play inside NOIR Music — no downloads, no leaving the page, nothing stored here. Tap a sound and it opens in the player above the list.</p>
+  </div>
+  <div class="tt-panel">
+   <div id="ttList" class="tt-list" role="group" aria-label="TikTok sounds"></div>
+   <div class="tt-empty" id="ttEmpty">
+    <span class="tt-plus" aria-hidden="true">+</span>
+    <p><strong>Send a TikTok link and it will play here.</strong><br>Share any TikTok link (3–5 is perfect) and each one becomes a row in this list — tap it and the sound plays on this page. No TikTok songs are copied or downloaded; TikTok itself plays them.</p>
+   </div>
+   <div class="tt-stage" id="ttStage">
+    <div class="tt-framewrap"><iframe id="ttFrame" title="TikTok sound player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <p class="tt-stage-note" id="ttStageNote"></p>
+    <button class="tbtn tt-close" id="ttClose" type="button">Close player</button>
+   </div>
+  </div>
+ </section>
+
+<p class="note"><strong>Preview, honestly labelled.</strong> These preview tones are generated in your browser — no downloads, no account, no cost. They stand in for real NOIR Music tracks: when Boss’ own music is ready, each preview is replaced by the real track right here, in the same playlist.</p>
 </div>
 
 <footer>
@@ -341,6 +408,46 @@ document.querySelectorAll('#filters button').forEach(function(b){
  });
 });
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('reduce-motion');
+
+/* TikTok Sounds — Boss sends TikTok links; each becomes a row here and plays
+   via TikTok's own embed (no files stored). To add one later, add one entry:
+   {title:"...", desc:"...", url:"https://www.tiktok.com/@user/video/123...", id:"123..."} */
+var TIKTOK_SOUNDS=[
+ /* Example entry (replace with Boss' links when he sends them):
+ {title:"Example TikTok sound", desc:"Sent by Boss — plays here via TikTok", url:"https://www.tiktok.com/@example/video/0000000000000000000", id:"0000000000000000000"} */
+];
+var ttList=document.getElementById('ttList'),ttEmpty=document.getElementById('ttEmpty'),ttStage=document.getElementById('ttStage'),ttFrame=document.getElementById('ttFrame'),ttStageNote=document.getElementById('ttStageNote'),ttClose=document.getElementById('ttClose');
+function ttOpen(entry,btn){
+ document.querySelectorAll('.tt-row').forEach(function(r){r.setAttribute('aria-pressed','false')});
+ if(btn)btn.setAttribute('aria-pressed','true');
+ ttFrame.src='https://www.tiktok.com/embed/v2/'+entry.id;
+ ttStageNote.innerHTML='';
+ var a=document.createElement('a'); a.href=entry.url; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Open on TikTok ↗';
+ ttStageNote.appendChild(document.createTextNode((entry.title||'TikTok sound')+' · plays via TikTok, stays on NOIR Music · '));
+ ttStageNote.appendChild(a);
+ ttStage.classList.add('show');
+ ttStage.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function ttRender(){
+ ttList.innerHTML='';
+ TIKTOK_SOUNDS.forEach(function(entry){
+  var b=document.createElement('button');
+  b.type='button'; b.className='tt-row'; b.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-label','Play on this page: '+entry.title);
+  b.innerHTML='<span class="tt-play" aria-hidden="true">▶</span><span class="tt-meta"><span class="tt-title"></span><span class="tt-desc"></span></span><span class="tt-src">TikTok</span>';
+  b.querySelector('.tt-title').textContent=entry.title;
+  b.querySelector('.tt-desc').textContent=entry.desc||'';
+  b.addEventListener('click',function(){ttOpen(entry,b)});
+  ttList.appendChild(b);
+ });
+ ttEmpty.style.display=TIKTOK_SOUNDS.length?'none':'';
+ ttList.style.display=TIKTOK_SOUNDS.length?'':'none';
+}
+ttClose.addEventListener('click',function(){
+ ttFrame.src=''; ttStage.classList.remove('show');
+ document.querySelectorAll('.tt-row').forEach(function(r){r.setAttribute('aria-pressed','false')});
+});
+ttRender();
 render();
 })();
 </script>
