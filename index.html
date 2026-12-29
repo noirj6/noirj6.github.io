@@ -123,7 +123,7 @@ html.large-text .set-text p{font-size:13.5px}
 html.large-text .future-tile p,html.large-text .future-step p{font-size:13.5px}
 html.compact-tiles .app-tile{min-height:225px}
 html.compact-tiles .tile-body,html.compact-tiles .tile-talk-icon{min-height:225px;padding:20px}
-html.compact-tiles .tile-features{display:none}
+html.compact-tiles .tile-features,html.compact-tiles .tile-meta{display:none}
 html.compact-tiles .tile-desc{margin-bottom:12px}
 html.compact-tiles .talk-glyph{width:48px;height:48px}
 html.hide-future #future{display:none}
@@ -147,6 +147,7 @@ html.reduce-motion *,html.reduce-motion *:before,html.reduce-motion *:after{tran
 .row-desc{display:block;color:var(--muted);font-size:12px;line-height:1.55;margin-top:3px}
 .row-go{flex:none;font-size:12px;font-weight:700;color:#e9e1e3;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;background:rgba(10,9,10,.55)}
 .row-go.hot{background:linear-gradient(145deg,#a81231,#7c0e26);border-color:rgba(255,255,255,.18)}
+.tile-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.tile-meta span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#e9e1e3;border:1px solid rgba(255,255,255,.16);background:rgba(8,7,8,.58);border-radius:999px;padding:5px 10px}
 @media(max-width:700px){.allnoir{grid-template-columns:1fr}.linkrows a.row{padding:15px 16px}}
 @media(max-width:700px){
  .wrap{width:calc(100% - 28px)}
@@ -173,7 +174,7 @@ html.reduce-motion *,html.reduce-motion *:before,html.reduce-motion *:after{tran
 
  <section class="hero">
   <div class="eyebrow">NOIR Home</div>
-  <h1>Your NOIR apps,<br><em>all in one home.</em></h1>
+  <h1>Start here.<br><em>Watch, learn, explore.</em></h1>
   <p class="lede">This is the front door to everything NOIR. Tap <strong style="color:#f5f3f3">NOIR Manhwa</strong> to watch full episodes, or <strong style="color:#f5f3f3">NOIR Talk</strong> to learn a language step by step. New NOIR apps will be added here as new tiles — one home for the whole family.</p>
   <div class="hero-actions">
    <a class="hero-chip primary" href="manhwa/">▶ Watch NOIR Manhwa</a>
@@ -204,6 +205,7 @@ html.reduce-motion *,html.reduce-motion *:before,html.reduce-motion *:after{tran
      <span class="tile-body">
       <span class="tile-badge hot">Watch · Manhwa</span>
       <span class="tile-title">NOIR Manhwa</span>
+      <span class="tile-meta"><span>Episode 1 · 5:38:26</span><span>Full episodes</span><span>Newest first</span></span>
       <span class="tile-desc">Anime &amp; manhwa stories with full episodes in order. Latest episode: <strong>Noir manhwa Angel — Episode 1</strong> (5:38:26), ready to play.</span>
       <span class="tile-features"><span>Full episodes, newest first</span><span>Press play and stay on NOIR — no jump to YouTube</span><span>Series with numbered episodes</span></span>
       <span class="tile-cta primary">Open NOIR Manhwa <span aria-hidden="true">→</span></span>
@@ -217,6 +219,7 @@ html.reduce-motion *,html.reduce-motion *:before,html.reduce-motion *:after{tran
       <span class="talk-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f3ecec" stroke-width="1.7"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg></span>
       <span class="tile-badge">Learn · Languages</span>
       <span class="tile-title">NOIR Talk</span>
+      <span class="tile-meta"><span>Spanish · French · More</span><span>Speaking practice</span><span>Lesson path</span></span>
       <span class="tile-desc">Learn a language step by step — short, useful lessons on a clear path, from your first words onward. Lesson 1 is open and ready to start.</span>
       <span class="tile-features"><span>Spanish, French &amp; more languages</span><span>One clear learning path, lesson by lesson</span><span>Short exercises that actually help</span></span>
       <span class="tile-cta">Open NOIR Talk <span aria-hidden="true">→</span></span>
