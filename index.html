@@ -734,14 +734,14 @@ function removeVideo(v){
       const catalogView=['discover','anime','manhwa'].includes(currentView);
       document.querySelectorAll('[data-view-panel]').forEach(panel=>{panel.hidden=panel.dataset.viewPanel!==(catalogView?'catalog':currentView)});
       document.querySelectorAll('[data-view-panel]:not([hidden])').forEach(panel=>{panel.classList.remove('view-panel-enter');void panel.offsetWidth;panel.classList.add('view-panel-enter')});
-      $('catalog-title').textContent=({'discover':'Discover','anime':'Anime','manhwa':'Manhwa'})[currentView]||'Discover';
+      $('catalog-title').textContent=({'discover':'Discover','anime':'Anime','manhwa':'NOIR Manhwa'})[currentView]||'Discover';
       $('catalog-intro').textContent=currentView==='anime'?'Anime episodes will appear here when they are released.':currentView==='manhwa'?'Manhwa episodes will appear here when they are released.':'Public episodes will appear here when they are released.';
       $('catalog-filters').hidden=currentView!=='discover';
       $('curator').hidden=currentView!=='discover';
       if(currentView==='anime'||currentView==='manhwa')setFilter(currentView);
       else if(currentView==='discover' && previousView!=='discover')setFilter('all');
       syncNavigation();
-      document.title=(currentView==='home'?'NOIR':({'discover':'Discover','anime':'Anime','manhwa':'Manhwa','series':'Series','my-list':'My List'}[currentView]+' · NOIR'))+' — Stories That Stay';
+      document.title=(currentView==='home'?'NOIR':({'discover':'Discover','anime':'Anime','manhwa':'NOIR Manhwa','series':'Series','my-list':'My List'}[currentView]+' · NOIR'))+' — Stories That Stay';
       const _scroller=document.getElementById('page-scroll');
       if(_scroller)_scroller.scrollTop=0;
       if(scroll&&_scroller)_scroller.scrollTo({top:0,left:0,behavior:'instant'});
