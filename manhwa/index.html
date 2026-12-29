@@ -503,7 +503,7 @@
       track.addEventListener('pointerdown',pauseAuto,{passive:true});
       track.addEventListener('focusin',pauseAuto);
       const showcase=$('latest-content').closest('.hero-showcase')||root;
-      showcase.append(prev,next,dots,counter);
+      showcase.append(prev,next,dots,counter);if(items.length<2){prev.style.display='none';next.style.display='none';dots.style.display='none';counter.style.display='none'}
       if(items.length>1)showcase.append(autoToggle);
       latestCleanup=()=>{window.removeEventListener('resize',resize);clearTimeout(autoTimer)};
       root.append(track);
