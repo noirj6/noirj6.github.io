@@ -8,4 +8,4 @@ Run `python3 -m http.server 8000` in this directory and open `http://localhost:8
 
 ## Production boundary
 
-The public site is hosted at https://timothynjeri078-stack.github.io/. This is a static demo: it does not have a secure creator-only login or public video storage. A real creator-only service requires a verified creator identity, server-side access controls, protected upload management and suitable public video hosting. Never put passwords or privileged service keys in public website files or Git.
+The public site is hosted on GitHub Pages. This is a static demo: it does not have a secure creator-only login or public video storage. A real creator-only service requires a verified creator identity, server-side access controls, protected upload management and suitable public video hosting. Never put passwords or privileged service keys in public website files or Git.
