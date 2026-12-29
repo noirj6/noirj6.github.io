@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070708">
-<meta name="description" content="NOIR — one home for the NOIR family: NOIR Manhwa stories and NOIR Talk language learning.">
-<title>NOIR — Home</title>
+<meta name="description" content="NOIR Home — start here: NOIR Manhwa to watch full episodes, NOIR Talk to learn languages step by step, plus Settings with every NOIR link in one place.">
+<title>NOIR — Home | Watch & Learn</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23070708%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Georgia%27 font-size=%2732%27 fill=%27%23f5f3f3%27 text-anchor=%27middle%27%3EN%3C/text%3E%3C/svg%3E">
 <style>
 :root{color-scheme:dark;--bg:#070708;--text:#f5f3f3;--muted:#a7a1a3;--line:rgba(255,255,255,.11);--crimson:#9d102c;--crimson-soft:rgba(157,16,44,.35)}
@@ -62,19 +62,55 @@ h1 em{font-style:italic;color:#e8c9d1}
  .hero{padding-top:24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Home v2 additions */
+.topbar-note a{color:#d7cbd0}.topbar-note a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.hero{padding-top:26px}
+.hero h1{max-width:760px;margin-left:auto;margin-right:0 auto}
+.quickrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:18px 0 2px}
+.quickrow a{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:12px;font-weight:650;background:rgba(18,16,17,.72);backdrop-filter:blur(12px)}
+.quickrow a.primary{background:linear-gradient(145deg,#a81231,#7c0e26);border-color:rgba(255,255,255,.18)}
+.quickrow a:hover{border-color:rgba(206,93,115,.55)}
+.tile-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tile-meta span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#e9e1e3;border:1px solid rgba(255,255,255,.16);background:rgba(8,7,8,.58);border-radius:999px;padding:5px 10px}
+.section{padding:30px 0 4px}
+.section-head{max-width:760px;margin:0 auto 16px;text-align:left}
+.section-head h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(26px,4vw,36px);margin:10px 0 8px}
+.section-head p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.settings{border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,rgba(67,21,30,.30),rgba(19,17,18,.78) 55%,rgba(13,12,13,.92));backdrop-filter:blur(20px) saturate(115%);overflow:hidden}
+.settings a.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;border-top:1px solid rgba(255,255,255,.07)}
+.settings a.row:first-child{border-top:0}
+.settings a.row:hover{background:rgba(255,255,255,.035)}
+.row-main{min-width:0}
+.row-title{display:block;font-size:14px;font-weight:700;color:#f5f3f3}
+.row-desc{display:block;color:var(--muted);font-size:12px;line-height:1.55;margin-top:3px}
+.row-go{flex:none;font-size:12px;font-weight:700;color:#e9e1e3;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;background:rgba(10,9,10,.55)}
+.row-go.hot{background:linear-gradient(145deg,#a81231,#7c0e26);border-color:rgba(255,255,255,.18)}
+.allnoir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mini{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(15,13,14,.72);backdrop-filter:blur(16px)}
+.mini .tile-badge{margin-bottom:10px}
+.mini p{color:var(--muted);font-size:12px;line-height:1.65;margin:8px 0 14px}
+.mini a{font-size:12px;font-weight:700;color:#fff}
+.mini a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.allnoir{grid-template-columns:1fr}.settings a.row{padding:15px 16px}}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header class="topbar">
   <a class="brand" href="./" aria-label="NOIR home"><span class="brand-mark">N</span><span class="brand-word">NOIR</span></a>
-  <span class="topbar-note">The NOIR family</span>
+  <span class="topbar-note"><a href="#settings">Settings</a> · The NOIR family</span>
  </header>
 
  <section class="hero">
-  <div class="eyebrow">Home</div>
-  <h1>One home.<br><em>Every NOIR.</em></h1>
-  <p class="lede">Everything NOIR in one place. Open an app below — more NOIR apps will join here over time.</p>
+  <div class="eyebrow">NOIR Home</div>
+  <h1>Start here.<br><em>Watch, learn, explore.</em></h1>
+  <p class="lede">This is the front door to everything NOIR. Tap <strong style="color:#f5f3f3">NOIR Manhwa</strong> to watch full episodes, or <strong style="color:#f5f3f3">NOIR Talk</strong> to learn a language step by step. New NOIR apps will be added here as new tiles — one home for the whole family.</p>
+  <div class="quickrow" aria-label="Quick start">
+   <a class="primary" href="manhwa/">▶ Watch NOIR Manhwa</a>
+   <a href="noir-talk/">Learn with NOIR Talk</a>
+   <a href="#settings">Settings ↓</a>
+  </div>
  </section>
 
  <main class="apps" aria-label="NOIR apps">
@@ -85,7 +121,8 @@ h1 em{font-style:italic;color:#e8c9d1}
    <span class="tile-body">
     <span class="tile-badge hot">Watch</span>
     <span class="tile-title">NOIR Manhwa</span>
-    <span class="tile-desc">Anime &amp; manhwa stories with full episodes, in order — newest first. Press play and stay on NOIR.</span>
+    <span class="tile-meta"><span>Episode 1 · 5:38:26</span><span>Full episodes</span><span>Newest first</span></span>
+    <span class="tile-desc">Anime &amp; manhwa stories with complete episodes in order. Press play and stay on NOIR — no cuts, no leaving the page.</span>
     <span class="tile-cta primary">Open NOIR Manhwa <span aria-hidden="true">→</span></span>
    </span>
   </a>
@@ -96,17 +133,46 @@ h1 em{font-style:italic;color:#e8c9d1}
     <span class="talk-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f3ecec" stroke-width="1.7"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg></span>
     <span class="tile-badge">Learn</span>
     <span class="tile-title">NOIR Talk</span>
-    <span class="tile-desc">Learn a language, step by step — short lessons with a clear path, from your first words onward.</span>
+    <span class="tile-meta"><span>Spanish · French · More</span><span>Speaking practice</span><span>Lesson path</span></span>
+    <span class="tile-desc">Learn a language step by step — short lessons, words and speaking exercises, from your first words onward.</span>
     <span class="tile-cta">Open NOIR Talk <span aria-hidden="true">→</span></span>
    </span>
   </a>
  </main>
 
- <p class="more-note"><strong>More is coming.</strong> New NOIR apps will appear here as additional tiles — everything stays in one home.</p>
+ <section class="section" aria-label="All NOIR apps">
+  <div class="section-head">
+   <div class="eyebrow">All NOIR</div>
+   <h2>Everything in one place</h2>
+   <p>Every NOIR app lives here. When a new NOIR app is ready, it gets its own tile on this homepage — nothing gets lost, and you never need a different address.</p>
+  </div>
+  <div class="allnoir">
+   <div class="mini"><span class="tile-badge hot">Watch</span><p><strong style="color:#f5f3f3">NOIR Manhwa</strong> — full anime &amp; manhwa episodes, in order.</p><a href="manhwa/">Open NOIR Manhwa →</a></div>
+   <div class="mini"><span class="tile-badge">Learn</span><p><strong style="color:#f5f3f3">NOIR Talk</strong> — languages step by step, with speaking practice.</p><a href="noir-talk/">Open NOIR Talk →</a></div>
+   <div class="mini"><span class="tile-badge">Channel</span><p><strong style="color:#f5f3f3">@Vlog-j6 on YouTube</strong> — the channel behind NOIR Manhwa.</p><a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer">Open YouTube ↗</a></div>
+  </div>
+ </section>
+
+ <section class="section" id="settings" aria-label="Settings">
+  <div class="section-head">
+   <div class="eyebrow">Settings</div>
+   <h2>Settings &amp; links</h2>
+   <p>Manage everything NOIR from here. Every row opens the real page — visitor numbers stay private and are only visible to Boss after signing in.</p>
+  </div>
+  <div class="settings">
+   <a class="row" href="manhwa/"><span class="row-main"><span class="row-title">NOIR Manhwa</span><span class="row-desc">Watch full episodes — Episode 1 (5:38:26) is ready now.</span></span><span class="row-go hot">Open →</span></a>
+   <a class="row" href="noir-talk/"><span class="row-main"><span class="row-title">NOIR Talk</span><span class="row-desc">Language lessons and speaking exercises.</span></span><span class="row-go">Open →</span></a>
+   <a class="row" href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer"><span class="row-main"><span class="row-title">YouTube · @Vlog-j6</span><span class="row-desc">Boss’ channel — where the episodes are published.</span></span><span class="row-go">Open ↗</span></a>
+   <a class="row" href="https://github.com/noirj6" target="_blank" rel="noopener noreferrer"><span class="row-main"><span class="row-title">GitHub · noirj6</span><span class="row-desc">The NOIR websites themselves, at noirj6.github.io.</span></span><span class="row-go">Open ↗</span></a>
+   <a class="row" href="analytics.html"><span class="row-main"><span class="row-title">Private analytics (Boss only)</span><span class="row-desc">Visitor numbers — only after Boss signs in. Visitors never see a count.</span></span><span class="row-go">Open →</span></a>
+   <a class="row" href="demo.html"><span class="row-main"><span class="row-title">Demo</span><span class="row-desc">The earlier NOIR preview, kept separate for checking.</span></span><span class="row-go">Open →</span></a>
+  </div>
+  <p class="more-note"><strong>Growing home.</strong> Future NOIR apps will appear above as new tiles — this homepage stays the one start page for everything.</p>
+ </section>
 
  <footer class="footer">
   <span>NOIR · One home for the NOIR family</span>
-  <span class="family-links"><a href="./">NOIR</a><a href="manhwa/">NOIR Manhwa</a><a href="noir-talk/">NOIR Talk</a></span>
+  <span class="family-links"><a href="./">NOIR Home</a><a href="manhwa/">NOIR Manhwa</a><a href="noir-talk/">NOIR Talk</a><a href="#settings">Settings</a><a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer">YouTube @Vlog-j6 ↗</a></span>
  </footer>
 </div>
 <script>
