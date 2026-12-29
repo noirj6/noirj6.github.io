@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://noirj6.github.io/">
 <meta property="og:image" content="https://noirj6.github.io/cover-noir-manhwa-angel-wide.jpg">
 <title>NOIR — Home | Watch, Learn &amp; Listen</title>
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23070708%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Georgia%27 font-size=%2732%27 fill=%27%23f5f3f3%27 text-anchor=%27middle%27%3EN%3C/text%3E%3C/svg%3E">
 <script>
 // Apply saved Home settings before first paint (no flash of the wrong layout).
@@ -181,11 +182,11 @@ html.reduce-motion *,html.reduce-motion *:before,html.reduce-motion *:after{tran
  <section class="hero">
   <div class="eyebrow">NOIR Home</div>
   <h1>Start here.<br><em>Watch, learn, explore.</em></h1>
-  <p class="lede">This is the front door to everything NOIR. Tap <strong style="color:#f5f3f3">NOIR Manhwa</strong> to watch full episodes, <strong style="color:#f5f3f3">NOIR Talk</strong> to learn a language step by step, or <strong style="color:#f5f3f3">NOIR Music</strong> to press play. New NOIR apps will be added here as new tiles — one home for the whole family.</p>
+  <p class="lede">This is the front door to everything NOIR. Tap <strong style="color:#f5f3f3">NOIR Manhwa</strong> to watch full episodes, <strong style="color:#f5f3f3">NOIR Talk</strong> to learn a language step by step, or <strong style="color:#f5f3f3">NOIR Music</strong> to press play. Three NOIR homes are live today — more will join here as new tiles.</p>
   <div class="hero-actions">
-   <a class="hero-chip primary" href="manhwa/">▶ Watch NOIR Manhwa</a>
-   <a class="hero-chip" href="noir-talk/">Learn with NOIR Talk</a>
-   <a class="hero-chip" href="music/">♫ Listen to NOIR Music</a>
+   <a class="hero-chip primary" data-app-link href="manhwa/">▶ Watch NOIR Manhwa</a>
+   <a class="hero-chip" data-app-link href="noir-talk/">Learn with NOIR Talk</a>
+   <a class="hero-chip" data-app-link href="music/">♫ Listen to NOIR Music</a>
    <a class="hero-chip" href="#settings">⚙ Settings ↓</a>
   </div>
  </section>
@@ -254,9 +255,9 @@ html.reduce-motion *,html.reduce-motion *:before,html.reduce-motion *:after{tran
    <p>Every NOIR app lives here. When a new NOIR app is ready, it gets its own tile on this homepage — nothing gets lost, and you never need a different address.</p>
   </div>
   <div class="allnoir">
-   <div class="mini"><span class="tile-badge hot">Watch</span><p><strong style="color:#f5f3f3">NOIR Manhwa</strong> — full anime &amp; manhwa episodes, in order.</p><a href="manhwa/">Open NOIR Manhwa →</a></div>
-   <div class="mini"><span class="tile-badge">Learn</span><p><strong style="color:#f5f3f3">NOIR Talk</strong> — languages step by step, with speaking practice.</p><a href="noir-talk/">Open NOIR Talk →</a></div>
-   <div class="mini"><span class="tile-badge hot">Listen</span><p><strong style="color:#f5f3f3">NOIR Music</strong> — playable preview playlist, search &amp; filter.</p><a href="music/">Open NOIR Music →</a></div>
+   <div class="mini"><span class="tile-badge hot">Watch</span><p><strong style="color:#f5f3f3">NOIR Manhwa</strong> — full anime &amp; manhwa episodes, in order.</p><a data-app-link href="manhwa/">Open NOIR Manhwa →</a></div>
+   <div class="mini"><span class="tile-badge">Learn</span><p><strong style="color:#f5f3f3">NOIR Talk</strong> — languages step by step, with speaking practice.</p><a data-app-link href="noir-talk/">Open NOIR Talk →</a></div>
+   <div class="mini"><span class="tile-badge hot">Listen</span><p><strong style="color:#f5f3f3">NOIR Music</strong> — playable preview playlist, search &amp; filter.</p><a data-app-link href="music/">Open NOIR Music →</a></div>
    <div class="mini"><span class="tile-badge">Channel</span><p><strong style="color:#f5f3f3">@Vlog-j6 on YouTube</strong> — the channel behind NOIR Manhwa.</p><a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer">Open YouTube ↗</a></div>
   </div>
  </section>
@@ -338,9 +339,9 @@ html.reduce-motion *,html.reduce-motion *:before,html.reduce-motion *:after{tran
    </div>
    <p style="color:var(--muted);font-size:12.5px;line-height:1.7;max-width:920px;margin:22px auto 0">Quick links — every row opens the real page:</p>
    <div class="linkrows">
-   <a class="row" href="manhwa/"><span class="row-main"><span class="row-title">NOIR Manhwa</span><span class="row-desc">Watch full episodes — Episode 1 (5:38:26) is ready now.</span></span><span class="row-go hot">Open →</span></a>
-   <a class="row" href="noir-talk/"><span class="row-main"><span class="row-title">NOIR Talk</span><span class="row-desc">Language lessons and speaking exercises.</span></span><span class="row-go">Open →</span></a>
-    <a class="row" href="music/"><span class="row-main"><span class="row-title">NOIR Music</span><span class="row-desc">Playable preview playlist — press play, search &amp; filter.</span></span><span class="row-go hot">Open →</span></a>
+   <a class="row" data-app-link href="manhwa/"><span class="row-main"><span class="row-title">NOIR Manhwa</span><span class="row-desc">Watch full episodes — Episode 1 (5:38:26) is ready now.</span></span><span class="row-go hot">Open →</span></a>
+   <a class="row" data-app-link href="noir-talk/"><span class="row-main"><span class="row-title">NOIR Talk</span><span class="row-desc">Language lessons and speaking exercises.</span></span><span class="row-go">Open →</span></a>
+    <a class="row" data-app-link href="music/"><span class="row-main"><span class="row-title">NOIR Music</span><span class="row-desc">Playable preview playlist — press play, search &amp; filter.</span></span><span class="row-go hot">Open →</span></a>
    <a class="row" href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer"><span class="row-main"><span class="row-title">YouTube · @Vlog-j6</span><span class="row-desc">Boss’ channel — where the episodes are published.</span></span><span class="row-go">Open ↗</span></a>
    <a class="row" href="https://github.com/noirj6" target="_blank" rel="noopener noreferrer"><span class="row-main"><span class="row-title">GitHub · noirj6</span><span class="row-desc">The NOIR websites themselves, at noirj6.github.io.</span></span><span class="row-go">Open ↗</span></a>
    <a class="row" href="analytics.html"><span class="row-main"><span class="row-title">Private analytics (Boss only)</span><span class="row-desc">Visitor numbers — only after Boss signs in. Visitors never see a count.</span></span><span class="row-go">Open →</span></a>
@@ -351,7 +352,7 @@ html.reduce-motion *,html.reduce-motion *:before,html.reduce-motion *:after{tran
 
  <footer class="footer">
   <span>NOIR · One home for the NOIR family</span>
-  <span class="family-links"><a href="./">NOIR Home</a><a href="manhwa/">NOIR Manhwa</a><a href="noir-talk/">NOIR Talk</a><a href="music/">NOIR Music</a><a href="#settings">Settings</a><a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer">YouTube @Vlog-j6 ↗</a></span>
+  <span class="family-links"><a href="./">NOIR Home</a><a data-app-link href="manhwa/">NOIR Manhwa</a><a data-app-link href="noir-talk/">NOIR Talk</a><a data-app-link href="music/">NOIR Music</a><a href="#settings">Settings</a><a href="https://www.youtube.com/@Vlog-j6" target="_blank" rel="noopener noreferrer">YouTube @Vlog-j6 ↗</a></span>
  </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
