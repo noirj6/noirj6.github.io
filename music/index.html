@@ -156,6 +156,15 @@ body{font-size:16px;line-height:1.6}
 .track .card-play{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.17);border-radius:50%;background:linear-gradient(145deg,#97112e,#610a1d);font-size:14px}
 .playlist-heading{max-width:760px;margin:32px auto 0;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .playlist-heading h2{margin:0;font:400 clamp(25px,4vw,34px) Georgia,serif}.playlist-heading span{color:var(--muted);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+/* Honest music sources */
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.src-card{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:linear-gradient(145deg,rgba(41,19,26,.55),rgba(13,12,13,.9));padding:16px 18px;min-width:0}
+.src-card h3{margin:0 0 6px;font-size:14px;color:var(--text)}
+.src-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.src-card a{color:#e9e1e3;font-weight:700;text-decoration:none}
+.src-card a:hover{text-decoration:underline;text-underline-offset:3px}
+.src-card .src-tag{display:inline-block;margin-bottom:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#e9e1e3;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 9px;background:rgba(8,7,8,.5)}
+@media(max-width:640px){.src-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.playlist{grid-template-columns:1fr}.track .t-tag{display:none}.topbar{gap:8px}.brand{letter-spacing:.2em}.top-links{gap:5px}.top-links a{font-size:11px;padding:7px 9px}}
 
 </style>
@@ -238,6 +247,36 @@ body{font-size:16px;line-height:1.6}
     <p class="tt-stage-note" id="ttStageNote"></p>
     <button class="tbtn tt-close" id="ttClose" type="button">Close player</button>
    </div>
+  </div>
+ </section>
+
+ <section class="section" id="music-sources" aria-label="Where the music comes from">
+  <div class="section-head">
+   <div class="eyebrow">Where the music comes from</div>
+   <h2>Honest sources, no downloads</h2>
+   <p>Real songs for this player need a licence that allows standalone playback. Nothing is downloaded from TikTok or copied into this site — TikTok sounds play through TikTok’s own player, and any real track added later keeps its licence and credit.</p>
+  </div>
+  <div class="src-grid">
+   <article class="src-card">
+    <span class="src-tag">Clean for a real player</span>
+    <h3>Free Music Archive — CC0 / CC BY only</h3>
+    <p>Only CC0 or CC BY tracks, picked for the NOIR look. CC BY tracks keep their credit line on this page. <a href="https://freemusicarchive.org/" target="_blank" rel="noopener noreferrer">Free Music Archive ↗</a></p>
+   </article>
+   <article class="src-card">
+    <span class="src-tag">For Boss’ own videos</span>
+    <h3>YouTube Audio Library</h3>
+    <p>Free in YouTube Studio, and safe inside Boss’ own YouTube videos. Not cleared as standalone player songs on this page. <a href="https://support.google.com/youtube/answer/3376882" target="_blank" rel="noopener noreferrer">YouTube Audio Library help ↗</a></p>
+   </article>
+   <article class="src-card">
+    <span class="src-tag">Background music only</span>
+    <h3>Uppbeat (free)</h3>
+    <p>Free with credit for background music in videos. Listening-only playback is not allowed, so it cannot supply songs for this playlist. <a href="https://uppbeat.io/uppbeat-basic-license" target="_blank" rel="noopener noreferrer">Uppbeat Basic licence ↗</a></p>
+   </article>
+   <article class="src-card">
+    <span class="src-tag">Always allowed</span>
+    <h3>Boss’ own recordings</h3>
+    <p>Music Boss records or releases himself belongs to NOIR and can play here directly, with no licence risk. TikTok stays embed-only: Boss sends links, no files are copied.</p>
+   </article>
   </div>
  </section>
 
