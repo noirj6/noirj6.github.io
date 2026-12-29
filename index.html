@@ -171,11 +171,11 @@ html.reduce-motion *,html.reduce-motion *:before,html.reduce-motion *:after{tran
 /* ---------- Noah assistant — true NOIR black, silver only, no red ---------- */
 #noah .eyebrow:before{background:rgba(255,255,255,.35)}
 .noah-panel{max-width:920px;margin:0 auto;border:1px solid rgba(255,255,255,.10);border-radius:20px;overflow:hidden;background:#0a0a0b;box-shadow:0 18px 44px rgba(0,0,0,.55)}
-.noah-head{display:flex;align-items:center;gap:16px;padding:22px 24px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap;background:#0d0d0e}
+.noah-head{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:0;display:flex;align-items:center;gap:16px;padding:22px 24px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap;background:#0d0d0e}
 .noah-avatar{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);background:#050506;color:#f5f3f3;font-family:Georgia,"Times New Roman",serif;font-size:24px;line-height:1}
-.noah-headtext{min-width:0;flex:1}
-.noah-name{font-family:Georgia,"Times New Roman",serif;font-size:25px;line-height:1.1;margin:0;color:#f5f3f3}
-.noah-sub{color:#9a9597;font-size:12.5px;line-height:1.6;margin:5px 0 0;max-width:560px}
+.noah-head:focus-visible{outline:2px solid #d7d7d7;outline-offset:-2px}.noah-headtext{display:block;min-width:0;flex:1}
+.noah-name{display:block;font-family:Georgia,"Times New Roman",serif;font-size:25px;line-height:1.1;margin:0;color:#f5f3f3}
+.noah-sub{display:block;color:#9a9597;font-size:12.5px;line-height:1.6;margin:5px 0 0;max-width:560px}
 .noah-log{padding:20px 20px 10px;display:flex;flex-direction:column;gap:12px;max-height:430px;overflow-y:auto;background:#080809}
 .noah-msg{max-width:82%;padding:12px 15px;border-radius:16px;font-size:13.5px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
 .noah-msg.user{align-self:flex-end;background:#1c1d1f;border:1px solid rgba(255,255,255,.16);color:#f5f3f3;border-bottom-right-radius:6px}
@@ -203,6 +203,7 @@ html.reduce-motion .noah-msg .dots::after{animation:none;content:"..."}
 .noah-status:empty{display:none}
 .noah-panel a,.noah-panel button,.noah-panel input{position:relative;z-index:1}
 .noah-panel .tile-shade,.noah-panel .tile-art{pointer-events:none}
+html.large-text .noah-sub{font-size:15px}html.large-text .noah-msg{font-size:15.5px}html.large-text .noah-foot,html.large-text .noah-status{font-size:13px}html.large-text .noah-chip,html.large-text .noah-links a{font-size:13.5px}
 @media(max-width:640px){.topbar{gap:8px}.top-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}.brand-word{letter-spacing:.22em}.noah-head{padding:18px}.noah-log{padding:16px 14px 8px;max-height:380px}.noah-msg{max-width:92%}.noah-chips{padding:10px 14px 2px}.noah-form{padding:12px 14px 6px}.noah-foot{padding:2px 18px 14px}.noah-status{padding:0 18px 2px}.noah-avatar{width:46px;height:46px;font-size:21px}}
 </style>
 </head>
@@ -244,16 +245,15 @@ html.reduce-motion .noah-msg .dots::after{animation:none;content:"..."}
     <span class="section-note">Here to help</span>
    </div>
    <div class="noah-panel">
-    <div class="noah-head">
+    <button class="noah-head" type="button" id="noahHeadBtn" aria-label="Focus the chat input">
      <span class="noah-avatar" aria-hidden="true">N</span>
-     <div class="noah-headtext">
-      <p class="noah-name">Noah</p>
-      <p class="noah-sub">NOIR assistant — I know where everything lives: episodes, lessons and music.</p>
-     </div>
-     
-    </div>
+     <span class="noah-headtext">
+      <span class="noah-name">Noah</span>
+      <span class="noah-sub">NOIR assistant — I know where everything lives: episodes, lessons and music.</span>
+     </span>
+    </button>
     <div class="noah-log" id="noahLog" role="log" aria-live="polite" aria-label="Conversation with Noah">
-     <div class="noah-msg bot">Hi, I’m Noah. Ask me anything about NOIR — for example where Episode 1 is, how lessons unlock, or what music is playing here.<div class="noah-links"><a data-app-link href="manhwa/">Watch Episode 1 →</a><a data-app-link href="noir-talk/">Start Lesson 1 →</a><a data-app-link href="music/">Play music →</a></div></div>
+     <div class="noah-msg bot">Hi, I’m Noah. Ask me anything about NOIR — for example where Episode 1 is, how lessons unlock, or what music is playing here.<div class="noah-links"><a data-app-link href="manhwa/">Open Episode 1 in NOIR Manhwa →</a><a data-app-link href="noir-talk/">Open NOIR Talk →</a><a data-app-link href="music/">Open NOIR Music →</a></div></div>
     </div>
     <div class="noah-chips" aria-label="Quick questions">
      <button class="noah-chip" type="button" data-q="Where can I watch Episode 1?">Where can I watch Episode 1?</button>
@@ -499,9 +499,9 @@ html.reduce-motion .noah-msg .dots::after{animation:none;content:"..."}
 /* NOAH-KNOWLEDGE — local NOIR guide (no server, no account, no keys).
    Later a real backend can answer here without changing the page design. */
 (function(){
- var log=document.getElementById('noahLog'),form=document.getElementById('noahForm'),input=document.getElementById('noahInput'),statusEl=document.getElementById('noahStatus');
+ var log=document.getElementById('noahLog'),form=document.getElementById('noahForm'),input=document.getElementById('noahInput'),statusEl=document.getElementById('noahStatus'),headBtn=document.getElementById('noahHeadBtn');
  if(!log||!form||!input)return;
- var busy=false;
+ var busy=false,queue=[];
  function scrollLog(){log.scrollTop=log.scrollHeight;}
  function addMsg(cls,text,links){
   var d=document.createElement('div');d.className='noah-msg '+cls;d.textContent=text;
@@ -526,49 +526,56 @@ html.reduce-motion .noah-msg .dots::after{animation:none;content:"..."}
   });
  }
  applyNewTab();
+ if(headBtn)headBtn.addEventListener('click',function(){
+  try{log.scrollTop=log.scrollHeight;}catch(e){}
+  input.focus({preventScroll:true});
+  if(statusEl)statusEl.textContent='You are chatting with Noah — type your question below.';
+ });
  function answer(q){
   var t=' '+q.toLowerCase()+' ';
   function has(){for(var i=0;i<arguments.length;i++){if(t.indexOf(arguments[i])>-1)return true;}return false;}
+  if(has('what does noir mean','noir mean','meaning of noir','noir in french','noir auf französisch','what is noir','bedeutet noir','noir bedeutet')){
+   return {text:'NOIR means "black" in French — that is where the name comes from. Schwarz auf Französisch.',links:[{href:'#apps',label:'See your apps ↓'}]};
+  }
   if(has('my list','saved','save ','bookmark','watch later','continue watching')){
-   return {text:'My List is your personal shelf inside NOIR Manhwa. Tap “+ My List” on an episode and it is kept on this device — no account needed. Open My List at the bottom of NOIR Manhwa to find it again, and your watch progress is remembered there too.',links:[{href:'manhwa/',label:'Open NOIR Manhwa →',app:true},{href:'manhwa/#my-list',label:'Go to My List →',app:true}]};
+   return {text:'My List is your personal shelf inside NOIR Manhwa. Tap "+ My List" on an episode and it is kept on this device — no account needed. Open My List at the bottom of NOIR Manhwa to find it again, and your watch progress is remembered there too.',links:[{href:'manhwa/',label:'Open NOIR Manhwa →',app:true},{href:'manhwa/#my-list',label:'Go to My List →',app:true}]};
   }
   if(has('unlock','lesson 2','next lesson','locked','how do i learn','learn more','continue learning')){
    return {text:'Lessons unlock one by one. Lesson 1 is open right away. Finish a lesson completely and the next one opens — that keeps the path clear and motivating. Start in NOIR Talk and tap the first lesson on your path.',links:[{href:'noir-talk/',label:'Open NOIR Talk →',app:true}]};
   }
   if(has('spanish','french','language','learn','talk','speak','speaking','vocabulary','words','german','japanese')){
-   return {text:'Great choice. NOIR Talk teaches step by step: Spanish, French and more languages, with short lessons and speaking practice where you say words out loud. Lesson 1 is open — start there and the path guides you forward.',links:[{href:'noir-talk/',label:'Start learning →',app:true},{href:'#noah',label:'Ask me more ↑'}]};
+   return {text:'Great choice. NOIR Talk teaches step by step: Spanish, French and more languages, with short lessons and speaking practice where you say words out loud. Lesson 1 is open — start there and the path guides you forward.',links:[{href:'noir-talk/',label:'Open NOIR Talk →',app:true},{href:'#noah',label:'Ask me more ↑'}]};
   }
   if(has('music','song','listen','play ','playlist','tiktok','sound','hear')){
-   return {text:'NOIR Music is ready to press play: a preview playlist that really plays in your browser. Search, filter by mood (Night Drive, Calm, Focus, Energy), shuffle and seek. The TikTok Sounds section is waiting for Boss’ links — they will play embedded right on the page.',links:[{href:'music/',label:'Play music →',app:true},{href:'music/#tiktok-sounds',label:'TikTok Sounds →',app:true}]};
+   return {text:'NOIR Music is ready to press play: a preview playlist that really plays in your browser. Search, filter by mood (Night Drive, Calm, Focus, Energy), shuffle and seek. The TikTok Sounds section is waiting for Boss’ links — they will play embedded right on the page.',links:[{href:'music/',label:'Open NOIR Music →',app:true},{href:'music/#tiktok-sounds',label:'TikTok Sounds →',app:true}]};
   }
   if(has('episode','watch','manhwa','video','series','anime','season')){
-   return {text:'Episode 1 is ready in NOIR Manhwa: “Noir manhwa Angel — Episode 1” (5:38:26). Tap Watch now and the player opens right inside NOIR — you stay on the page. New episodes will appear in order as they are published.',links:[{href:'manhwa/',label:'Watch Episode 1 →',app:true},{href:'manhwa/#series',label:'See the series →',app:true}]};
+   return {text:'Episode 1 is ready in NOIR Manhwa: "Noir manhwa Angel — Episode 1" (5:38:26). Tap Watch now and the player opens right inside NOIR — you stay on the page. New episodes will appear in order as they are published.',links:[{href:'manhwa/',label:'Open Episode 1 in NOIR Manhwa →',app:true},{href:'manhwa/#series',label:'See the series →',app:true}]};
   }
   if(has('setting','large text','compact','new tab','reduce motion','copy link','reset')){
    return {text:'Home settings live just below on this page. Every switch works right away and is remembered on this device: Large text, Compact app tiles, Show coming-soon apps, Open apps in a new tab, Reduce motion, Copy Home link and Reset all.',links:[{href:'#settings',label:'Open Home settings ↓'}]};
   }
   if(has('who are you','your name','noah','what are you','are you ai','chatgpt','gemini','claude')){
-   return {text:'I’m Noah, your NOIR guide on this homepage. I run locally on this device — no server, no account, no API key — so I answer from a small built-in NOIR guide: where episodes, lessons and music live, and the next tap to take. I’m not Claude, Gemini or ChatGPT; if a server brain is added later, this same chat box can use it.',links:[{href:'#apps',label:'See your apps ↓'}]};
+   return {text:'I am Noah, your NOIR guide on this homepage. I run locally on this device — no server, no account, no API key — so I answer from a small built-in NOIR guide: where episodes, lessons and music live, and the next tap to take. I am not Claude, Gemini or ChatGPT; if a server brain is added later, this same chat box can use it.',links:[{href:'#apps',label:'See your apps ↓'}]};
   }
   if(has('hello',' hi ','hey','good morning','good evening')){
-   return {text:'Hello! Good to see you. I can take you to Episode 1, start you on Lesson 1, or put music on. What shall we do first?',links:[{href:'manhwa/',label:'Watch Episode 1 →',app:true},{href:'noir-talk/',label:'Learn →',app:true},{href:'music/',label:'Listen →',app:true}]};
+   return {text:'Hello! Good to see you. I can take you to Episode 1, start you on Lesson 1, or put music on. What shall we do first?',links:[{href:'manhwa/',label:'Open Episode 1 →',app:true},{href:'noir-talk/',label:'Open NOIR Talk →',app:true},{href:'music/',label:'Open NOIR Music →',app:true}]};
   }
   if(has('thank','thanks','great','cool','awesome')){
-   return {text:'You’re welcome. That’s what I’m here for — one tap and you’re in the right NOIR home.',links:[{href:'#apps',label:'Back to your apps ↑'}]};
+   return {text:'You are welcome. That is what I am here for — one tap and you are in the right NOIR home.',links:[{href:'#apps',label:'Back to your apps ↑'}]};
   }
   if(has('home','start page','all noir','everything','where is everything')){
    return {text:'This page is the front door: three NOIR homes are live today — Manhwa to watch, Talk to learn, Music to listen — plus settings and quick links. New NOIR apps will join here as new tiles.',links:[{href:'#apps',label:'Your apps ↓'},{href:'#settings',label:'Settings ↓'}]};
   }
-  return {text:'I want to help — try asking about watching Episode 1, learning Spanish, playing music, My List, or how lessons unlock. One of the quick questions below also works.',links:[{href:'manhwa/',label:'Watch →',app:true},{href:'noir-talk/',label:'Learn →',app:true},{href:'music/',label:'Listen →',app:true}]};
+  return {text:'I want to help — try asking about watching Episode 1, learning Spanish, playing music, My List, or how lessons unlock. One of the quick questions below also works.',links:[{href:'manhwa/',label:'Open NOIR Manhwa →',app:true},{href:'noir-talk/',label:'Open NOIR Talk →',app:true},{href:'music/',label:'Open NOIR Music →',app:true}]};
  }
- function ask(raw){
-  var q=(raw||'').trim();
-  if(busy)return;
-  if(!q){if(statusEl)statusEl.textContent='Please type a question first — for example “Where is Episode 1?”';input.focus();return;}
-  busy=true;if(statusEl)statusEl.textContent='';
+ function runNext(){
+  if(busy||!queue.length)return;
+  var q=queue.shift();
+  busy=true;
+  if(statusEl)statusEl.textContent=queue.length?('Noah is answering — '+queue.length+' more question(s) waiting. Nothing is lost.'):'';
   addMsg('user',q);
-  var think=addMsg('thinking','Noah is thinking',''); 
-  think.classList.add('thinking');
+  var think=addMsg('thinking','Noah is thinking','');
   var dots=document.createElement('span');dots.className='dots';dots.setAttribute('aria-hidden','true');think.appendChild(dots);
   var delay=650;
   try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)delay=150;}catch(e){}
@@ -577,11 +584,26 @@ html.reduce-motion .noah-msg .dots::after{animation:none;content:"..."}
    var r=answer(q);
    addMsg('bot',r.text,r.links);
    applyNewTab();
-   if(statusEl)statusEl.textContent='Noah answered. Use the buttons in his reply to jump straight there.';
-   busy=false;input.value='';input.focus();
+   busy=false;
+   if(queue.length){if(statusEl)statusEl.textContent='Next question…';runNext();}
+   else{if(statusEl)statusEl.textContent='Noah answered. Use the buttons in his reply to jump straight there.';input.focus();}
   },delay);
  }
- form.addEventListener('submit',function(ev){ev.preventDefault();ask(input.value);});
+ function ask(raw){
+  var q=(raw||'').trim();
+  if(!q){if(statusEl)statusEl.textContent='Please type a question first — for example "Where is Episode 1?"';input.focus();return;}
+  queue.push(q);
+  if(statusEl)statusEl.textContent=busy?('Got it — Noah will answer after the current one. Nothing is lost.'):'';
+  runNext();
+ }
+ form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var v=input.value;
+  if(!(v||'').trim()){ask(v);return;}
+  ask(v);
+  input.value='';
+  input.focus();
+ });
  document.querySelectorAll('.noah-chip').forEach(function(ch){
   ch.addEventListener('click',function(){ask(ch.getAttribute('data-q')||ch.textContent);});
  });
